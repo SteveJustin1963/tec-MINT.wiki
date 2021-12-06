@@ -429,8 +429,7 @@ NOTE: "č" is an uppercase letter immediately following opcode which is the name
 Ok I used a symbol to mark a character following
 
 :A ....... ;
-John
-John Hardy
+
 I could have said
 
 :<char>...........;
@@ -443,8 +442,7 @@ Yeah I think the wording needs correction.
 
 I use the word opcode but there are user defined definitions and built in operations. They are both a single character
 
-i trigger on opcode as z80 , its mintcode, 
-I'll probably call them operations, 
+sj; i trigger on opcode as z80 , its mintcode, jh; I'll probably call them operations, 
 But getting the language right is certainly an issue. No I appreciate it. 
 This is exactly the time to all questions. 
 Better now than once you've learned and memorised ask the WTFs 😂
@@ -455,113 +453,39 @@ also " means duplicate the top of the stack.
 Why? Because there are two ticks side by side
 
 In forth that's DUP
-' means drop the top of the stack. Why because it's a single tick by itself
-John
+' means drop the top of the stack. Why because it's a single tick by itself.
+That's DROP in forth.
+Yeah most are ok once you've learned them. They make sense like & | ^ ~ for. AND OR XOR INVERT.
+There is a weird one that I will blame Ken for 😂 { means shift left and } means shift right.
+You get used to it. Most things are learned quickly. (....) is a loop. You put a number at the start.
+But a loop that goes only once it's like an IF THEN. 
+So if the number is 0 that's considered false and the (...) Won't run. 
+If it's 1 it's considered true and runs once.
+Read the documentation I linked to earlier 
+- https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md
 
-John Hardy
-That's DROP in forth
-You sent
-its all byte size, so u have to choose very effcient syntax, that is refreshing, theres just enough character to cover the range
-John
-John Hardy
-Yeah most are ok once you've learned them. They make sense like & | ^ ~ for. AND OR XOR INVERT
-You sent
-John
-John Hardy
-There is a weird one that I will blame Ken for 😂 { means shift left and } means shift right
-You sent
-[{( oof
-John
-You get used to it. Most things are learned quickly
-John
-(....) is a loop
-John
-You put a number at the start
-John
-John Hardy
-But a loop that goes only once it's like an IF THEN
-You sent
-i think need mini example of each operation in readme unless its already there
-John
-So if the number is 0 that's considered false and the (...) Won't run. If it's 1 it's considered true and runs once
-John
-Read the documentation I linked to earlier https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md
-GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
-github.com
-John
-John Hardy
-The README is a very brief summary the documentation is like 9 chapters so far
-You sent
-oh never saw this
-John
-John Hardy
-Yes I guess I flooded you with links 😉
-You sent
-You sent
-yes meat!
-John
-This is like a tutorial. I think it's good, Ken did all the work. I just think it only scratches the surface of what you can do with Mint so we are working on much deeper examples than the see here
-John
-John Hardy
-Than you can see here
-You sent
-well done. dumb ques in mint bug free ?
-John
-I think so but it's not very tolerant of user errors right now so it can crash
-John
-John Hardy
-For example you can crash it with a ; if there's not a matching :
-You sent
-catching errors takes space so not needed if u know what ur ding
-John
-John Hardy
-But I don't think the are actual bugs. That's what my tests are for
-You sent
-maybe write a program in mint to checj ur mint program lol
-John
-I would like to make things nicer. Crashes are not good
-John
-John Hardy
-Mint Lint
-You sent
-code lint to check mint lol
-You sent
-yeah!
-You sent
-wundt be hard to do
-You sent
-like spell checker
-John
-I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. Too many Forth rewrites...I need to release version 1.0 before looking at that
-John
-John Hardy
-True id like to write most utilities in Mint
-You sent
-agree!!
-John
-You will see a file there test.z80 it has a lot of tests
-John
-John Hardy
-You can learn Mint but looking at it BUT unfortunately the assembler forces me to write \ as \\ so you need to remove the second \ before typing the code onto the MINT command line
-You sent
-ok
-John
-So you can do an array of 16 bit values by simply typing [ 1 2 3 ] Mint will allocate the array and return a pointer to it on the stack and the length
-John
-You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes
-John
-John Hardy
-That's pretty powerful for a simple language. I want to do strings as well but ran out of room. Next version
-You sent
-John
-But you can print strings of text by typing hello
-John
-That's the backtick ` not '
-John
-John Hardy
-So anyway that's a lot to take in right now. Do feel free to ask me any questions, I'd appreciate any time you put into it.
-You sent
-thanks John.. ill help/ques what i can, signing off, good nite
-John
-John Hardy
-Thanks Stephen. Have a good night
+The README is a very brief summary the documentation is like 9 chapters so far.
+This is like a tutorial. I think it's good, Ken did all the work. 
+I just think it only scratches the surface of what you can do with Mint so we are working on much deeper examples than the see here.
+bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. 
+For example you can crash it with a ; if there's not a matching : .
+catching errors takes space so not needed if u know what ur doing.
+But I don't think there are actual bugs. That's what my tests are for.
+sj; maybe write a program in mint to check your mint program. 
+I would like to make things nicer. Crashes are not good.
+John , lets call it "Mint Lint",  yeah!
+I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. 
+Too many Forth rewrites...I need to release version 1.0 before looking at that.
+True id like to write most utilities in Mint.
+You will see a file there test.z80 it has a lot of tests.
+You can learn Mint but looking at it BUT unfortunately the assembler forces me to write \ as \\ .
+so you need to remove the second \ before typing the code onto the MINT command line.
+So you can do an array of 16 bit values by simply typing [ 1 2 3 ] Mint will allocate the array and return a pointer to it on the stack 
+and the length.
+You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
+That's pretty powerful for a simple language. 
+I want to do strings as well but ran out of room. Next version.
+But you can print strings of text by typing hello, That's the backtick ` not ' .
+So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
+I'd appreciate any time you put into it.
+
