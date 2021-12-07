@@ -524,5 +524,5 @@ Craig
 Craig Jones
 Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
 I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
-==
+ 
 
