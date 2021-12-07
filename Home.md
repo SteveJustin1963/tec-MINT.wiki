@@ -493,7 +493,8 @@ I'd appreciate any time you put into it.
 
 ## SJ and CJ
 
-mint!! nice work
+mint nice work
+
 Craig
 Craig Jones
 My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
