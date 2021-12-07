@@ -1,10 +1,12 @@
 Welcome to the tec-MINT wiki!
 
 
-## chat log; JH ans SJ
+## chat log
+
+JH ans SJ
 Jan 2, 2021, 
 
-### Sandor
+ 
 Hey Stephen, I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. 
 I agree we need to bring it to the z80. It's much simpler than forth to implement
 
@@ -30,7 +32,7 @@ Anyway I wouldn't bother trying to understand the code he gave you,
 you need an expanded and commented version. 
 Brian linked to a stable sure with by someone else, he refactored the code so you might want to look at that. 
 
-### ts-stable 
+ 
 Meanwhile I have written a version of it in JavaScript called ts-stable which is on my GitHub. 
 - https://github.com/jhlagado/ts-stable
 You can see a working version of it running here 
@@ -490,6 +492,7 @@ So anyway that's a lot to take in right now. Do feel free to ask me any question
 I'd appreciate any time you put into it.
 
 ## SJ and CJ
+
 mint!! nice work
 Craig
 Craig Jones
