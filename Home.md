@@ -12,13 +12,15 @@ I agree we need to bring it to the z80. It's much simpler than forth to implemen
 
 HNY John ! Thanks for agreeing, I went for it like a candy eyed child, compact, fast, sweet and most of all esoteric. 
 For its code size, an experienced programmer could z80 it, in short time. 
+
 Sandor is also Hungarian like me, though he is from the old world and I from Sydney, none the less we connected as friends. 
 I found it hard to keep up with his knowledge in chats, but his humour and skill is up there.
-
 Yes Sandor is good value. He kept sending me cryptic bits of code until I decided to start paying attention. 
+
 It's a nice little language it's just interpreted not compiled so it's not really a forth but it shares a lot in common with it. 
 Our actually works be hard to compile it so it could be made as fast as forth or faster with a bit of work. 
 I think it might be a good candidate for programming the TEC-1 (although the serial io problem remains to be solved). 
+
 That sample C code he sent is ridiculously compressed and stripped of any helpful variable names 
 but the execution model it uses is incredibly simple because it only works with characters (with a few exceptions), 
 this means that everything, commands, variables, user defined functions are just one character 
@@ -28,10 +30,10 @@ You device your own function with {X .... }
 And all that does is put the address of the body into the table 
 so that when it sees X, its just looks up that address. 
 Because it's interpreted, it executes the source code, not any compiled code. 
+
 Anyway I wouldn't bother trying to understand the code he gave you, 
 you need an expanded and commented version. 
 Brian linked to a stable sure with by someone else, he refactored the code so you might want to look at that. 
-
  
 Meanwhile I have written a version of it in JavaScript called ts-stable which is on my GitHub. 
 - https://github.com/jhlagado/ts-stable
@@ -56,44 +58,43 @@ I can test all this but what about the interrupt vector problem?
 There are ways around then but interrupt mode 2 is fairly complicated
 
 thanks John, Ill have to study on int modes. 
+
 btw whats the way to find each code block for each forth word? 
 was hoping to use them as subs in asm code am writing.
-
 Each forth word has a label with its name on it. 
 So the name usually follows the ascii chars in the word. 
-For example; add word is called PLUS the multiply is STAR etc
-
+For example; add word is called PLUS the multiply is STAR etc.
 it's easier to call machine code from Forth than the other way round. 
 I can explain the way the forth engine works but that would probably be easier over a Zoom chat sometime. 
 Basically you have two pointers HL and DE which point at the current and next instruction. 
 You need to set it up right before you call a Forth word and getting back again. 
-
 Also Forth has special uses for the BC and the IX registers. 
 So my advice is for you to write your to level routines in Forth and only call into machine code routines when needed to speed them up.
 
 Jun 1, 2021
 Let me know if you need more help on Forth. 
 When I implemented Firth I was still pretty much a beginner in the language. 
-
 I'm currently working on an updated and I think better version of Forth to run on the Z80. 
 The goal with a little help on the hardware side from Craig Jones is a practical Forth development system.
 
 Jun 7, 2021
 i looked at ur zedforth, compiles to 4.5k, wow almost fits.
-
 it's coming along. I'm not sure what the size is, I think a bit more than that. I'm aiming at 8K because even 4K is a little squeezy. 
-this will be a more complete Forth than Firth 
+this will be a more complete Forth than Firth.
 although I may mix more of the code between the two projects to get the right mix.
-
-you should be able to read the zedforth more easily, this is an adaptation of a pattern developed by Hanson Ting (a Forth giant ) called eForth. you can read his book Zen and the Forth language where he lays out eForth for the 8086 processor
+you should be able to read the zedforth more easily, 
+this is an adaptation of a pattern developed by Hanson Ting (a Forth giant ) called eForth. 
+you can read his book Zen and the Forth language where he lays out eForth for the 8086 processor, 
 it's a free PDF, don't ever buy books on Forth (there are scammers repackaging free forth documents and charging money for them 😡)
 
 I do have a feeling that you can write a smaller Forth like language for the z80 but that's a future project. I have a few ideas, not as small as STABLE or SIMPL but more capable.
+my plan is for a series of posts on how zedforth works in the tec-1 group 
+because there's not enough Forth talk in that group! 😁 
+but not until I've got it running on real hardware. 
+Nothing abstract or simulated.
 
-my plan is for a series of posts on how zedforth works in the tec-1 group because there's not enough Forth talk in that group! 😁 
-but not until I've got it running on real hardware. Nothing abstract or simulated.
-
-u are such an awesome man!! yes forth chat is needed in the tec1 group. when combined with a little hardware were off.  maybe if we also had a four-command forth. ie (read, write, run, asm) that concatenates between :....; i can throw projects into the group.
+yes forth chat is needed in the tec1 group. when combined with a little hardware were off.  
+maybe if we also had a 4-command forth. ie (read, write, run, asm) that concatenates between :....; i can throw projects into the group.
 
 yeah a Forth style assembler is really needed. they exist, normal assembler is so under powered when compared with Forth but forth is really just a fancy macro system really. I need to think about that a bit more.
 
@@ -104,9 +105,7 @@ the 3 dimensional asm universe plus the firth macro dimension and worm hole conc
 the four-command forth would be stripped firth and add asm inline? its like subtractive programming?
 also, i found out the other day the out() can output three bytes simultaneously on data and addresses lines
 
-yes that's one of those z80 instructions. we tend to still only use the 8080 approach. we've had a few years to learn the z80 extensions (45 years! 😅). there are a lot of things like that. 
-
-One of the tedious things about assembly for the z80 is that it has over 700 instruction really do all that much. you could imagine a series of Forth compile time words that worked more like this
+yes that's one of those z80 instructions. we tend to still only use the 8080 approach. we've had a few years to learn the z80 extensions (45 years! 😅). there are a lot of things like that. One of the tedious things about assembly for the z80 is that it has over 700 instruction really do all that much. you could imagine a series of Forth compile time words that worked more like this
 
 ( add two numbers n n -- n )
 : + C! add ;
@@ -114,7 +113,7 @@ One of the tedious things about assembly for the z80 is that it has over 700 ins
 or something. I need to think about this a bit more.
 
 Jul 29
-HI John. your my tech star. appreciate your devotion and quality of all your public communication. I struggle with that. Btw i saw your zedforth, wow its tiny. is it finished? ur reddit post was interesting with balancing out register use statistically. Sydney lock down keeps me in front of the pc too much. Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
+HI John. appreciate your devotion and quality of all your public communication. I struggle with that. Btw i saw your zedforth, wow its tiny. is it finished? ur reddit post was interesting with balancing out register use statistically. Sydney lock down keeps me in front of the pc too much. Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
 
 Hi Stephen, ZedForth is tiny because it's mostly empty! It's under active development at the moment but it's really unfinished so don't infer too much from it just yet. 
 I am writing this the "right way" this time but using Test Driven Development (TDD) strategies as much as possible. 
@@ -124,6 +123,7 @@ Start by looking at TEST.Z80 and I'll be adding to our piece by piece.
 For a more complete Forth take a look at stc-forth which I think you will find more understandable than Firth. It doesn't use weird macros and stc stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel forth. It's really just a bunch of subroutine calls.
 
 After getting a fair way down the track I started thinking that these Forths I was building were not performant enough so I started to look closer at my design decisions and started comparing and measuring different execution strategies. I have now decided that trying to design the fastest Forth available for the z80 is a worthy goal. 
+
 Forth is basically a compiler so I'm wanting it to generate a better quality of machine code that runs fast. I really hadn't been concentrating enough on this performance aspect until now. I'll be presenting something at this month's Forth 2020 meeting. I'll send you the video of its any good.
 
 This is all part of a project that I'm doing with Craig Jones although he is probably running out of patience with me. 
@@ -151,7 +151,7 @@ Yeah it's really happening. I see Ken made you an admin of Minimalist Computing 
 I'm trying to just get more done in the programming side because I'm not really that deep into the hardware. 
 Still needing to get a working Forth for the Southern Cross
 
-i didnt know that. thanks Ken. 
+i didn't know that. thanks Ken. 
 the 8.8.8. driver 512 led control
 
 Just checked again. Huh sorry. 
@@ -163,6 +163,7 @@ cube of fun. yes. will post soon
 Awesome!
 
 October 1
+copy of letter to CM in May
 Steve Justin <stevejustin1963@gmail.com>
 May 21, 2019, 11:14 AM
 to: chipchuck@colorforth.com
@@ -475,15 +476,18 @@ catching errors takes space so not needed if u know what ur doing.
 But I don't think there are actual bugs. That's what my tests are for.
 sj; maybe write a program in mint to check your mint program. 
 I would like to make things nicer. Crashes are not good.
+
 John , lets call it "Mint Lint",  yeah!
 I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. 
 Too many Forth rewrites...I need to release version 1.0 before looking at that.
+
 True id like to write most utilities in Mint.
 You will see a file there test.z80 it has a lot of tests.
 You can learn Mint but looking at it BUT unfortunately the assembler forces me to write \ as \\ .
 so you need to remove the second \ before typing the code onto the MINT command line.
 So you can do an array of 16 bit values by simply typing [ 1 2 3 ] Mint will allocate the array and return a pointer to it on the stack 
 and the length.
+
 You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
 That's pretty powerful for a simple language. 
 I want to do strings as well but ran out of room. Next version.
@@ -495,34 +499,20 @@ I'd appreciate any time you put into it.
 
 mint nice work
 
-Craig
-Craig Jones
-My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
-You sent
+Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+
 i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
-Craig
-Craig Jones
-Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
+
+Craig Jones; Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
 Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect!
-You sent
-cool
-You sent
-and the maths chip as well so mint can do higher maths i hope
-Craig
-Craig Jones
-Of course! it's all part of the fun!😂😉
-You sent
-Today at 1:33 PM
-1:33 PM
-You sent
-the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards
-You sent
-or ill take a stab
-Today at 2:03 PM
-2:03 PM
-Craig
-Craig Jones
-Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
+
+cool and the maths chip as well so mint can do higher maths i hope
+
+Craig Jones; Of course! it's all part of the fun!😂😉
+
+the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards, or ill take a stab
+
+Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
 I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
  
 
