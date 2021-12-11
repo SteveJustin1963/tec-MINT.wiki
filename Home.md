@@ -531,4 +531,37 @@ the port addressing needs a new circuit per CH advice, if u can pencil me a cct 
 Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
 I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
 
- 
+
+11dec2021
+
+56000 44 / .
+00032
+.
+01272
+
+hi what is the 32 ?
+You sent
+John
+John Hardy
+I'm not sure if it's documented well but it's the remainder, 56000 modulo 44
+You sent
+ok'
+4:25 PM
+John
+Sorry I meant to type more and got distracted. So the / is really "/ mod" and it returns two values. If you just want the whole number division you drop the modulus part.
+
+56000 44 / '
+John
+If you want just the modulus you swap the results and drop the division part
+
+56000 44 / $'
+John
+This means that every division is basically a fraction 
+
+56000 / 44 = 1272 32/44
+John
+No floating point arithmetic but no loss of accuracy either.
+John
+John Hardy
+(apart from 16 bit accuracy)
+5:51 PM
