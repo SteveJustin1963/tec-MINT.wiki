@@ -495,6 +495,40 @@ But you can print strings of text by typing hello, That's the backtick ` not ' .
 So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
 I'd appreciate any time you put into it.
 
+## SJ and CJ
 
+mint nice work
 
-11 dec 021
+Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+
+i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
+
+Craig Jones; Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
+Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect!
+
+cool and the maths chip as well so mint can do higher maths i hope
+
+Craig Jones; Of course! it's all part of the fun!😂😉
+
+the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards, or ill take a stab
+
+Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
+I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
+
+Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+
+i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
+
+Craig Jones; Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
+Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect!
+
+cool and the maths chip as well so mint can do higher maths i hope
+
+Craig Jones; Of course! it's all part of the fun!😂😉
+
+the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards, or ill take a stab
+
+Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
+I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
+
+ 
