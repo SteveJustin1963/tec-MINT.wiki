@@ -797,4 +797,3 @@ Ok that sounds interesting. You always have things on the go
 when i bottom out with lack of skill um a coma running to ya
 
 Well definitely do it. We'll solve it in Mint
-==
