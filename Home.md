@@ -495,7 +495,7 @@ But you can print strings of text by typing hello, That's the backtick ` not ' .
 So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
 I'd appreciate any time you put into it.
 
-## SJ and CJ
+### SJ and CJ
 
 mint nice work
 
@@ -532,7 +532,7 @@ Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I 
 I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
 
 
-11dec2021 
+### 11dec2021 
 SJ and JH
 
 56000 44 / .
@@ -541,396 +541,260 @@ SJ and JH
 01272
 
 hi what is the 32 ?
-You sent
-John
-John Hardy
+
 I'm not sure if it's documented well but it's the remainder, 56000 modulo 44
-You sent
-ok'
-4:25 PM
-John
+
 Sorry I meant to type more and got distracted. So the / is really "/ mod" and it returns two values. If you just want the whole number division you drop the modulus part.
 
 56000 44 / '
-John
+
 If you want just the modulus you swap the results and drop the division part
 
 56000 44 / $'
-John
+
 This means that every division is basically a fraction 
 
 56000 / 44 = 1272 32/44
-John
-No floating point arithmetic but no loss of accuracy either.
-John
-John Hardy
-(apart from 16 bit accuracy)
-5:51 PM
 
-16 dec 2001
+No floating point arithmetic but no loss of accuracy either.
+
+(apart from 16 bit accuracy)
+
+
+### 16 dec 2001
 sj and jh
 
 
-11:25 AM
-You sent
-HI John sorry to distrub in day time, quick ques, is it time to burn a rom from got/mint and try in tec1-d ?
-You sent
-git/mint
-John
+HI John sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ?
+
 Hi Stephen, it's a little early because Chris is still working on the low level routines and hasn't merged them back to the main repo yet.
 I think the place to look right now is https://github.com/crsjones/MINT where there is working code for the TEC-1F
 
 GitHub - crsjones/MINT: A minimal interpreter in Z80 assembly for the RC2014 Micro
 github.com
-John
+
 You'll need a bit banged serial connected to the TEC-1D, you can probably then run Chris's serial monitor. Once that is going Mint should drop in just fine
-John
-John Hardy
+
 We will be making a release shortly with everything in one place
-You sent
+
 thanks for answer. sorry to bug in the day
-John
-John Hardy
+
 No problem at all. Text any time. I'll reply when I'm able to
-9:51 PM
-John
-John Hardy
+
+
 Hi Stephen, we have put a fork of Mint and the Mint documentation into the tec1group. This will be the place where all the tec1 specifics will be made available in the next few days https://github.com/tec1group/MINT and https://github.com/tec1group/MINT-Documentation. You can see an example of creating a counter on the tec1 displays here https://github.com/tec1group/MINT-Documentation/blob/main/counter.md
 
 GitHub - tec1group/MINT: A minimal interpreter in Z80 assembly for the RC2014 Micro
 github.com
-You sent
+
+
 excellent, well done!!!
-You sent
+
 am in ur debt
-John
+
 It's shaping up to be pretty good. I'm pretty happy with it.
-John
-John Hardy
+
 We measured some rough speeds, Mint is at least 10 times faster than BASIC on a Z80, maybe a 10th the speed of native but we'll have to see
-You sent
+
 so for a 4 mhz clock is that like 40khz ? can a ratio be estimated ?
-John
+
 like a 400 MHz clock
-John
-John Hardy
-like a
-You sent
-?
-John
+
+
 we need to come up with more representative programs in native and mint to get a fair comparison, right now we are just doing raw loops with noting in them
-John
-John Hardy
+
 On a 4Mhz Z80 run Mint, it would be a 10th of the speed of native, that's a guess, so that means it would act like a native z80 running at 400 KHz
-You sent
+
 wow thats fast, i am cracking to code on it
-John
-John Hardy
+
 Given that the original tec-1 ran at like 100Khz and Mon-1 expects that to do the music, I think we have enough speed. 😉 I was worried about this for a while but it seems pretty good. I need to give it more realistic benchmarks though, ones with calculations before I make too many claims.
-John
+
 Yeah take a look at this example because it uses a number of Mint concepts, you can use the documentation https://github.com/tec1group/MINT-Documentation/blob/main/counter.md for more explanations or just ask me
 
 GitHub - tec1group/MINT-Documentation: Markdown documentation for MINT
 github.com
-John
-John Hardy
+
 documentation: https://github.com/tec1group/MINT-Documentation/blob/main/All_Chapters.md
 
 GitHub - tec1group/MINT-Documentation: Markdown documentation for MINT
 github.com
-You sent
-You sent
-speed monster
-John
-I really don't know why BASIC was the only option back in the 1980s
-There was one Forth based Sinclair clone but not much else
-John
-John Hardy
+
+
+I really don't know why BASIC was the only option back in the 1980s, There was one Forth based Sinclair clone but not much else
+
 These days its all MicroPython but thats slow too on small machines
-You sent
+
 maybe the change was so radical, forth can look off world to the lazy eye. it's a good ques. maybe the syntax put pll off. i think its super good
-You sent
 or the lack of higherlevel maths
-John
-John Hardy
+
 Yeah it's probably fell between the stools, neither machine code nor high level language. The target for Mint is for machine code programmers who want to prototype quickly. The interactivity and no assembler or compiler is the main selling point. But you still need to understand bits, bytes, memory and ports
-You sent
-its perfect 😍
-You sent
-i want to write a sine function
-John
-John Hardy
+
+its perfect 😍 i want to write a sine function, or log or roots
+
 I think you'll find it useful
-You sent
-or log or roots
-You sent
-yay!
-John
-John Hardy
+
 Ok let me assist you because there's probably a lot to learn for both of us.
-You sent
-sure
-You sent
-pls
-John
+
+sure, pls
+
 The techniques of Forth style programming can be daunting at first but I think there are some good practices to learn. Also I though Mint is easier to use than Forth. Anything you learn in Mint can be applied to Forth however
-John
-John Hardy
+
 The best thing is there are lots of global variables available so you can get away with less stack juggling
-You sent
+
 i thought of that so many variables and forth is just a stack. perhaps a first step is take all the regular forth words and line up to mint, then write mint code to bridge all the gaps them build up from there; to evolv a libry
-John
-John Hardy
+
 Yes. I mean you can create variables in Forth but I find variables easier especially while learning and still trying things out.
-You sent
+
 the var will be like basic is
-John
+
 The system is still limited though, keep in mind it's a 2K language but we can explore how to work with those limitations and to expand and improve them
-John
+
 Yes like BASIC
-John
-John Hardy
+
 Tiny basic, the smallest basic is 4k
-You sent
+
 can i ask, as u code in mint, its filling the 2k ram, if i add more ram i can gorw the code
-John
-John Hardy
+
 Yes
-You sent
+
 cool
-You sent
+
 i was worried it was like ramless, just rom, but thats just wrong
-You sent
+
 i shud look at the asm and understand it
-John
+
 No it uses a heap, you don't always have the use the variables. You can create arrays of any length in memory
-John
-John Hardy
+
 Yeah a big part of introducing Mint to the TEC-1 group should be the explain how the ROM works
-You sent
+
 yes
-You sent
+
 trampoline seemed new
-John
-John Hardy
+
 That's a definite speed feature I learned from Australian forther Peter Jackaki. It means you only need to look up a byte instead of a 16 bit word, this makes the lookup much faster, maybe double
-You sent
+
 cool
-John
-But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page (hence the"trampoline" which is Ken's term he learned from the Gigatron guys)
-John
-John Hardy
-So you put you primitives in that first page and jump out for the longer routines
-You sent
-whats that about pages, is it the jmp is limited 255
-You sent
-oh to stayin range
-John
-John Hardy
-A byte gives you one in 256 bytes to jump to. You can put a routine right there or a jump. Short really common routines are inlined in the 256 bytes but you can't fit everything in there
-You sent
-got it
-John
-John Hardy
-So all the classics are there like dup, drop, swap etc
-You sent
+
+But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page (hence the"trampoline" which is Ken's term he learned from the Gigatron guys), So you put you primitives in that first page and jump out for the longer routines
+
+A byte gives you one in 256 bytes to jump to. You can put a routine right there or a jump. Short really common routines are inlined in the 256 bytes but you can't fit everything in there. So all the classics are there like dup, drop, swap etc
+
 so the classic toggle a led, what wud the mint code look like ?
-John
-John Hardy
+
 If it's on say port 2, bit 1
 
 1 2\O 0 2\O
-You sent
-wow simple
-John
+
 2\I reads the port and puts the result in the stack
-John
-John Hardy
+
 \I and \O are examples of \ commands, that's how I expanded the vocabulary from tiny languages like STABLE and made it more capable like Forth
-You sent
+
 cool.. so we can make code example retro spectivly to all past code examples issues TE10-16
-You sent
-nice
-John
-John Hardy
+
 Yes exactly
-You sent
+
 i think revisiting all past asm code proj shud be converted to mint, that will prov how good it is
-John
+
 I think they would make good examples.
 
 A flashing LED might need a delay so maybe 😃 1000() ;
-John
-John Hardy
-Oh man
-You sent
-lol
-John
-I meant : D
-John
-John Hardy
-That's a hassle, I hate emoticons now
-You sent
+
 and take code expls from basic and convert to mint, or from fortran, or from python
-John
+
 There are some advanced examples.
-John
-John Hardy
+
 I implemented map, reduce and filter over arrays
-You sent
-there is a text book on scientifc forth, thats worth conversion to mint as well
-You sent
-i still dont undrsnd arrays, i know in math but not sure in cpde
-You sent
-code
-John
-I'll demonstrate. There is a lot of power in arrays
-John
-Don't worry about understanding this yet. Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md
+
+there is a text book on scientifc forth, thats worth conversion to mint as well, i still dont undrsnd arrays, i know in math but not sure in cpde
+
+I'll demonstrate. There is a lot of power in arrays.
+Don't worry about understanding this yet. 
+Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md
 
 GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
 github.com
-John
-John Hardy
+
 It shows how you can do a bunch of different actions with little code
-You sent
-ok cool
-You sent
-thanks for the chat sorry i am not a top programmer.
-John
+
 I hope you find this useful. It's main job is to fill the gap between full on assembly language which I consider to be hard and interfacing to hardware. So Mint is not meant to be advanced. Hopefully we can improve it to make it more useful.
-John
+
 I think Craig is enjoying playing with it with his hardware so I think it may work out good for a few people who like to make things. I'm not expecting it to be a good success outside of say three or four people in the group.
-John
-John Hardy
+
 Any way I'd say your interest in forth on the TEC-1 was a big part of the reason why Mint exists
-You sent
-really? yes i am manic for it. lol. what wud it take to get our 250 member to say wow, and get involved? have do find some outstanding project to put it in.
-John
-John Hardy
+
+really? yes i am manic for it. lol. what wud it take to get our 250 member to say wow, and get involved? have do find some outstanding project to put it 
+
 Yes for sure. I had you in mind as my target  🎯 😉audience
 
 Yeah we have to do HARDWARE projects with it. That is the only way to get tec-1 members interested in it I think
-You sent
-super
-John
+
 It's a lot easier for people to make hardware than to write software. There are some exceptions like Brian but most are hardware first people
-John
-John Hardy
+
 You can embed Mint in your machine code very easily too
-You sent
-thats interests me, is there an exaple ?
-John
-Like this
 
 CALL enter
 .cstr "Hello World"
 JP (IY)
-John
-John Hardy
+
+
 You need Mint to be in memory but then you can have your own code in rom too
-You sent
+
 so call mint from asm, as well as call asm form mint
-John
+
 zzzz prints zzzz in Mint
-John
+
 Yes to call ASM from Mint
 
 You could load some code in an array
 
 \[ #c3 00 00 c9 ] \X
-John
+
 That's just one way but \X executes machine code
-John
-John Hardy
+
 I'll need to check but RET returns you to Mint
-You sent
-wow
-John
+
 So you will find some Mint code inside the ROM
-John
-John Hardy
+
 I handled a few things like printing the stack and driving the backspace key using Mint code
-You sent
-i see, i saw that in asm
-You sent
-is the ? suposed to list the words or something
-You sent
-or i got it wrong
-John
-John Hardy
+
+to list the words or something
+
 Ctrl-L lists the words
-You sent
-ah
-John
-John Hardy
+
 You use ? To get the address of a definition
 
 :A 100 . ;
+
 ?A gets you the address of this definition
 
 ?A \G  would run the Mint code at this address
+
 \G executes Mint code
+
 \X executes machine code
-You sent
-thx
-John
+
 There's a lot there and the documentation is still a bit basic. Check the README for a brief explanation of all the commands
-John
-John Hardy
+
 But it's only 2K so you'll learn a lot just from reading the source
-You sent
-You sent
-i dont want to wear u out john, u are very helpful and explain things perfect
-John
-John Hardy
-No trouble at all. Of course I like try talk about this stuff! I'll give you time to try stuff out. I don't want to overwhelm you with too much information. But please don't hesitate to ask me any time. I can always respond when I'm free to. I'm keen to hear what you think about it.
-You sent
+
+I like try talk about this stuff! I'll give you time to try stuff out. I don't want to overwhelm you with too much information. But please don't hesitate to ask me any time. I can always respond when I'm free to. I'm keen to hear what you think about it.
+
 ok will do, thanks john.
-John
-John Hardy
+
 Cheers Stephen. Chat again soon.
-You sent
-thanks an cheers, 69
-You sent
-69 is radio code
-John
 John Hardy
 10-4
-You sent
-oh thats it 104
-You sent
-or 67
-You sent
-not sure
-John
+
 John Hardy
 I haven't thought much about those stuff before the TEC-1! I used to have a CB radio
-You sent
-oh its 73 i googleed it
-You sent
-cb ahhh memories
-You sent
-these will be a radio project for the tec1. am cooking one
-John
-John Hardy
-Yeah that was the internet before the internet. Very local, very noisy, but kind of cool for a while. I got into Z80s around that time
-You sent
-there
-John
-John Hardy
-Ok that sounds interesting. You always have things on the go
-You sent
-when i bottom out with lack of skill um a coma running to ya
-John
-John Hardy
-Well definitely do it. We'll solve it in Mint
-You sent
-John
-John Hardy
-Ok bye for now
-You sent
-bye 73
-Write to John Hardy
-Aa
 
+oh its 73 i googleed it
+
+there will be a radio project for the tec1. am cooking one
+
+Ok that sounds interesting. You always have things on the go
+
+when i bottom out with lack of skill um a coma running to ya
+
+Well definitely do it. We'll solve it in Mint
+==
