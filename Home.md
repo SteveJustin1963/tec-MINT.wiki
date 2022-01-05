@@ -800,56 +800,23 @@ Well definitely do it. We'll solve it in Mint
 
 ====
 \
-Oh one more thing
-John
-John Hardy
-You sent
-yes
-You sent
-am drooling
-You sent
 CJ is doing serious work
-John
-John Hardy
 It's really good for hardware. Yeah I think he's digging it 😄
-You sent
-You sent
-super
-You sent
-why not put htis on the tec-1 site looks like its really working
-John
-John Hardy
+why not put this on the tec-1 site looks like its really working
 Yeah we'll definitely do it shortly
-You sent
 ok ill leave it to the team,. super
-John
 I think Craig wants to do the 7 segments first because it's very TEC-1
-John
-John Hardy
 Yeah cheers. I just thought you'd like to see it working
-You sent
 yes thanks now cant sleep
-You sent
-jokes
-John
 John Hardy
 😆
-12/18/21, 12:01 pm
-John
-John Hardy
 Hi Stephen. Just to let you know, we'll be doing the first Mint post this evening. 
-
 The TEC-1 Mint ROM code is already up on the tec1group/MINT repo
-12/18/21, 1:02 pm
-You sent
-super
-12/21/21, 10:33 am
-You sent
 crt-p then . . . . . . . then ctr-p weird numbers
-You sent
-=>                                                                            
 
-                                                                                
+'
+=>                                                                            
+                                                                               
 ......                                                                        
 
 00000 00000 00000 00000 00000 00000                                             
@@ -863,87 +830,41 @@ You sent
 ......                                                                        
 
 65534 65534 65534 65534 65534 02172                                             
-John
+'
 Hmm, that's a bug
-John
 Hmm I know what it is
-John
 This is the latest code right?
-John
-John Hardy
 I made some changes last night which might have caused it
-You sent
 from site https://github.com/monsonite/MINT
-
 GitHub - monsonite/MINT: A minimal interpreter in Z80 assembly for the RC2014 Micro
 github.com
-You sent
 i was trying to crash it thwoing stuff at it
-You sent
 like letters and number s then ctr-p then lots of dots .....
-You sent
 seems have to be careful, thats ok
-You sent
 am going thru the readme learing ch by chap
-John
-John Hardy
 I am trying to make it robust but it looks like I broke something. So keep throwing stuff at it. I'll try to fix it. I think I've seen the bug come up
-You sent
-cool
-John replied to you
-Original message:
 am going thru the readme learing ch by chap
-John Hardy
 Excellent!
-You sent
 i have no excuse not to code now!!
-John
-John Hardy
 I'm writing another tutorial in addition to this one, a bit more problem oriented
-You sent
 not coding in mint excludes you from tec-1 club, haha
-John
-John
 That's a controversial statement! But we can do anything.
-John
-John Hardy
 Brian has shown the most interest apart from you. I'm going to put together more TEC-1 specific examples
-You sent
 i wudnt exlude any poor souls
-John
-John Hardy
 Check out the Mint-cookbook repo. Only one example in it so far but it will grow over the coming days
-You sent
 cool will do
-John
-John Hardy
 Also check out the tutorial I'm writing there https://github.com/tec1group/MINT-cookbook/blob/main/mint-tutorial.md
 
 GitHub - tec1group/MINT-cookbook: A place for small projects, tips and recipes related to MINT programming on the TEC-1
 github.com
-You sent
-John
 It's slightly different from the text Ken wrote
-John
-John Hardy
 different approach
-You sent
-12/21/21, 3:45 pm
-John
-John Hardy
 hi Stephen I pushed a quick fix into the repo so you should have a more stable version now. The issue was just with ^P. 
 let me know if you see anything else that's not quite right
 
 Just pull again from github into asm80 to get the latest
-You sent
-You sent
-thanks
-John
-John Hardy
-12/21/21, 4:14 pm
-You sent
-am pushing it to hard
-You sent
+
+'
 MINT V1.0                                                                       
                                                                                 
 1 2 3 4 5 6 7 8 9                                                             
@@ -983,119 +904,69 @@ MINT V1.0
  00613 52713 64997 00038 28416 33229 59901 58649 00006 04577 58845 59901 58703 0
 0038 26861 19833 57833 64887 36474 09079 34427 53729 59901 58845 59901 58634 098
 39 34657 54794 59901 00000
-John
-John Hardy
+'
+
 Ok yeah. Underflowing the stack is going to cause issues with the print stack routine. I'll have to see what I can do. The problem with underflows is that the depth of the stack becomes negative. Print Stack is supposed to detect negative numbers but it's not working too well at the moment obviously.
-John
-John Hardy
 If you treat a negative number as a positive one accidentally it's going to be a really big positive number. -1 is $FFFF for example
-You sent
 i see. my fault tested the metal too hard.
-You sent
 stay within safe limits better
-John
-John Hardy
 It's good. I will see what can be done to make it more robust.
-12/21/21, 5:29 pm
-You sent
 where do u post the newest git?
-John
-John Hardy
 The latest is at https://github.com/monsonite/MINT the TEC 1 group is gets synchronised manually. I haven't done that yet so use the monsonite one for asm80 emulation
 
 GitHub - monsonite/MINT: A minimal interpreter in Z80 assembly for the RC2014 Micro
 github.com
-You sent
-12/21/21, 5:58 pm
-You sent
 u disabled ctrl-p
-John
-John Hardy
 I didn't but I might have broken something. I'll have a look. Obviously I haven't had a lot of time today
-You sent
 pls dont do it now no rush
-You sent
 it works enough
-12/21/21, 6:31 pm
-John
-John Hardy
-John
-John Hardy
 I've got a few things to look at tonight. I'll let you know when I've got something worth looking at.
-You sent
-12/21/21, 9:50 pm
-John
-John Hardy
 OK I think I finally fixed the if...then...else mechanism which was also breaking ctrl P
-
 even if you underflow the stack it should still keep working (printing just => for a negative stack depth)
-
 So pull from https://github.com/monsonite/MINT into asm80 and continue to experiment
-
 As long as its the latest code, ctrl-P should work. Please let me know if you cant get it to work. 
-
 Also keep trying to crash the command line. It is valuable info especially if you know the steps that led to the crash. This will help me improve the robustness. Unfortunately crashes ruin the interactive experience so I'm trying to reduce the most common cases.
-
 The piece of code I was trying to get working is \()() .... this is the IF THEN ELSE mechanism of MINT.
+You put a condition of TRUE (1) or FALSE (0) in front of \( then you put the "then" clause and close with ) then else clause then follows between ( and ). 
 
-You put a condition of TRUE (1) or FALSE (0) in front of \( then you put the "then" clause and close with ) then else clause then follows between ( and ). For example:
-
+'
+For example:
 2 3 < \(true)(false)
-
 true
-
+'
 The problem I was having was that it wasn't nesting inside loops and I was using that to drive the code behind ctrl-P
-
 Anyway it seems to be working now. Please keep the bug reports coming they are really helpful.
-
 GitHub - monsonite/MINT: A minimal interpreter in Z80 assembly for the RC2014 Micro
 github.com
-John
+
+'
 2 3 < \(`true`)(`false`)
-John
-John Hardy
 Facebook mangles MINT code but you can preserve code in messenger by starting with ``` on a line by itself and ending with another ``` on a line by itself.
-12/21/21, 10:16 pm
-You sent
-You sent
+
 ctr-p does nothing
-John
 weird
-John
 can you see the other ctrl keys do anything?
-John
-John Hardy
 ctrl-L lists your definitions
 
 :A 100. ;
 
 ^L
-You sent
 crt-h is ok
-You sent
 yep crt-L works
-You sent
 is it up case P?
-John
 no any case
-John
-John Hardy
 so you imported the repo from github into asm80 the normal way
-You sent
 yep
-You sent
 the number wrapping erors gone
-John
-John Hardy
+
+'
 MINT.asm line 1257 looks like this?
 printStk:                   ;= 40
         call ENTER
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
-You sent
-wait
-You sent
-yes same
+'
+xxxxxxxxxxxxxxxxxxxxxxxxx
 You sent
 '''
 You sent
