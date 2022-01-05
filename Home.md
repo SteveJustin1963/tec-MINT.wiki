@@ -1172,12 +1172,7 @@ I fixed that ctrl-P issue now I think
 12/23/21, 11:03 am
  
 HI , ok ill try soon. whats the max stack depth and per line entry depth ? how many characters can i send before CR? to test i suppose don't test outside of capability then its not an error. if a send a long string of ..... then maybe i am making an error.
- 
- 
-  unsent a message
- 
- 
-  unsent a message
+  
  
  
 There's ~128 slots on the stack. If you overload it you'll overwrite ROM. Not an issue for real hardware but maybe one for asm80 emulation.
@@ -1185,11 +1180,8 @@ There's ~128 slots on the stack. If you overload it you'll overwrite ROM. Not an
 No normal Mint program will use anything more than a two dozen slots.
 
 The input buffer is 256 characters long. I don't currently have a limit check on that so don't go too long, it might overwrite memory. I'll see what I can to fix that
-12/23/21, 11:30 am
- 
-thanks
-12/24/21, 10:37 am
- 
+
+' 
 MINT V1.0                                                                       
                                                                                 
 > 22 33 44                                                                      
@@ -1222,7 +1214,8 @@ MINT V1.0
 > \D .                                                                          
 65532     (\D . stopped working)                                                                         
 >
- 
+'
+
 i think you are popping more than you are pushing
  
 I think I might be able to put in some protection against that when in interactive mode
@@ -1280,7 +1273,7 @@ it's potentially a pretty serious issue
  
 anything that pops above the stack is not good
  
- 
+'
 .ORG RAMSTART
         
             DS DSIZE
@@ -1300,7 +1293,8 @@ vS0:        DS 2                ; a
 vBase16:    DS 2                ; b
 vTIBPtr:    DS 2                ; c
 vDefs:      DS 2                ; d
- 
+'
+
 was hoping crt-p wud be rock solid as its a checking tool to see wer ur at
  
 \D is
@@ -1398,10 +1392,10 @@ what is the remainder of the division 5/10? 5
  
  
 (it's the numerator)
-4:35 pm
+ 
  
 if it goes in 0 then 10 is still left over ?
-5:07 pm
+ 
  
 No. It's a modulus of 10. It's the top part of the fraction
  
@@ -1484,7 +1478,7 @@ to control the motors
 or read the rotary encoder and go back the otherway
  
 i have to see how stellaris does it, maybe they are fraction codes
-5:50 pm
+ 
  
 The alternative to ratios is fixed point arithmetic. The results need to be scaled
  
@@ -1503,6 +1497,12 @@ No its all good. It comes up in forth discussions as well
  
  
 In Forth there is usually a third stack just to handle floating point numbers
- 
+ooo
+
+
+
+
+
+
 
 
