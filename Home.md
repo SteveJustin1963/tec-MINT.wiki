@@ -10,7 +10,7 @@ Jan 2, 2021,
 Hey Stephen, I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. 
 I agree we need to bring it to the z80. It's much simpler than forth to implement
 
-HNY John ! Thanks for agreeing, I went for it like a candy eyed child, compact, fast, sweet and most of all esoteric. 
+HNY   ! Thanks for agreeing, I went for it like a candy eyed child, compact, fast, sweet and most of all esoteric. 
 For its code size, an experienced programmer could z80 it, in short time. 
 
 Sandor is also Hungarian like me, though he is from the old world and I from Sydney, none the less we connected as friends. 
@@ -57,7 +57,7 @@ Forth is written to start at 0 because that's where reset puts the PC but if you
 I can test all this but what about the interrupt vector problem? 
 There are ways around then but interrupt mode 2 is fairly complicated
 
-thanks John, Ill have to study on int modes. 
+thanks  , Ill have to study on int modes. 
 
 btw whats the way to find each code block for each forth word? 
 was hoping to use them as subs in asm code am writing.
@@ -113,7 +113,7 @@ yes that's one of those z80 instructions. we tend to still only use the 8080 app
 or something. I need to think about this a bit more.
 
 Jul 29
-HI John. appreciate your devotion and quality of all your public communication. I struggle with that. Btw i saw your zedforth, wow its tiny. is it finished? ur reddit post was interesting with balancing out register use statistically. Sydney lock down keeps me in front of the pc too much. Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
+HI  . appreciate your devotion and quality of all your public communication. I struggle with that. Btw i saw your zedforth, wow its tiny. is it finished? ur reddit post was interesting with balancing out register use statistically. Sydney lock down keeps me in front of the pc too much. Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
 
 Hi Stephen, ZedForth is tiny because it's mostly empty! It's under active development at the moment but it's really unfinished so don't infer too much from it just yet. 
 I am writing this the "right way" this time but using Test Driven Development (TDD) strategies as much as possible. 
@@ -131,7 +131,7 @@ ZedForth is my third attempt. I hope to get out of this cycle of writing and rew
 Eventually we will have a decent Forth so that people can stop running BASIC 🤮
 August 9
 
-hi John. is it time to test drive Zed yet?
+hi  . is it time to test drive Zed yet?
 
 Good question! 🙂 Still a week or two away. 
 I've got most of the parts in place but right now it can only run tests, not the command line.
@@ -268,7 +268,7 @@ Hi Stephen!
 Mint is going to rock the TEC-1. or at least I hope you'll like it.
 It's very close to complete and should run on a classic TEC-1 even without a 6850 ACIA
 
-HI John, wow that's good news, rock it!! you guys work so quietly, 
+HI  , wow that's good news, rock it!! you guys work so quietly, 
 i feel like no ones doing anything, but it's not true. 
 High compliments to you and the the teams doing all this. 
 Will be splendid to read the details and i am behind any effort to spread the news.
@@ -293,7 +293,7 @@ Yes otherwise you're just narrating a language specification.
 
 The Mint language as you know started out as Ken's little language other but I've basically taken over the entire project 
 and turned it into a very cut down Forth. 
-I used my experience implementing Sandor's STABLE language to fix the original MINT but all the really good ideas come from my experience in writing Forth systems. So a blend of 3 or more!! roll ur own!! John "Exactly !" The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. It's a batteries included language. 
+I used my experience implementing Sandor's STABLE language to fix the original MINT but all the really good ideas come from my experience in writing Forth systems. So a blend of 3 or more!! roll ur own!!   "Exactly !" The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. It's a batteries included language. 
 
 sj; cool, have u been inspired by APL style ?
 
@@ -329,10 +329,10 @@ I'm working with Craig to then design it to work with 8K. Then I think it will b
 Even now there are parts of it that are written in Mint itself. 
 The text line editor and the backspace handler is written in Mint 😅
 
-so right now mint can do prog, drive and read ports etc ? John- Yes, You can do anything that machine code can do including 
+so right now mint can do prog, drive and read ports etc ?  - Yes, You can do anything that machine code can do including 
 accessing all the TEC-1 hardware
 
-so right now i could burn a rom drop it in and bang to port ? John -Yes
+so right now i could burn a rom drop it in and bang to port ?   -Yes
 
 That might make exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in mint
 
@@ -477,7 +477,7 @@ But I don't think there are actual bugs. That's what my tests are for.
 sj; maybe write a program in mint to check your mint program. 
 I would like to make things nicer. Crashes are not good.
 
-John , lets call it "Mint Lint",  yeah!
+  , lets call it "Mint Lint",  yeah!
 I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. 
 Too many Forth rewrites...I need to release version 1.0 before looking at that.
 
@@ -499,7 +499,7 @@ I'd appreciate any time you put into it.
 
 mint nice work
 
-Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and   have squeezed a lot into the 2k space of the original TEC ROM.
 
 i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
 
@@ -515,7 +515,7 @@ the port addressing needs a new circuit per CH advice, if u can pencil me a cct 
 Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
 I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
 
-Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and   have squeezed a lot into the 2k space of the original TEC ROM.
 
 i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
 
@@ -565,7 +565,7 @@ No floating point arithmetic but no loss of accuracy either.
 sj and jh
 
 
-HI John sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ?
+HI   sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ?
 
 Hi Stephen, it's a little early because Chris is still working on the low level routines and hasn't merged them back to the main repo yet.
 I think the place to look right now is https://github.com/crsjones/MINT where there is working code for the TEC-1F
@@ -779,13 +779,13 @@ But it's only 2K so you'll learn a lot just from reading the source
 
 I like try talk about this stuff! I'll give you time to try stuff out. I don't want to overwhelm you with too much information. But please don't hesitate to ask me any time. I can always respond when I'm free to. I'm keen to hear what you think about it.
 
-ok will do, thanks john.
+ok will do, thanks  .
 
 Cheers Stephen. Chat again soon.
-John Hardy
+ 
 10-4
 
-John Hardy
+ 
 I haven't thought much about those stuff before the TEC-1! I used to have a CB radio
 
 oh its 73 i googleed it
@@ -808,7 +808,7 @@ ok ill leave it to the team,. super
 I think Craig wants to do the 7 segments first because it's very TEC-1
 Yeah cheers. I just thought you'd like to see it working
 yes thanks now cant sleep
-John Hardy
+ 
 😆
 Hi Stephen. Just to let you know, we'll be doing the first Mint post this evening. 
 The TEC-1 Mint ROM code is already up on the tec1group/MINT repo
@@ -966,329 +966,230 @@ printStk:                   ;= 40
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
 '
-xxxxxxxxxxxxxxxxxxxxxxxxx
-You sent
+
 '''
-You sent
+'
 printStk:                   ;= 40
         call ENTER
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
 
 ;*******************************************************
-You sent
 ''''
-You sent
-cut past
-John
-John Hardy
+
+'
+
 it's weird that it stopped working because i didnt intend that
-You sent
 emulate also compiles so chnages will take
-You sent
 i found the problem
-John
-John Hardy
 OK and you are running TEC-1ROM10.z80
-You sent
 i have a TSR for APL in background i killed it
-You sent
 it works now, F....
-You sent
 so sorry
-John
-John Hardy
 ahhh was the key being intercepted?
-You sent
 yep. i play with APL with that weird keybeard
-John
 right! awesome
-John
-John Hardy
 Ive never done anything with APL, a project for another day
-You sent
 too much to learn , ur skill level does my head in
-You sent
 lol
-You sent
 i like APL, has that roots feel
-John
 yes I like the idea that its all arrays based. I feel there is something cool about that for small languages
-John
-John Hardy
 all the chars are weird but anyway
-You sent
 so true. did crt-p went made started dumping endless 5 group numners, lol
-John
-John Hardy
 so is it working now
-You sent
-You sent
 i hit reset to stop it
-John
 OK I need to prevent that
-John
-John Hardy
 that's an underflow but it shouldn't print anything if the stack is like that
-You sent
 doing crt-p a few times is always ok, but if doing a row of ....... then crt-p again, bug
-You sent
 underflow?
-You sent
 nedagtive stack position?
-You sent
 negative
-John
-John Hardy
 yes
-You sent
 so me putting a long row of ....................... is digging into the negatove range
-John
-John Hardy
 so you pushed 5 numbers, printed stack, dot printed 7 numbers, print stack. The depth of the stack \D should have been negative and the test for negative numbers should have kicked in
-You sent
 im doing something eligal
-John
-yes try \D
-John
+yes try 
+'
+\D
 1 2 3 \D
-John
 .
-John
-John Hardy
 ..... \D .
-You sent
-John
-John Hardy
+'
 Yeah so \D pushed the depth of the stack on  the stack
-You sent
 what is \D not in manual
-John
 10 20 30 \D .
-John
 hmmm correct!
-John
-John Hardy
 I'll put it in.
-You sent
-lol
-You sent
-John replied to you
-Original message:
 what is \D not in manual
-John Hardy
 good catch. it is now
-You sent
 wrong answer ?
-You sent
 shud be 5
-You sent
 5 deep
-John
-John Hardy
 yeah but you did ....... first. I agree its the wrong answer
-You sent
-John
-John Hardy
 I was expecting a higher number so my test is failing
-You sent
-ok
-You sent
 needs work
-John
-John Hardy
 Indeed, I have a few ideas, the \D should be returning a bigger negative number. I'll look into it
-You sent
 mint is fun
-You sent
 baby stuff for u sorry
-John
 not at all this has been a really interesting challenge
-John
-John Hardy
 also the size constraint has been very tricky. im really pleased with what i managed to squeeze in. it's fairly decent. It's got arrays
-You sent
 i am stoked as well. its super excellent
-John
 but every modification usually involves shift routines around to fit
-John
-John Hardy
 it's better than basic
-You sent
 agree
-John
 Mark Jelic remains unconvinced about it. he think its harder than assembly but I actually think is hard because he already knows this hard thing which took him years to learn and finds the simpler thing harder because its unfamiliar.
-John
-John Hardy
 It's the difference between "easy" and "simple". Easy is the thing you already know. Simple is the thing with less complexity.
-You sent
 new stuff is exciting and the possiobilities, id never trade into simple
-You sent
 unless its "irreducible complexity"
-John
-John Hardy
 simple can sometime be hard
-You sent
 i gues am avoide "lazy"
-John
-John Hardy
 I'm a big fan of simple, it's harder to reduce complexity than it is to increase it
-You sent
 chalenge is good
-John
-John Hardy
 Learning new concepts is harder but the end result can lead to greater simplicity. It's like mathematics where someone talks about the elegant simplicity of an unfamiliar concept. It takes work to get to simple
-You sent
 wow so true!
-You sent
 good point for ur opeening speech at the tec-1 conference
-You sent
+ 
 lol, the day will come
-John
+ 
 hehehe
-John
-John Hardy
+ 
+ 
 we should do it!
-You sent
+
 there is a profound phlosphy in computer-dcience
-You sent
 wud be cool
-You sent
 250 old nerds
-John
 hehe
-John
-John Hardy
 50 year old teenagers 😉
-You sent
+ 
 😆😆
-You sent
+ 
 am suprised the group hasnrt reacted fmore to mint
-John
+ 
 its why I still have to choose my words carefully when I talk about TE
-John
+ 
 I'm not
-John
-John Hardy
+ 
+ 
 they are deeply conservative
 
 
 frankly only a few are creative and they have taken to Mint, less than a handful
-You sent
+ 
 oh. ok we have to crank out some project to draw it in
-John
+ 
 yeah we have to be like the magazine
-John
-John Hardy
+ 
+ 
 lots of projects, lots of repetition
-You sent
+ 
 exactly
-John
-John Hardy
+ 
+ 
 it will get there but it needs perseverance. I want to go bigger with mint than this group but it needs a lot of work no matter what
-You sent
+ 
 i agree, its a big beakthru, i am sticking with it
-You sent
+ 
 so u can write mint code fast now
-You sent
+ 
 i have just strated
-You sent
+ 
 started
-John
-John Hardy
+ 
+ 
 Yes it takes a while.
 
 My advice is to forget other languages and think about it like assembly for an imaginary 16 bit cpu
-You sent
+ 
 a new opcode
-John
+ 
 Use lots of definitions and keep them short, like 30-40 chars long
-John
+ 
 each definition should only do one simple thing
-John
+ 
 it will be made up of groups of commands, use spaces to separate them when it makes sense
-John
+ 
 Use variables rather than a lot of stack juggling, you have a..z \a..\z
-John
-John Hardy
+ 
+ 
 don't pass too many arguments in a definition, just 1 or 2, maximum 3. This is not C
-John
-John Hardy
+ 
+ 
 so this is kind of like the advice that Chuck Moore gives. The beauty of MINT and Forth is that composition, in the mathematical / algebraical sense is easier than with other languages. You can make these short reusable pieces, test them thoroughly and then just join them together like legos
-You sent
+ 
 perfect
-You sent
+ 
 i got all those good  vibes
-You sent
+ 
 lego stacking
-John
-John Hardy
+ 
+ 
 Yes I really like that. I think it's extremely powerful
-You sent
+ 
 had a thought is it possible the emulator is too slow and the code cant recover quick enought to execute properly? like a race condition between emulator and mint
-You sent
+ 
 so the errors are fake ?
-John
+ 
 no I think the errors are correct. the emulator will be in sync with the mint engine. it prints slowly though, so I/O is much slower than on real hardware. Mint without serial i/O is very fast, so great for hardware
-John
-John Hardy
+ 
+ 
 I'll fix the errors. You've given me plenty to go on
-You sent
+ 
 ok welcome. ill try and make some real code within a week
-John
+ 
 excellent
-John
+ 
 btw anything you learn in Mint will help with Forth
-John
-John Hardy
+ 
+ 
 although now I'm more interested in Mint than Forth 😉
-You sent
+ 
 😉
-John
-John Hardy
+ 
+ 
 I'll be presenting Mint to the Forth2020 group in February
-You sent
+ 
 awsome with ken etc.
-You sent
+ 
 u did the heavy lifting
-John
+ 
 yes, and Craig if he can stay up that late. It's tough
-John
+ 
 It's been a great collaboration but they let me take over in the areas I wanted to take over
-John
-John Hardy
+ 
+ 
 Craig's bit bang routines made it possible for the TEC-1. Eventually I hope to get USB working my original TEC-1 #1 but I still have some work to do on that. Hardware is not my strong suit these days 😉
-You sent
-we all pitch in a bit to make good. am going to bid u good nite. got a hard day tomorrow, thanks John for everything.
-John
-John Hardy
+ 
+we all pitch in a bit to make good. am going to bid u good nite. got a hard day tomorrow, thanks   for everything.
+ 
+ 
 cheers Stephen and thanks again for helping me track down that issue. Chat again soon
-You sent
+ 
 12/22/21, 11:53 pm
-John
-John Hardy
+ 
+ 
 I fixed that ctrl-P issue now I think
 12/23/21, 11:03 am
-You sent
+ 
 HI , ok ill try soon. whats the max stack depth and per line entry depth ? how many characters can i send before CR? to test i suppose don't test outside of capability then its not an error. if a send a long string of ..... then maybe i am making an error.
-John
-John Hardy
-John unsent a message
-John
-John Hardy
-John unsent a message
-John
-John Hardy
+ 
+ 
+  unsent a message
+ 
+ 
+  unsent a message
+ 
+ 
 There's ~128 slots on the stack. If you overload it you'll overwrite ROM. Not an issue for real hardware but maybe one for asm80 emulation.
 
 No normal Mint program will use anything more than a two dozen slots.
 
 The input buffer is 256 characters long. I don't currently have a limit check on that so don't go too long, it might overwrite memory. I'll see what I can to fix that
 12/23/21, 11:30 am
-You sent
+ 
 thanks
 12/24/21, 10:37 am
-You sent
+ 
 MINT V1.0                                                                       
                                                                                 
 > 22 33 44                                                                      
@@ -1321,65 +1222,65 @@ MINT V1.0
 > \D .                                                                          
 65532     (\D . stopped working)                                                                         
 >
-John
+ 
 i think you are popping more than you are pushing
-John
+ 
 I think I might be able to put in some protection against that when in interactive mode
-John
+ 
 I dont check while running the program if you have popped too many, a check like that would slow things down, but in inactive mode I might check for a negative stack pointer and set it back to zero
-John
-John Hardy
+ 
+ 
 in interactive mode*
-You sent
-You sent
+ 
+ 
 the tally of pop/push does it matter ? so long as stck is cleared
-John
+ 
 it's an interesting issue because people are going to do this. They don't know the state of the stack pointer
-John
-John Hardy
+ 
+ 
 it does but shouldn't
-You sent
+ 
 so how to manage the sp status ?
-John
+ 
 its a literal stack pointer so if you pop a lot then it could go below its starting state. It could be fixed with more pushes but I think it needs to be fixed for command lines use
-John
+ 
 \D.
-John
+ 
 65532 is the correct answer above (-1)
-John
+ 
 MINT doesn't automatically format numbers as signed so numbers about 32000 are actually negative numbers
-John
-John Hardy
+ 
+ 
 I'll think more about this. when \D goes into negative territory, it's basically an error state for the command line. I think it should be reset to 0 in that case
-You sent
+ 
 ok
-John
+ 
 When running a MINT program though I won't check it, just make sure they match
-John
+ 
 Chuck Moore got around this in his later forths by making his stacks circular
-John
-John Hardy
+ 
+ 
 so it didn't matter if pushes and pops were matched.
-You sent
+ 
 so then i hvnt found an error
-John
+ 
 But I don't think its too hard to match them in code
-John
+ 
 It's a sub-optimum solution 😉 "known behaviour"
-John
-John Hardy
+ 
+ 
 Like typing too long on a line, I think this is a bug from the interactive use perspective. So I'll fix it
-You sent
+ 
 i only did 3 ...
-You sent
+ 
 not deep
-John
+ 
 it's potentially a pretty serious issue
-John
-John Hardy
+ 
+ 
 anything that pops above the stack is not good
-John
-John Hardy
+ 
+ 
 .ORG RAMSTART
         
             DS DSIZE
@@ -1399,49 +1300,49 @@ vS0:        DS 2                ; a
 vBase16:    DS 2                ; b
 vTIBPtr:    DS 2                ; c
 vDefs:      DS 2                ; d
-You sent
+ 
 was hoping crt-p wud be rock solid as its a checking tool to see wer ur at
-John
+ 
 \D is
-John
-John Hardy
+ 
+ 
 but you shouldn't have this issue. I'll reset the stack pointer to 0 if it goes negative while in interactive mode
-You sent
-John
-John Hardy
+ 
+ 
+ 
 The data stack grows down like the return stack. Pop too many data items and then push some and it starts to write into the RAM of the return stack (!) fortunately the return stack is pretty large so I don't think that's a big issue but you can see that interactive mode pushing and popping needs to be made more robust
-You sent
+ 
 yep
 12/24/21, 3:04 pm
-John
-John Hardy
+ 
+ 
 OK I put in an extra check to deal with popping the stack on the command line. 
 If the stack pointer goes below the start of the stack it resets it to the start. It won't stop everything you might manage to do within a single line of text but it will do a better job of keeping MINT on the rails.
 12/24/21, 8:20 pm
-You sent
-Merry Christmas John, blessings to you and your family.!
-John
-John Hardy
+ 
+Merry Christmas  , blessings to you and your family.!
+ 
+ 
 Same you Stephen. Hope you have a good one.
 Fri 10:44 pm
-You sent
+ 
 happy new year. u made this year awsome.
-John
-John Hardy
+ 
+ 
 Thanks Stephen. All the best to you and your family. Hopefully 2022 will be even better!
-You sent
+ 
 yay
-John
-John Hardy
+ 
+ 
 😂
 1:24 pm
-You sent
+ 
 HI, after doing >< or = the original parameters are removed from the stack. why? is that normal ?
-You sent
+ 
 You unsent a message
-You sent
+ 
 You unsent a message
-You sent
+ 
 '
 10 5 /                                                                        
 => 00002 00000                                                                
@@ -1451,11 +1352,11 @@ You sent
 '
 shouldn't the second answer be 0 10 ?
 2:52 pm
-John
-John Hardy
+ 
+ 
 Can you paste that again but put ``` on a line above and ``` on a line below? that way I can be certain I got the text right
-John
-John Hardy
+ 
+ 
 is this the text?
 
 10 5 /                                                                        
@@ -1463,22 +1364,22 @@ is this the text?
 ' ' 5 10 /                                                                      
 => 00000 00005                                                               
 3:11 pm
-John replied to you
+  replied to you
 Original message:
 HI, after doing >< or = the original parameters are removed from the sta…
 yes this is normal. every operation consumes its arguments. if you want to preserve the two values you should copy them
-John
+ 
 to copy one argument, you duplicate it with "
-John
+ 
 to copy two arguments is tricky but easy to do with %%
-John
+ 
 % means OVER ( a b -- a b a )
-John
+ 
 %% means ( a b -- a b a b )
-John
-John Hardy
+ 
+ 
 So use %% before < > or = if you want to keep the values for a later calculation. Always assume that a command will eat its arguments
-John replied to you
+  replied to you
 Original message:
 '
 10 5 /                                                                        
@@ -1488,44 +1389,44 @@ Original message:
 …
 5 10 /
 => 0 5
-John
+ 
 this is correct
-John
+ 
 how many times does 10 go into 5? 0
-John
+ 
 what is the remainder of the division 5/10? 5
-John
-John Hardy
+ 
+ 
 (it's the numerator)
 4:35 pm
-You sent
+ 
 if it goes in 0 then 10 is still left over ?
 5:07 pm
-John
+ 
 No. It's a modulus of 10. It's the top part of the fraction
-John
+ 
 15 10 / 
 => 1 5
-John
+ 
 5/10 is 0 with 5 left over
-John
-John Hardy
+ 
+ 
 10/10 is 1 with 0 left over
-You sent
+ 
 so "left over" is not the implied meaning, its modulus used
-You sent
+ 
 confusing
-John
-John Hardy
+ 
+ 
 Modulus is the remainder. Same thing
-You sent
+ 
 so its not even left over, it was used
-You sent
+ 
 if the division was not able to run, then what keep 5
-You sent
+ 
 why keep...
-John
-John Hardy
+ 
+ 
 This is integer division, you end up with fractions. 5/10 gives you zero but you know there's more than zero. You can't express it as an integer but you can express it as a fraction. You know the denominator already (it's 10). The remainder or modulus is the numerator. 
 
 The answer is X whole numbers Y modulus.
@@ -1535,72 +1436,73 @@ X Y/10
 In this case that's
 
 O 5/10
-John
-John Hardy
+ 
+ 
 Obviously 5/10 can be rationalised further to 1/2
-You sent
+ 
 ok i see
-You sent
+ 
 have to think whole numbers
-John
+ 
 That's the complexity of not having floating point. But you get very good precision for rational numbers
-John
+ 
 1/3 instead of 0.33333333333 etc
-John
-John Hardy
+ 
+ 
 Irrational numbers like pi have to be approximated by fractions
-You sent
+ 
 so we lose precision
-You sent
+ 
 no rational for pi then
-You sent
+ 
 22/7 is not good enough
-John
+ 
 355/113 is a reasonable approximation. With bigger numbers on numerator and denominator you can get a higher and higher  degree of accuracy
-John
+ 
 Ultimately floating point is just a hack  like this
-John
-John Hardy
+ 
+ 
 Everything is an integer in computing
-You sent
+ 
 this is very interesting, have to rethink lazy notion of floating and get back to integers
-You sent
+ 
 leaving things as integers is a method i havnt got muy head around yet. due to lack of programing, hehe
-John
+ 
 The Z80 doesn't have a coprocessor
-John
+ 
 Unlike modern CPUs
-John
-John Hardy
+ 
+ 
 Yeah. You can implement floats in Mint but it's more work
-You sent
+ 
 when i get around to doing git/tec-scope i will have to think alot about fractions to figure out the coordinate system
-You sent
+ 
 stellaris can output co ords in serial io i hope to feed to the mint ap
-You sent
+ 
 to control the motors
-You sent
+ 
 or read the rotary encoder and go back the otherway
-You sent
+ 
 i have to see how stellaris does it, maybe they are fraction codes
 5:50 pm
-John
+ 
 The alternative to ratios is fixed point arithmetic. The results need to be scaled
-John
-John Hardy
+ 
+ 
 Floating point can also be done. Floating point is an integer part (mantissa) representing a number starting with 0.xxxxxxxx and an exponent part representing a power of 10 (or 2). It's the equivalent of scientific notation for large numbers.
-You sent
+ 
 gotchya, sorry about dum basic ques, shudnt load u with it.
-John
+ 
 To add two floating point numbers you have to scale them so they both have the same exponent and then add the mantissas. Ie to add 0.123x10^9 to 0.1111x10^10 you have to scale the first one to 0.0123x10^10 then add them.
 
 0.0123x10^10 + 0.1111x10^10
 
 => 0.1234x10^10
-John
+ 
 No its all good. It comes up in forth discussions as well
-John
-John Hardy
+ 
+ 
 In Forth there is usually a third stack just to handle floating point numbers
-You sent
+ 
+
 
