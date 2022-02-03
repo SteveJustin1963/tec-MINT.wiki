@@ -1497,8 +1497,43 @@ No its all good. It comes up in forth discussions as well
  
  
 In Forth there is usually a third stack just to handle floating point numbers
-ooo
 
+000000000000000
+
+Wed 11:45 AM
+You sent
+hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. if i can get the stepper motor to move a second(still too big) it wud ne a start
+
+John Hardy
+Are you talking z80 or Mint. In z80 you have the carry flag.
+Wed 12:07 PM
+You sent
+mint sorry
+
+John Hardy
+I think you to detect for zero after an increment
+
+You sent
+ok thanks
+
+Wed 2:32 PM
+John Hardy
+So yeah carry or overflow would be good to handle but there's no mechanism in Mint. 
+Only something like
+
+a@ 1+ a! a@0=(b@ 1+ b!)
+
+Where b only gets incremented when a wraps around to zero.
+
+Wed 4:34 PM
+You sent
+would a small code change to trip the flag be possible in mint?
+
+John
+I'll have to think about it. It's an error condition caused by any numeric routine. 
+But for a simple increment of one, just checking for zero should be enough
+
+00000000000000
 
 
 
