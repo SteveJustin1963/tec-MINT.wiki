@@ -1499,7 +1499,7 @@ No its all good. It comes up in forth discussions as well
 In Forth there is usually a third stack just to handle floating point numbers
 
 000000000000000
-
+2 feb 2022
 Wed 11:45 AM
 You sent
 hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. if i can get the stepper motor to move a second(still too big) it wud ne a start
