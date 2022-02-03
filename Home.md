@@ -1,11 +1,7 @@
-Welcome to the tec-MINT wiki!
-
-
-## chat log
+# chat log
 
 JH ans SJ
 Jan 2, 2021, 
-
  
 Hey Stephen, I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. 
 I agree we need to bring it to the z80. It's much simpler than forth to implement
@@ -477,7 +473,7 @@ But I don't think there are actual bugs. That's what my tests are for.
 sj; maybe write a program in mint to check your mint program. 
 I would like to make things nicer. Crashes are not good.
 
-  , lets call it "Mint Lint",  yeah!
+, lets call it "Mint Lint",  yeah!
 I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. 
 Too many Forth rewrites...I need to release version 1.0 before looking at that.
 
