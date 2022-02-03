@@ -1495,6 +1495,7 @@ No its all good. It comes up in forth discussions as well
 In Forth there is usually a third stack just to handle floating point numbers
 
 000000000000000
+
 2 feb 2022
 Wed 11:45 AM
 You sent
