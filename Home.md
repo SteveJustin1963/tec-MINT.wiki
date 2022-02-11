@@ -158,6 +158,8 @@ And led cube? Ok
 cube of fun. yes. will post soon
 Awesome!
 
+0000000000000000000000000
+
 October 1
 copy of letter to CM in May
 Steve Justin <stevejustin1963@gmail.com>
@@ -168,11 +170,9 @@ HI Chuck,
 I am honored to be able to contact you. I am part of a group of old farts (I am 56) who love working with vintage computers and especially an Australian home grown Z80 computer called the TEC-1 designed in 1983.
 I am a big fan of your forth, having only discovering it in 2018. I love sticking it to the big guy and opposing the establishment with the small TEC-1.
 Perhaps you have had enough of coding, but could I commission you and pay you to write a forth for our beloved TEC-1 computer? It would be historic for us and a lasting legacy of your genius.
- 
-Love from down under
-Yours,
+Yours
 Stephen Justin
- --
+
  
 Charles Moore <charleshmoore@icloud.com>
 May 23, 2019, 8:02 AM
@@ -184,7 +184,10 @@ I’m busy with a new version for the PC, based on colorForth. As usual, it’ll
  
 Thanks for your interest.
  
---
+
+00000000000000000000000000
+
+
 JH; I can imagine he is not at all interested in 8 bit systems. He's not even interested in standard Forth but his more recent dialect. 
 Forth is really most comfortable on 16 bit and up (he designed it on a 16? bit minicomputer originally).
 Never the less it's great that he replied.
