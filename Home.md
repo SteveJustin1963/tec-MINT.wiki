@@ -1535,73 +1535,24 @@ But for a simple increment of one, just checking for zero should be enough
 
 00000000000000
 
-Sun 7:57 PM
-You sent
-hi when u run \X how do u recover back to mint. i put in code and it goes into darkness
-John
-John Hardy
-I will have to check but you should be able to ret to Mint
-You sent
-do i use op code ret
-John
-I'm not sure what version of Mint you are using
-John
-But yes RET
-John
-John Hardy
-But I changed the syntax in the latest MINT
-You sent
-1f ram b
-You sent
-orgMINT
-John
-Ok
-John
-John Hardy
-Check the README
-You sent
-ok
-You sent
-John
-John Hardy
-\X is deprecated, there's another way
-You sent
-oh
-John
-\A to \Z are not used any more
-John
-John Hardy
-Been like that for a few months ago I need to see what documentation i need to change
-You sent
-what is the central source ? is it still orgMINT ?
-John
-Yes
-John
-Get everything from orgMINT
-John
-That is the source now
-John
-John Hardy
+sj. hi when u run \X how do u recover back to mint? i put in code and it goes into darkness.
+
+jh. I will have to check but you should be able to ret to Mint
+
+sj. do i use op code ret?
+
+jh. I'm not sure what version of Mint you are using, But yes RET. But I changed the syntax in the latest MINT
+
+sj. 1f ram b, orgMINT. jh.Ok, Check the README. sj.ok. 
+
+jh.\X is deprecated, there's another way. \A to \Z are not used any more. Been like that for a few months ago I need to see what documentation i need to change. sj.what is the central source ? is it still orgMINT ? jh.Yes, Get everything from orgMINT, That is the source now. 
 So for example \O is now \>
-You sent
-ok
-John
-John Hardy
-I just think you need to make sure you are using the latest. It's been stable for a few months. I haven't changed it (need to get back to it again)
 
-Keep me informed of your progress and problems. I'll try to fix them if they are bugs or wrong documentation. Don't use anything from monsonite or TEC1group
-You sent
-10:52 AM
-You sent
-in ver 1.1 u have \#0	execute machine code at address. i want to execute from array etc [ ff ff c9 ]
-11:11 AM
-John
-John Hardy
-You could do it. Make it a byte array ie \[ ff ff c9 ] 
+I just think you need to make sure you are using the latest. It's been stable for a few months. I haven't changed it (need to get back to it again). 
+Keep me informed of your progress and problems. I'll try to fix them if they are bugs or wrong documentation. Don't use anything from monsonite or TEC1group. 
 
-This returns an address and a length. Drop the length and execute
-
-\[ FF FF c9 ] ' \#0
+sj. in ver 1.1 u have \#0 execute machine code at address. i want to execute from array etc [ff ff c9].
+jh. You could do it. Make it a byte array ie \[ ff ff c9 ].This returns an address and a length. Drop the length and execute \[ FF FF c9 ] ' \#0
 
 
 
