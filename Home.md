@@ -405,7 +405,8 @@ You can edit an old definition with ctrl-E, It will ask you which letter to edit
 Many commands are accessed by a 
 > \   
 
-You can see the state of the stack with ctrl-P
+You can see the state of the stack with 
+> ctrl-P
 
 Honestly Stephen I think any feedback you can give would be a big help
 
