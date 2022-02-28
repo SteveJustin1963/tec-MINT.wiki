@@ -420,7 +420,7 @@ A secret (less documented) is that you actually have \a..\z to use as well so th
 
 = 16 bit comparison EQ
 
-\> (>) 16-bit comparison GT
+> \ > (>) 16-bit comparison GT
 
 In markdown you need to escape > as \> otherwise it treats it like an indentation
 
