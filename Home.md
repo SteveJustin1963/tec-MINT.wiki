@@ -1552,7 +1552,7 @@ I just think you need to make sure you are using the latest. It's been stable fo
 Keep me informed of your progress and problems. I'll try to fix them if they are bugs or wrong documentation. Don't use anything from monsonite or TEC1group. 
 
 sj. in ver 1.1 u have \#0 execute machine code at address. i want to execute from array etc [ff ff c9].
-jh. You could do it. Make it a byte array ie \[ ff ff c9 ].This returns an address and a length. Drop the length and execute \[ FF FF c9 ] ' \#0
+jh. You could do it. Make it a byte array ie '\[ ff ff c9 ]' This returns an address and a length. Drop the length and execute '\[ FF FF c9 ] ' \#0'
 
 
 
