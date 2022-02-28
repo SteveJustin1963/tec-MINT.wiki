@@ -336,9 +336,11 @@ so right now i could burn a rom drop it in and bang to port ?   -Yes
 That might make exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in mint
 
 To output a byte to port one you go: 
-- #FF 1 \O
+> #FF 1 \O
 
-#FF is just hex notation. It could have been 255 1 \O
+> #FF 
+is just hex notation. It could have been 
+> 255 1 \O
 
 what bang port talks to the terminal
 jh; I'm not sure about that part. 
@@ -371,8 +373,8 @@ You just import the repo into asm80 and emulate the file TEC-1ROM10.z80
 
 Apparently the word "refactor code" was not used before the forth community coined the term in the 1980s. It's very mathematical of course but programming with a stack is very similar to doing algebra. It's a common term in software engineering.
 
-1 2 + .
-00003
+> 1 2 + .
+> 00003
 
 I would have preferred to drop the leading zeros.
 This is Ken's code. One day I'll fix it so it just shows 3 😉.
@@ -400,7 +402,8 @@ to read (and frankly develop and debug) than Firth 😍😍
 If you define a few definitions you can list them by pressing crtl-L
 
 You can edit an old definition with ctrl-E, It will ask you which letter to edit, You can use all the lower case letters as variables. 
-Many commands are accessed by a \   .
+Many commands are accessed by a 
+> \   
 
 You can see the state of the stack with ctrl-P
 
