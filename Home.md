@@ -213,12 +213,13 @@ jh
 - I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). 
 - You can understand the tests. They are in files ending with .test.z80
 
-` _test
-.... Some code you want to test here
-_end
-.... Some code that pushes values on the stack
-_expect "error message if test fails"
-`
+` _test`
+`.... Some code you want to test here`
+`_end`
+`.... Some code that pushes values on the stack`
+`_expect "error message if test fails"`
+
+
 - The test runs and leaves some items on the stack. Calculates a checksum.
 - The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. 
 - If the two checksums don't match then abort and print the message.
