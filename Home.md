@@ -635,38 +635,33 @@ jh
 
 sj
 - i still dont undrsnd arrays, i know in math but not sure in cpde
+jh
+- I'll demonstrate. There is a lot of power in arrays. Don't worry about understanding this yet. 
+- Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md
+- It shows how you can do a bunch of different actions with little code
+- I hope you find this useful. It's main job is to fill the gap between full on assembly language which I consider to be hard and interfacing to hardware. 
+- So Mint is not meant to be advanced. Hopefully we can improve it to make it more useful.
+- I think Craig is enjoying playing with it with his hardware 
+- so I think it may work out good for a few people who like to make things. 
+- I'm not expecting it to be a good success outside of say three or four people in the group.
+- Anyway I'd say your interest in forth on the TEC-1 was a big part of the reason why Mint exists
+sj
+- really? yes i am manic for it. lol. what wud it take to get our 250 member to say wow, and get involved? have do find some outstanding project to put it in
 
-I'll demonstrate. There is a lot of power in arrays.
-Don't worry about understanding this yet. 
-Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md
+jh
+- Yes for sure. I had you in mind as my target  🎯 😉audience
+- Yeah we have to do HARDWARE projects with it. That is the only way to get tec-1 members interested in it I think
+- It's a lot easier for people to make hardware than to write software. 
+- There are some exceptions like Brian but most are hardware first people
+- You can embed Mint in your machine code very easily too
 
-GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
-github.com
-
-It shows how you can do a bunch of different actions with little code
-
-I hope you find this useful. It's main job is to fill the gap between full on assembly language which I consider to be hard and interfacing to hardware. So Mint is not meant to be advanced. Hopefully we can improve it to make it more useful.
-
-I think Craig is enjoying playing with it with his hardware so I think it may work out good for a few people who like to make things. I'm not expecting it to be a good success outside of say three or four people in the group.
-
-Any way I'd say your interest in forth on the TEC-1 was a big part of the reason why Mint exists
-
-really? yes i am manic for it. lol. what wud it take to get our 250 member to say wow, and get involved? have do find some outstanding project to put it 
-
-Yes for sure. I had you in mind as my target  🎯 😉audience
-
-Yeah we have to do HARDWARE projects with it. That is the only way to get tec-1 members interested in it I think
-
-It's a lot easier for people to make hardware than to write software. There are some exceptions like Brian but most are hardware first people
-
-You can embed Mint in your machine code very easily too
-
+`
 CALL enter
 .cstr "Hello World"
 JP (IY)
+`
 
-
-You need Mint to be in memory but then you can have your own code in rom too
+- You need Mint to be in memory but then you can have your own code in rom too
 
 so call mint from asm, as well as call asm form mint
 
