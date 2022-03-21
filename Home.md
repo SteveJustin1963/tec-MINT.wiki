@@ -214,9 +214,13 @@ jh
 - You can understand the tests. They are in files ending with .test.z80
 
 ` _test`
+
 `.... Some code you want to test here`
+
 `_end`
+
 `.... Some code that pushes values on the stack`
+
 `_expect "error message if test fails"`
 
 
