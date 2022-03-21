@@ -118,7 +118,7 @@ jh
 - One of the tedious things about assembly for the z80 is that it has over 700 instruction that really dont all that much. 
 - you could imagine a series of Forth compile time words that worked more like this
 - ( add two numbers n n -- n )
-': + C! add ;'
+`: + C! add ;`
 - or something. I need to think about this a bit more.
 
 Jul 29
