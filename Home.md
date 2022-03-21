@@ -1525,6 +1525,1135 @@ This returns an address and a length. Drop the length and execute
 > \ [ FF FF c9 ] ' \#0
 
 
+Mar 9, 2022, 10:04 AM
+You sent
+hi how do i read the value of registers ?
+Mar 9, 2022, 10:31 AM
+John
+John Hardy
+Hi Stephen. Mint is an interpreter so the registers are being used in various ways. So they will keep changing unless you are very careful. You can execute machine code though. You can push the value on to the stack but you need to do it with care. 
+
+Have you tried to run some machine code in a byte array yet?
+John
+You can push a register pair's value on to the stack and read it from Mint later.
+John
+John Hardy
+But I'll explain the details after you tell me what you are trying to do and what you've attempted so far.
+Mar 9, 2022, 11:11 AM
+You sent
+You sent
+will do when i get home
+John
+It might help if we do a video chat in the evening. I haven't been doing much coding lately but I'd be happy to help get you over some hurdles. If Mint needs some tweaking this would be a good opportunity to do it
+John
+John Hardy
+Can be any evening
+Mar 13, 2022, 3:24 PM
+You sent
+hi so many versions of mint. which is right version for 2k ROM tec1d with bitbang?
+Mar 13, 2022, 4:13 PM
+You sent
+The other day my question about registers was to to do with a program that was calculating square roots I wanted to call that program but not my muk up the internal registers of mint but I haven’t quite worked it out yet because the code is not mine it’s off the Internet and it’s still a learning process for me but I thought it was rather interesting I’m trying to go to the next step in and burn rom. Chris told me not to bother with burning but rather to get the EE version which I have ordered from the Internet and it will take some time with all the usual disruptions. I love the TE1 very much and all the work u guys have done.
+Mar 13, 2022, 6:37 PM
+John
+Best to ask Craig Jones but bitbang is turned on by changing the value of a constant in the constants file. I haven't got it in front of me at the moment but it's fairly straightforward.
+John
+I would suggest you create a small routine which does very little. For example adding two 16 bit numbers and pushing the result in the stack. Then it will be a simple case of swapping the adding code for something more complex.
+John
+Leave it with me and I'll create an example of this as a starter, then we can take your routine and set the registers as appropriate. I'll let you know when the example is complete.
+John
+John Hardy
+Really appreciate your perseverance Stephen. Let's work together to solve this issue. The reason why I need to be involved is that there are tricks with the stack involved which i just need to work out so your routine can work from MINT.
+Mar 14, 2022, 9:17 PM
+You sent
+hi silly little github ques. why do some folders import into asm80 and some dont. is it to do with path depth, or a permission thing?
+John
+John Hardy
+As far as I understand if ASM80 doesn't work with folders at all. It imports folders but turns them into files which is useless. so I think it's better to just import repos that don't have any folders in them
+You sent
+so it can only access root level at destination
+You sent
+i see
+John
+John Hardy
+Yes. I don't use folders in MINT just keeping everything flat
+You sent
+the notes suggest got to mint-builds, pick the one u want then import, when u do this it fails, then a newbie out there has to convolute a way to get all the files across, this shud i suppose be more tidy . wud be nice if within asm80 can call a source ?
+John
+John Hardy
+I think Craig Jones can help better in this area. I haven't run MINT on TEC-1 hardware yet. Only ASM80 using the 6850 emulation. Craig has run it using a TEC-1 with bit-banged serial.
+You sent
+ah there a local file beta system that seems fine
+You sent
+am whating on a uv eraser for the roms and some EE roms, soon mine will bootm1.1
+You sent
+mint 1.1. .. have u stopped development on it for now ?
+John
+Yes for now
+John
+John Hardy
+So it's stable
+You sent
+i did a ctrl-d today and it hangs. i ment to do ctrl-b for base
+You sent
+i shud not send any illegal input
+John
+Ok I'm not sure. Anything else should have caused a no op so I'm not sure what happened. The system should be robust against this sort of thing. So consider that a bug
+John
+John Hardy
+Ctrl-d should do nothing
+You sent
+i am embarised to find bugs
+You sent
+i love mint
+John
+John Hardy
+Finding bugs is useful testing. I'm embarrassed that I put the bugs in in the first place 😂
+You sent
+😆
+John
+John Hardy
+The tricky part is the 2K means that any code change requires code shuffling to make it fit. Its very very tight
+You sent
+thats a miracle and super useful
+John
+John Hardy
+It does a lot in other 2K
+You sent
+it does
+You sent
+Cramming for maths stuff like log, roots, sin etc is out if the ques and more string manipulation
+You sent
+more maths...
+John
+Yeah I think about 2k would be needed to add real mathematical routines to Mint
+John
+John Hardy
+You can do anything with more ROM
+You sent
+so true. but 2k is a landmark!!
+John
+John Hardy
+Tiny BASIC does less and requires 4K
+You sent
+mint is way better!!
+You sent
+or forth
+John
+John Hardy
+Yes. With more ROM I would use it to implement Forth. Mint is a bit simple and harder to read. But I think it would be possible to make a more friendly language which was still tiny
+You sent
+Sounds awesome. The camp is still split between 2k tec1 or modding it and the SC-tec1
+John
+Unfortunately it's still locked to the Talking Electronics stuff which was never intended to be so limited
+John
+John Hardy
+I'm more interested in innovation and so is Craig. I couldn't care less if JMON does or does not work. Its a curse
+You sent
+lol, it had its time. ur right innovation is needed and is coming slowly.
+You sent
+ques
+You sent
+? \< 80
+You sent
+this would take input from a port is is \< enough
+You sent
+or is ...
+John
+John Hardy
+80 \< I think
+You sent
+and the ? is input from keyboard only
+John
+John Hardy
+I think so. I made this changes in 1.1 I'm a bit vague because I need to look
+
+But yes ? Gets input from keyboard \< reads from input port
+You sent
+You unsent a message
+You sent
+these \< \> are on and off the stack then
+John
+Yes 
+
+xdata xport \> 
+
+outputs xdata to xport
+
+xport \< 
+
+Reads from xport and places the data on the stack
+John
+John Hardy
+Everything uses the stack
+You sent
+yep
+You sent
+there is a lot of explanation missing in the chapters. can i help with it?
+John
+John Hardy
+YES!
+John
+John Hardy
+Ken Boak has lost interest in it particularly the newer stuff I added. He mainly wrote about the arithmetic stuff which is fairly straightforward. Anything starting with \ is kind of "new" and not really covered by his documentation. That's why I started the cookbook but it's incomplete as well
+You sent
+so i shud find the gaps and make a list then ask, ur answers then i write up
+John
+John Hardy
+Sounds like a good plan. I can add you as a contributor to the orgMINT repos. You are in the best position at the moment because you are trying to piece it together and get it to make sense. I'm both too close and (lately) not close enough. 
+
+All of us are motivated by interest. I haven't done that much in MINT because interest in it has been low.
+You sent
+i am very keen
+You sent
+ill stick with it
+John
+John Hardy
+That's great. I think that a language like this is better than machine code and could go somewhere. I'm keener if you are
+You sent
+when i get over the curve i will pump out projects with it
+You sent
+and pull in small asm fragments as well
+John
+John Hardy
+Excellent. Yeah I would like to assist. It works make a much more polished product if we can fix the problems as they get found
+You sent
+ok this is my 2022 commitment
+John
+Yeah integrating fragments of z80 is a very valuable feature of the language
+John
+John Hardy
+😄 it would be good. I know Craig would like to take it further
+You sent
+am glad and he is a commited dude! i have 437 github ideas i want to all roll over into mint +hw projects
+John
+John Hardy
+As you know Craig is a really talented. I spent an afternoon with him at his place a while ago. A really top bloke.
+You sent
+i got that feeling too, he has been helping me every other day when im stuck! top guy. the group has talent too, but like u said it depends in interest levels
+You sent
+Craig has taken my tec-apus miles ahead, he is smart
+You sent
+thanks for thr chat. back to study
+John
+John Hardy
+Ok chat again soon
+Fri 2:01 PM
+You sent
+short ques ; sQ
+You sent
+can u give me example of \_ pls
+You sent
+'> :A 10 5 > ( 4"*.) ;                                                         
+A 
+
+00016                                                                         ctrl l  
+=>                                                                          >  
+
+:A 10 5 > ( 4"*.) ;'
+You sent
+can the prompt appear over the output so can reedit the line?
+You sent
+i shud ask. one example of all comnands pls. especially after the changes
+Fri 4:06 PM
+You sent
+if you have time i need a tutorial will u pls
+Fri 9:01 PM
+You sent
+tab hangs mint
+John
+Sorry I've been busy today. I'll take a look. I think tab is supposed to do something so that's a bug
+John
+I will respond in more detail shortly.
+John
+What do you need in the way of a tutorial. I agree there are relatively few examples of some features.
+John
+\_ may be experimental. I need to check to see if it works. The idea is to use it to terminate the execution of a loop
+John
+I need to check it but I think it terminates the command you are in even if it's from inside a deeply nested structure.
+John
+John Hardy
+Its conditional so it terminates if the top of stack contains true
+Sun 3:28 PM
+You sent
+in file changes.md, Stack Operations
+Symbol	Description	Effect		
+~	rotate the top 2 members of the stack ROT	a b c -- b c a	new name	was \R
+You sent
+it still rotates top 3
+You sent
+maybe it shud say rotate top 3 not top 2; typo ?
+You sent
+\#5 and \> do the same thing,  waste code space
+You sent
+\#4 and ctrl p (notes say uppercase P) both do same, waste code space
+Sun 8:14 PM
+You sent
+entering : or ; with crlf echos crlf and cant do anything until hit ctr - p or ctrl-l to break out back to prompt
+Sun 8:32 PM
+You sent
+with /
+You sent
+2 2 /..
+You sent
+0000 0001
+You sent
+4 1 /..
+You sent
+00000 00004
+You sent
+is that right
+You sent
+2 2 /
+You sent
+ctrl-p
+You sent
+00001 00000
+You sent
+i guess thats ok
+You sent
+with >
+You sent
+i think the stack retreaval is back to front
+You sent
+if we say 3 4 >.
+You sent
+thats like 3>4 = 0 false
+You sent
+but when we put 3 4 on stack it looks like 00003 00004
+You sent
+so we call >, then it fetches forst value off stack 4 then > the fetch 3, answer 1
+You sent
+what do u think?
+You sent
+same for -
+You sent
+stack recall is reversed
+You sent
+3 4 - .
+You sent
+65535
+You sent
+retreve stack is 4 3
+You sent
+why need ^H when we have backspace key already ? wasted code bytes
+Sun 10:43 PM
+You sent
+have sent a link in ur email to spreadsheet
+Sun 11:17 PM
+John
+John Hardy
+~ should say it rotates the top 3  items
+You sent
+hi john
+John
+John Hardy
+Hi I'm going through your comments
+You sent
+i have been pumping it into a spreadsheet also
+John
+John Hardy
+Ok that's helpful
+You sent
+https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
+
+Google Sheets - create and edit spreadsheets online, for free.
+You sent
+u can also edit it
+John
+^H is literally backspace in ASCII so it's not wasted
+John
+John Hardy
+Thanks
+You sent
+ok thats good
+You sent
+u said avery byte counts
+You sent
+^ and ctrol are not the same
+John
+John Hardy
+Yes I'll look at any savings, if you see functions duplicated they probably aren't wasting space, just both pointing to the same code
+You sent
+ok
+John
+John Hardy
+^H is a convention meaning control H... I agree that's confusing. I'll avoid using that in the documentation
+You sent
+cool
+You sent
+has \\> become \>
+John
+\\> is not valid
+John
+Maybe an error in the markdown
+John
+Its \>
+John
+John Hardy
+Which means OUT
+You sent
+You sent
+maybe .md error
+You sent
+yep
+You sent
+\> is output
+John
+Yes it's an error good catch
+John
+John Hardy
+Yes
+You sent
+there is a lot of work to do
+You sent
+all fun
+You sent
+can u access that spread sheet link?
+John
+Hehe yeah errors in markdown are a problem. \ already has a special meaning in markdown who is why the can be confusion
+John
+John Hardy
+I'll try it now
+You sent
+ok
+You sent
+yep
+You sent
+i can see ur boc moving
+You sent
+box
+John
+Yes I can edit it
+John
+John Hardy
+I'm just using my phone but it works fine
+You sent
+i keep working in it and u can mark my homework, lol
+You sent
+or add examples if missing
+You sent
+mint is hot!
+John
+John Hardy
+Thanks Stephen I will go over each one and confirm if it's expected behaviour or not
+You sent
+ok
+John
+John Hardy
+I'm glad you're using it. That's gratifying
+You sent
+i will use it alot. alot of projects lined up
+You sent
+i have seen the speed reduction so pulling asm code will still be needed
+You sent
+mix of both
+You sent
+mint works really well
+You sent
+amazinf
+John
+John Hardy
+Yes it's about an order of magnitude slower
+You sent
+4mz to 400khz?
+John
+Which is ok for an interpreter but eventually it needs a compiler
+John
+John Hardy
+Yes
+You sent
+mmm compiler. thats interesting
+You sent
+forth inc do that and any code not used gets stripped
+John
+John Hardy
+Its still fast enough to scan displays but yes it would be possible to expand the code into machine code
+You sent
+expanding does that means faster ?
+John
+John Hardy
+It will generally be larger but each instruction would be faster. Mint is small but each instruction runs 10 times slower due to the overhead of the interpreter
+You sent
+ok.
+You sent
+so mixing mint with asm is still ok ?
+John
+John Hardy
+Yes I think it's desirable to use machine code for performance critical sections
+You sent
+thanks
+You sent
+i dont understand arrays []
+You sent
+[ ]
+You sent
+i make an array cant cant see it iwth cntl-p
+John
+John Hardy
+Ok they are integer arrays. You probably want byte arrays \[ ]
+You sent
+[ 1 2 3 4]
+You sent
+ctril-p
+John
+John Hardy
+When you create an array you get it's address and length
+You sent
+3378 00004
+You sent
+ok
+John
+Ctrl-p won't work, it's not on the stack
+John
+Just the pointer
+John
+John Hardy
+And length
+You sent
+so i can @3378
+John
+[ 1 2 3 ] ' @ .
+John
+1
+John
+That's from memory
+John
+John Hardy
+I haven't tested it but something like that should work
+You sent
+' is drop
+John
+John Hardy
+Yes, we want to get rid of the length
+You sent
+so drop fetch display
+You sent
+ok
+John
+John Hardy
+Drop to get at the pointer
+You sent
+ok
+You sent
+does @ need a suffix value?
+You sent
+@	FETCH a value from memory
+John
+John Hardy
+It just reads the integer value at the address.
+You sent
+so 20(@.) dumps 20 locations
+John
+John Hardy
+20(\i @.)
+You sent
+i did 200(@.) and it crashed
+You sent
+lol
+John
+John Hardy
+Not sure why it would crash bit consider that a bug
+You sent
+\i loop counter var
+John
+John Hardy
+Yeah, the loop counter var needs to be added to a pointer to be useful
+You sent
+my heads spinning. wow need lots of exaampls
+John
+John Hardy
+I have some on my tests
+You sent
+can u expand on \i
+You sent
+ur test ok
+John
+John Hardy
+It would be good for you to learn how the tests work
+You sent
+ok
+John
+John Hardy
+So \i is a pointer to a variable in the loop
+You sent
+were are they? files ?
+John
+You'll see them with the extension test.Z80
+John
+Wait a minute
+John
+John Hardy
+https://github.com/orgMINT/MINT/blob/main/test.FAST.z80
+
+GitHub - orgMINT/MINT
+You sent
+there are a few test
+John
+John Hardy
+Yes I think this one is the most basic
+You sent
+so u got the test then the answer
+John
+John Hardy
+Exactly
+You sent
+so for the dummy i just need the explanation when stuck
+John
+John Hardy
+Note that \\ means \ because of the assembler
+You sent
+ok
+John
+In the tests
+John
+John Hardy
+So you have a lot of examples here
+You sent
+man alot
+You sent
+wow
+John
+I used $22 to represent the ASCII for ' .... Again because it's the assembler
+John
+John Hardy
+So $22 means drop
+You sent
+ok
+You sent
+u wud think ascii is displayed or interptd the same
+You sent
+nope
+John
+Its the way that the assembler handles strings which is not sophisticated
+John
+John Hardy
+My tests are Mint code stored as assembler strings
+You sent
+$22 only used once
+You sent
+db
+You sent
+u r a genius
+John
+John Hardy
+db is assembler for define byte
+You sent
+so need string dorective
+You sent
+directive
+You sent
+ds
+You sent
+cstr
+John
+John Hardy
+Define space
+You sent
+ill stop guesing
+John
+You tell it how much space to leave
+John
+Cstr defines a C string with a 0 at the end
+John
+John Hardy
+A null terminated string
+You sent
+u didnt used ds
+John
+John Hardy
+No but you'll see it in other files. Like ram.z80
+You sent
+ok
+You sent
+ram.asm
+John
+I use it to declare space for stacks and things
+John
+John Hardy
+Yes correct
+You sent
+my god i am a baby compareed to all this
+John
+I only use z80 extensions on files i want to run
+John
+John Hardy
+You'll learn some neat things in here 😄
+You sent
+but  u call in any extension into a running .z80
+John
+Some are straight from forth
+John
+John Hardy
+Yes correct
+You sent
+i see
+You sent
+its amazing how much work went into asm80
+John
+I found this as convenient when I accidentally run an include file, it creates a mess of unneeded files to clean up.
+John
+John Hardy
+Its brilliant. There's nothing else as good
+You sent
+wow
+You sent
+so u have the main.z80 and everything needed is called in, whats not get left out at compil
+John
+Yes that's right
+John
+John Hardy
+And the tests all run too so they have a z80 extension
+You sent
+ok
+John
+I am very keen on the tests, they kept the proving that the code works. I could never interest ken in learning about testing
+John
+Ken B
+John
+John Hardy
+But they are essential in any assembly project
+You sent
+so it a quick way to test after every mod to make sure nothing is broken
+You sent
+cool
+John
+John Hardy
+Yes it is the way a complex system like this can be kept going
+You sent
+nice
+John
+John Hardy
+They aren't perfect or cover every case
+You sent
+ques on labels
+You sent
+a.....z
+You sent
+when \a....\z is an extra 26
+John
+John Hardy
+Yes
+You sent
+but some are already reserved
+You sent
+\a
+\b
+\c
+\d
+\h
+\i
+\j
+John
+Correct
+John
+John Hardy
+The rest are available to use in your code
+You sent
+and can make more like \\a.....\\z
+John
+John Hardy
+No
+You sent
+it said u cud in the notes
+You sent
+or thats a .md error
+John
+John Hardy
+In think it's a typo
+You sent
+ok
+John
+John Hardy
+Its annoying that so many \ errors crept in
+You sent
+ok
+You sent
+so \a is just like a just exptra
+You sent
+same for \A....\Z
+You sent
+extra
+John
+John Hardy
+Yes
+You sent
+ok
+John
+John Hardy
+\A ... \Z are currently unused in MINT
+You sent
+why did u make \#1 2 3 4 etc
+You sent
+\#2
+You sent
+\#3
+You sent
+etc
+You sent
+like \#4 is same ctrl-p
+John
+It was only for low level operations
+John
+John Hardy
+\#4 is used by ctrl-p
+You sent
+so code can call it not human kb
+You sent
+i see
+John
+So I see the \# numbers like operating system calls. Low level, speciality use only
+John
+John Hardy
+I wanted to free up \A...\Z but I don't have any uses in mind
+You sent
+why not use duble letters, AA AB AC...
+You sent
+BA BB BC
+You sent
+or that breaks the quck ascii scan
+John
+John Hardy
+Its a good question
+You sent
+an option for later
+John
+John Hardy
+I think the language could be made much more readable like that I just haven't decided on the direction yet
+You sent
+ok
+You sent
+i need to practice arrays  and loops alot, i thnk that will make most of the code and i love the factoring
+John
+John Hardy
+Yes you'll see some examples in  test.FAST.z80
+You sent
+ok
+John
+John Hardy
+They are certainly the trickiest to understand
+You sent
+ok
+You sent
+\@ how to use it
+John
+John Hardy
+Its a byte fetch
+You sent
+is it a hex address
+You sent
+fetch from memlocaton
+You sent
+or a label
+John
+John Hardy
+Fetch an 8 bit value
+You sent
+\@ 0cff
+John
+Whereas @ will fetch a 16 bit value
+John
+John Hardy
+If u use \@ it will only return the lower byte
+You sent
+what value do u write After@
+John
+John Hardy
+You don't write anything after @
+You sent
+note say -- val
+You sent
+-- is a value ?
+John
+John Hardy
+Not sure I understand
+You sent
+-- means "becomes"
+John
+John Hardy
+Yes
+You sent
+am confiosyed
+You sent
+ok
+You sent
+@ then -- val
+You sent
+i see
+John
+John Hardy
+Yes a b c -- b c a
+You sent
+how wud i use @
+John
+John Hardy
+Before and after
+You sent
+i see
+John
+John Hardy
+1000 @
+Return the 16 bit value at 1000
+You sent
+1000 is the hex addrs raw
+John
+John Hardy
+Decimal
+You sent
+defallt dec
+John
+#0800 @
+John
+John Hardy
+Yes
+You sent
+ah1!
+You sent
+i se
+You sent
+see
+You sent
+i confused between mint memory and real raw memory
+John
+John Hardy
+#0800 \@
+
+Return the byte at #0800
+You sent
+one is virtual other real
+John
+John Hardy
+These are all the same memory space, you can treat them the same
+You sent
+so when we shuv dec in to a or b etc we dont know where it is and dont need to
+John
+John Hardy
+True, in variables you don't care where they are
+You sent
+! a
+You sent
+how do i know where is a
+John
+John Hardy
+you need to know where the variables are stored
+You sent
+maybe need a ctril-someing to display the values stored in a...z
+John
+John Hardy
+Yes good idea
+You sent
+is it ?
+John
+John Hardy
+Look in ram.asm to see the layout. You could write a routine to do it. I didn't add it for no good reason I can remember
+You sent
+ok
+You sent
+there is no code in ram asm, space holders
+John
+Yes
+John
+John Hardy
+You can't fill ram from the assembler
+You sent
+?
+John
+John Hardy
+The assembler writes to a ROM
+You sent
+cant concatentate ram to rom i see
+John
+John Hardy
+It can't define data in ram but it can decide where things will get read and written
+You sent
+this is the realestate
+John
+John Hardy
+Yes
+You sent
+is ee
+You sent
+see
+You sent
+how to use ?
+You sent
+read a char from input
+You sent
+is input a port
+You sent
+or kb
+You sent
+etc
+John
+It will wait for the keyboard
+John
+Serial I meant
+John
+John Hardy
+And put the char on the stack
+You sent
+i have a telescope project where i will add a second serial port so i can run x.200 protocol, its just a dumb asii control like gerber numbers. how will i refernce ? to the second or even third port. i figued i can add even a total of 4 bit bangs to the tec1
+You sent
+i will need the second serial so i can read the x and y encoders
+You sent
+maybe ass some more code into the core of mint
+You sent
+add
+John
+John Hardy
+Right now ? Is connected to the getchar routine written in the lower $100 of ROM
+You sent
+so i need a getchar2 linked to another port number
+John
+John Hardy
+I agree, you can customise Mint
+You sent
+so wont be hard
+You sent
+but i habe no idea hahah😂.
+John
+Yes the current approach is the simplest one possible so it can be made more sophisticated. Mint can be adapted
+John
+John Hardy
+You probably need to talk to Craig about this detail
+You sent
+ok will do
+John
+John Hardy
+I'm going to have to sleep now though
+You sent
+me too ur help is SUPER thank u for helping a dummy
+You sent
+u are top man willlove to meet u one day
+You sent
+and Craig and more
+John
+John Hardy
+Yes I would like that too.
+You sent
+thank u John
+You sent
+good nite
+You sent
+am still here
+John
+When we move around more let me know if you are even in Melbourne and I'll do the same
+John
+If I'm ever in Queensland
+John
+John Hardy
+Good night
+You sent
+good n
+10:39 AM
+You sent
+idea
+You sent
+propose
+free up ctr-p for somthing else
+ctr-l \\listing all in one hit
+
+
+=> 00002 00003 00004
+                 
+:A $ " { . ;
+:B 5(A);             
+4 a! 5 a! 12 z! 13 \c!
+
+  
+
+
+ctr-l
+
+=> 00002 00003 00004
+:A $ " { . ;
+:B 5(A);
+a 00004 b 00005 z 00012 \c 00013
+1520   
+
+\\ the last is memory left
+11:05 AM
+John
+John Hardy
+Well that's different from the way it works. Sure I can show the stack with a listing of the definitions.
+
+The last line is not a definition and doesn't get stored after it's run.  It gets thrown away.
+
+In my opinion a program is only the code stored in a definition. The rest are commands used to run definitions and these are not stored
+John
+The last line I'm referring to is 
+4a! 5a! ...Etc. 
+I consider this a command not a definition
+John
+An immediately executed command
+John
+John Hardy
+So to be clear, a program is a list of definitions. You can run a program by executing a definition. If you want to add command code to your program, put it in a definition
+You sent
+i thought lower case a to z was variables and uppercase was command. i stand corrected.
+John
+Ok maybe my terminology isn't clear.
+John
+There are immediately executed things and stored for later things.
+
+Definitions do not immediately execute they just get stored. Everything else is immediately executed. The immediate stuff is not part of the program
+John
+John Hardy
+A program is a list of stored definitions
+You sent
+so a b c is more than a memory location
+John
+John Hardy
+I mean that when you do this 
+
+100 a !
+
+You are not adding to the program listing you are just updating a variable
+
+If you do this
+
+:M 100 a ! ;
+
+You are adding something to your program. To run it you have to execute the command M
+You sent
+aha
+You sent
+so will the idea to get a group list with crr-l work? or is bad idea bcoz its in flux
+You sent
+a ir b can change during execution
+You sent
+or
+John
+John Hardy
+Its just a design decision. You can't list these immediately executed command because they aren't stored anywhere after they are run
+You sent
+i think i get it
+You sent
+so i but 4 in to a! then run A then a! is destroyed
+You sent
+put
+John
+I can explain it this way: when you type a line of text in it gets stored in a buffet. It then is executed and the buffer is reused
+John
+John Hardy
+Buffer
+John
+John Hardy
+If while executing this buffer it reads a : it knows that it's a definition. It reads the next letter let's say it's A , it remembers this and copies the rest of the definition to somewhere in memory . It stops copying when it sees ; now you have a definition stored for A which you can run later. The buffer is then reused
+John
+John Hardy
+So : is a command but it's effect is to store something and not run it
+John
+John Hardy
+So I consider a group of stored definitions to be a program and control L lists these stored definitions. There's nothing permanent stored in the input buffer, it's always being overwritten.
+
+What you are thinking about is keeping a history of past executed lines. This would be possible (think of how you can bring back of lines from the Windows command prompt) but I haven't implemented this. I thought it would consume your limited memory too quickly. It could be done but I think stored definitions are the things you need to store, not transient commands
+You sent
+ok thanks makes sense
+9:10 PM
+You sent
+You unsent a message
+Write to John Hardy
 
 
 
