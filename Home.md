@@ -223,17 +223,7 @@ jh
 
 `_expect "error message if test fails"`
 
-~
-_test
-.... Some code you want to test here
-_end
-.... Some code that pushes values on the stack
-_expect "error message if test fails"
-~
-
-
-
-
+ 
 - The test runs and leaves some items on the stack. Calculates a checksum.
 - The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. 
 - If the two checksums don't match then abort and print the message.
@@ -333,6 +323,7 @@ jh
 - To output a byte to port one you go: 
 `
 > #FF 1 \O
+
 > #FF 
 `
 is just hex notation. It could have been 
@@ -371,6 +362,7 @@ JH
 
 `
 > 1 2 + .
+
 > 00003
 `
 
@@ -404,135 +396,106 @@ JH
 `
 > ctrl-P
 `
-
-Honestly Stephen I think any feedback you can give would be a big help
-
-as a noob I will stumble on something interesting
-
-No I try to keep the README up to date. The documentation might lag a bit but it's pretty good
-
-Just allow some time to get it. The great thing is that you have these variables a..z to use so you don't need to do as much stack juggling as Forth
-
-A secret (less documented) is that you actually have \a..\z to use as well so that's 52 variables
-
-= 16 bit comparison EQ
-
-> \ > (>) 16-bit comparison GT
-
-In markdown you need to escape > as \> otherwise it treats it like an indentation
-
-User Definitions
-Symbol	Description	Effect
-:č	define a new word DEF	
-;	end of user definition END	
-?č	get the address of the def	-- adr
-
-NOTE: "č" is an uppercase letter immediately following opcode which is the name of the definition
-
-Ok I used a symbol to mark a character following
-
+- Honestly Stephen I think any feedback you can give would be a big help
+- I try to keep the README up to date. The documentation might lag a bit but it's pretty good
+- Just allow some time to get it. The great thing is that you have these variables a..z to use 
+- so you don't need to do as much stack juggling as Forth
+- A secret (less documented) is that you actually have \a..\z to use as well so that's 52 variables
+- I used a symbol to mark a character following
+`
 :A ....... ;
-
-I could have said
-
+`
+- I could have said
+`
 :<char>...........;
+`
+- You can run the definition by using \G
 
-You can run the definition by using \G
+- ?A\G would do the same thing as simply A
+- Yeah I think the wording needs correction.
+- I use the word opcode but there are user defined definitions and built in operations. They are both a single character
 
-?A\G would do the same thing as simply A
+sj
+- i trigger on opcode as z80 , its mintcode, 
+jh
+- I'll probably call them operations, 
+- But getting the language right is certainly an issue. No I appreciate it. This is exactly the time to all questions. 
+- Better now than once you've learned and memorised ask the WTFs 😂
+- Because everyone at this stage is a noob. There's a lot that will be familiar but the syntax is new.
+- also 
+`"
+`
+-  means duplicate the top of the stack. 
+- Why? Because there are two ticks side by side
+- In forth that's DUP
+`
+'`
+- means drop the top of the stack. Why because it's a single tick by itself.
+- That's DROP in forth.
+- Yeah most are ok once you've learned them. They make sense like 
+`& | ^ ~ for. AND OR XOR INVERT.`
 
-Yeah I think the wording needs correction.
-
-I use the word opcode but there are user defined definitions and built in operations. They are both a single character
-
-sj; i trigger on opcode as z80 , its mintcode, jh; I'll probably call them operations, 
-But getting the language right is certainly an issue. No I appreciate it. 
-This is exactly the time to all questions. 
-Better now than once you've learned and memorised ask the WTFs 😂
-
-Because everyone at this stage is a noob. There's a lot that will be familiar but the syntax is new.
-
-also " means duplicate the top of the stack. 
-Why? Because there are two ticks side by side
-
-In forth that's DUP
-' means drop the top of the stack. Why because it's a single tick by itself.
-That's DROP in forth.
-Yeah most are ok once you've learned them. They make sense like & | ^ ~ for. AND OR XOR INVERT.
-There is a weird one that I will blame Ken for 😂 { means shift left and } means shift right.
-You get used to it. Most things are learned quickly. (....) is a loop. You put a number at the start.
-But a loop that goes only once it's like an IF THEN. 
-So if the number is 0 that's considered false and the (...) Won't run. 
-If it's 1 it's considered true and runs once.
-Read the documentation I linked to earlier 
+- There is a weird one that I will blame Ken for 😂 
+`{`
+- means shift left and 
+`} `
+- means shift right.
+- You get used to it. Most things are learned quickly. 
+- `(....)` is a loop. You put a number at the start.
+- But a loop that goes only once it's like an IF THEN. 
+- So if the number is 0 that's considered false and the (...) Won't run. 
+- If it's 1 it's considered true and runs once.
+- Read the documentation I linked to earlier 
 - https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md
+- The README is a very brief summary the documentation is like 9 chapters so far.
+- This is like a tutorial. I think it's good, Ken did all the work. 
+- I just think it only scratches the surface of what you can do with Mint 
+- so we are working on much deeper examples than the see here.
+- bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. 
+- For example you can crash it with a ; if there's not a matching : 
+- catching errors takes space so not needed if u know what ur doing.
+- But I don't think there are actual bugs. That's what my tests are for.
 
-The README is a very brief summary the documentation is like 9 chapters so far.
-This is like a tutorial. I think it's good, Ken did all the work. 
-I just think it only scratches the surface of what you can do with Mint so we are working on much deeper examples than the see here.
-bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. 
-For example you can crash it with a ; if there's not a matching : .
-catching errors takes space so not needed if u know what ur doing.
-But I don't think there are actual bugs. That's what my tests are for.
-sj; maybe write a program in mint to check your mint program. 
-I would like to make things nicer. Crashes are not good.
-
-, lets call it "Mint Lint",  yeah!
-I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. 
-Too many Forth rewrites...I need to release version 1.0 before looking at that.
-
-True id like to write most utilities in Mint.
-You will see a file there test.z80 it has a lot of tests.
-You can learn Mint but looking at it BUT unfortunately the assembler forces me to write \ as \\ .
-so you need to remove the second \ before typing the code onto the MINT command line.
-So you can do an array of 16 bit values by simply typing [ 1 2 3 ] Mint will allocate the array and return a pointer to it on the stack 
-and the length.
-
-You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
-That's pretty powerful for a simple language. 
-I want to do strings as well but ran out of room. Next version.
-But you can print strings of text by typing hello, That's the backtick ` not ' .
-So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
-I'd appreciate any time you put into it.
+sj
+- maybe write a program in mint to check your mint program. 
+- I would like to make things nicer. Crashes are not good.
+jh
+- lets call it "Mint Lint"
+- I think I will have space after I optimise the code. 
+- But I'm resisting the urge to rewrite it from scratch right now. 
+- Too many Forth rewrites...I need to release version 1.0 before looking at that.
+- True id like to write most utilities in Mint.
+- You will see a file there test.z80 it has a lot of tests.
+- You can learn Mint by looking at it BUT unfortunately the assembler forces me to write \ as \\ .
+- so you need to remove the second \ before typing the code onto the MINT command line.
+- So you can do an array of 16 bit values by simply typing [ 1 2 3 ] 
+- Mint will allocate the array and return a pointer to it on the stack and the length.
+- You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
+- That's pretty powerful for a simple language. 
+- I want to do strings as well but ran out of room. Next version.
+- But you can print strings of text by typing hello, That's the backtick ` not ' .
+- So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
+- I'd appreciate any time you put into it.
 
 ### SJ and CJ
 
-mint nice work
+sj
+- mint nice work
 
-Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and   have squeezed a lot into the 2k space of the original TEC ROM.
+cj
+- My job is getting it to run on the TEC/SC so I have to learn how to program it myself, 
+- I'm not a Forth guy either so it's going to be a steep learning curve! 
+- I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
+- Yes, It only runs through a serial port, 
+- The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
+- Of course you need to add a serial port to the original TEC, 
+- it will support either bit bang like the SC or 6850 ACIA. 
+- your APU board would be perfect!
+- the maths chip as well so mint can do higher maths, it's all part of the fun!😂😉
+- we will have to do a mod on the TEC board to gain some IO, I will talk to CH and get his thoughts.
+- I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
 
-i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
-
-Craig Jones; Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
-Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect!
-
-cool and the maths chip as well so mint can do higher maths i hope
-
-Craig Jones; Of course! it's all part of the fun!😂😉
-
-the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards, or ill take a stab
-
-Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
-I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
-
-Craig Jones; My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and   have squeezed a lot into the 2k space of the original TEC ROM.
-
-i hope it works out, me too new learning ahead. i hope mint will run thru a serial port
-
-Craig Jones; Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
-Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect!
-
-cool and the maths chip as well so mint can do higher maths i hope
-
-Craig Jones; Of course! it's all part of the fun!😂😉
-
-the port addressing needs a new circuit per CH advice, if u can pencil me a cct ill make new boards, or ill take a stab
-
-Craig Jones; Yes, we will have to do a mod on the TEC board to gain some IO,  I will talk to CH and get his thoughts.
-I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
-
-
-### 11dec2021 
+11dec2021 
 SJ and JH
 
 56000 44 / .
