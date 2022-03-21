@@ -122,304 +122,273 @@ jh
 - or something. I need to think about this a bit more.
 
 Jul 29
-HI  . appreciate your devotion and quality of all your public communication. I struggle with that. Btw i saw your zedforth, wow its tiny. is it finished? ur reddit post was interesting with balancing out register use statistically. Sydney lock down keeps me in front of the pc too much. Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
 
-Hi Stephen, ZedForth is tiny because it's mostly empty! It's under active development at the moment but it's really unfinished so don't infer too much from it just yet. 
-I am writing this the "right way" this time but using Test Driven Development (TDD) strategies as much as possible. 
-It would  be worth checking in every few days to see the progress of you're interested. 
-Start by looking at TEST.Z80 and I'll be adding to our piece by piece.
+sj
+- HI. I appreciate your devotion and quality of all your public communication. I struggle with that. 
+- Btw i saw your zedforth, wow its tiny. is it finished? 
+- ur reddit post was interesting with balancing out register use statistically. 
+- Sydney lock down keeps me in front of the pc too much. 
+- Found a wiki on dynamic programming; seems so much like forth again. Efficient use of small powerful algorithm with efficient register use seem key to all this fun.
 
-For a more complete Forth take a look at stc-forth which I think you will find more understandable than Firth. It doesn't use weird macros and stc stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel forth. It's really just a bunch of subroutine calls.
+jh
+- Hi Stephen, ZedForth is tiny because it's mostly empty! 
+- It's under active development at the moment but it's really unfinished so don't infer too much from it just yet. 
+- I am writing this the "right way" this time but using Test Driven Development (TDD) strategies as much as possible. 
+- It would be worth checking in every few days to see the progress if you're interested. 
+- Start by looking at TEST.Z80 and I'll be adding to our piece by piece.
+- For a more complete Forth take a look at stc-forth 
+- which I think you will find more understandable than Firth. 
+- It doesn't use weird macros and stc stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel forth. - It's really just a bunch of subroutine calls.
+- After getting a fair way down the track I started thinking that these Forths I was building were not performant enough 
+- so I started to look closer at my design decisions and started comparing and measuring different execution strategies. 
+- I have now decided that trying to design the fastest Forth available for the z80 is a worthy goal. 
+- Forth is basically a compiler so I'm wanting it to generate a better quality of machine code that runs fast. 
+- I really hadn't been concentrating enough on this performance aspect until now. 
+- I'll be presenting something at this month's Forth 2020 meeting. 
+- I'll send you the video of its any good.
+- This is all part of a project that I'm doing with Craig Jones 
+- although he is probably running out of patience with me. 
+- ZedForth is my third attempt. I hope to get out of this cycle of writing and rewriting Forth! 
+- Eventually we will have a decent Forth so that people can stop running BASIC 🤮
 
-After getting a fair way down the track I started thinking that these Forths I was building were not performant enough so I started to look closer at my design decisions and started comparing and measuring different execution strategies. I have now decided that trying to design the fastest Forth available for the z80 is a worthy goal. 
-
-Forth is basically a compiler so I'm wanting it to generate a better quality of machine code that runs fast. I really hadn't been concentrating enough on this performance aspect until now. I'll be presenting something at this month's Forth 2020 meeting. I'll send you the video of its any good.
-
-This is all part of a project that I'm doing with Craig Jones although he is probably running out of patience with me. 
-ZedForth is my third attempt. I hope to get out of this cycle of writing and rewriting Forth! 
-Eventually we will have a decent Forth so that people can stop running BASIC 🤮
 August 9
 
-hi  . is it time to test drive Zed yet?
+sj
+- hi. is it time to test drive Zed yet?
 
-Good question! 🙂 Still a week or two away. 
-I've got most of the parts in place but right now it can only run tests, not the command line.
-But it will be faster. You can see I've started a series of posts on the assembly language that is backing it.
+jh
+- Good question! 🙂 Still a week or two away. 
+- I've got most of the parts in place but right now it can only run tests, not the command line.
+- But it will be faster. You can see I've started a series of posts on the assembly language that is backing it.
+- I'm preparing a talk for this week's forth 2020 zoom. I would have liked to have finished it of course. It just takes a while in assembler
 
-I'm preparing a talk for this week's forth 2020 zoom. 
-I would have liked to have finished it of course. 
-It just takes a while in assembler
+sj
+- cool. good things take time. i goofed up my 8.8.8 driver board
+- it so cool there is all this comp science going on.
+jh
+- What are you up to with that?
+- Yeah it's really happening. 
+- I see Ken made you an admin of Minimalist Computing as well.
+- I'm trying to just get more done in the programming side because I'm not really that deep into the hardware. 
+- Still needing to get a working Forth for the Southern Cross
 
-cool. good things take time. i goofed up my 8.8.8 driver board
-it so cool there is all this comp science going on.
+sj
+- i didn't know that. thanks Ken. 
+- the 8.8.8. driver 512 led control
 
-What are you up to with that?
+jh
+- Just checked again. Huh sorry. I thought I saw your name there. it was a mistake. I guess I was looking at the TEC group
+- And led cube? Ok
+sj
+-cube of fun. yes. will post soon
+jh
+-Awesome!
 
-Yeah it's really happening. I see Ken made you an admin of Minimalist Computing as well.
+jh
+- I can imagine Chuck M is not at all interested in 8 bit systems. 
+- He's not even interested in standard Forth but his more recent dialect. 
+- Forth is really most comfortable on 16 bit and up (he designed it on a 16? bit minicomputer originally).
+- Never the less it's great that he replied to you.
+- zoom for forth group; There will be two hours of presentations (I'm not sure what will happen this time because of Chuck) 
+- after that it's informal chatter but I know it will be very late by then (1am) 
 
-I'm trying to just get more done in the programming side because I'm not really that deep into the hardware. 
-Still needing to get a working Forth for the Southern Cross
+sj
+- 8 bit is still good and let's face everything else builds on this foundation. 
+jh
+- I'm still working on my Zedforth version. It's progressing well but I've been given a big job at work which had consumed all my free time. 
+- Hopefully I'll have more time in a week or two.
+- I will continue documenting, something I started with Firth but you will have a better Forth to learn from with ZedForth. 
+- It should end up a lot faster too.
 
-i didn't know that. thanks Ken. 
-the 8.8.8. driver 512 led control
+sj
+- was looking at https://github.com/jhlagado/zedforth there is no main.z80 file
+jh
+- Yes it's not finished yet. The only way to run it is to run the tests. 
+- I'll create main once everything is in place. Still missing a lot of the interpreter.
+- This is Test Driven Development. 
+- Write a test for a piece of functionality which fails (because it doesn't exists yet) 
+- and then write as much of it as needed to make it pass. 
+- Then write another test... repeat.
+- It builds up code, that this better tested, and needs less debugging to get it working. 
+- I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). 
+- You can understand the tests. They are in files ending with .test.z80
 
-Just checked again. Huh sorry. 
-I thought I saw your name there. it was a mistake. 
-I guess I was looking at the TEC group
-
-And led cube? Ok
-cube of fun. yes. will post soon
-Awesome!
-
-0000000000000000000000000
-
-October 1
-copy of letter to CM in May
-Steve Justin <stevejustin1963@gmail.com>
-May 21, 2019, 11:14 AM
-to: chipchuck@colorforth.com
-
-HI Chuck,
-I am honored to be able to contact you. I am part of a group of old farts (I am 56) who love working with vintage computers and especially an Australian home grown Z80 computer called the TEC-1 designed in 1983.
-I am a big fan of your forth, having only discovering it in 2018. I love sticking it to the big guy and opposing the establishment with the small TEC-1.
-Perhaps you have had enough of coding, but could I commission you and pay you to write a forth for our beloved TEC-1 computer? It would be historic for us and a lasting legacy of your genius.
-Yours
-Stephen Justin
-
- 
-Charles Moore <charleshmoore@icloud.com>
-May 23, 2019, 8:02 AM
-to me
- 
-Sorry. Been there done that. I’ve put Forth on many platforms, though not the Z80.
- 
-I’m busy with a new version for the PC, based on colorForth. As usual, it’ll be very different from classic Forth.
- 
-Thanks for your interest.
- 
-
-00000000000000000000000000
-
-
-JH; I can imagine he is not at all interested in 8 bit systems. He's not even interested in standard Forth but his more recent dialect. 
-Forth is really most comfortable on 16 bit and up (he designed it on a 16? bit minicomputer originally).
-Never the less it's great that he replied.
-
-After you coming along the the zoom next week?
-
-yes i will come, i dont know how to participate in zoom have never used it, guess ill stay passive. have watched almost all the zoom episodes. so many nice ideas, using fpga is very interesting. but have not given up on 8 bit. as i get better over the years i hope i can contribute more than just tokens.
-
-October 1
-JH; I'm happy to help you practice if you haven't used zoom before. 
-You won't need to do anything but we often go around letting new people introduce themselves for a few minutes. 
-Mark will be and maybe some others from the TEC group I don't know.
-
-There will be two hours of presentations (I'm not sure what will happen this time because of Chuck) after that it's informal chatter but I know it will be very late by then (1am) 
-
-8 bit is still good and let's face everything else builds on this foundation. 
-I'm still working on my Zedforth version. 
-It's progressing well but I've been given a big job at work which had consumed all my free time. 
-Hopefully I'll have more time in a week or two.
-
-I will continue documenting, something I started with Firth but you will have a better Forth to learn from with ZedForth. 
-It should end up a lot faster too.
-
-sj; was looking at https://github.com/jhlagado/zedforth there is no main.z80 file
-GitHub - jhlagado/zedforth
-github.com
-
-Yes it's not finished yet. 
-The only way to run it is to run the tests. 
-I'll create main once everything is in place. Still missing a lot of the interpreter.
-
-This is Test Driven Development. Write a test for a piece of functionality which fails (because it doesn't exists yet) and then write as much of it as needed to make it pass. Then write another test... repeat.
-
-It builds up code that this better tested and needs less debugging to get it working. I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). 
-
-You can understand the tests. They are in files ending with .test.z80
-
-_test
-
+` _test
 .... Some code you want to test here
-
 _end
-
 .... Some code that pushes values on the stack
-
 _expect "error message if test fails"
+`
+- The test runs and leaves some items on the stack. Calculates a checksum.
+- The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. 
+- If the two checksums don't match then abort and print the message.
+- Otherwise run the next test.
+- The checksums are a number that represents the values pushed on the stack and the number of items pushed.
+- Feel free to ask any questions you might have. The documentation is out of date.
+- The main thing is that the z80 stack is used for data (not addresses). 
+- The return stack is pointed to by BC' (the alternative BC). 
+- I use BC' DE' and HL' heavily for execution.
+- Meanwhile I use HL for the top of the data stack (saves unnecessary pushes and pops). 
+- IX, BC and DE are spare. 
+- I use IY as a fast way to jump.
 
-The test runs and leaves some items on the stack. Calculates a checksum.
-The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. 
-If the two checksums don't match then abort and print the message.
-Otherwise run the next test.
-
-The checksums are a number that represents the values pushed on the stack and the number of items pushed.
-
-Cool. Feel free to ask any questions you might have. The documentation is out of date.
-
-The main thing is that the z80 stack is used for data (not addresses). The return stack is pointed to by BC' (the alternative BC). I use BC' DE' and HL' heavily for execution.
-
-Meanwhile I use HL for the top of the data stack (saves unnecessary pushes and pops). IX, BC and DE are spare. I use IY as a fast way to jump.
-
-Zoom;
-
-.I'm not sure how long you lasted. It was a bit of a train wreck for the first two hours unfortunately but we did manage to get it into a proper q&a session eventually. I was a bit annoyed at the beginning tbh. there will be a video uploaded in a few days
+jh
+- Zoom; I'm not sure how long you lasted. It was a bit of a train wreck for the first two hours unfortunately 
+- but we did manage to get it into a proper q&a session eventually. 
+- I was a bit annoyed at the beginning tbh. there will be a video uploaded in a few days
 
 October 10
-JH;
-https://youtu.be/zMfdef-nYGY
-GA144 Powered by Lemonade-Bleach Battery
-youtube.com
 
-This is Chuck Moore's last Forth chip, the GA144. It's so low powered you can run it from a battery made with lemon juice and bleach.
+JH;
+- https://youtu.be/zMfdef-nYGY
+- GA144 Powered by Lemonade-Bleach Battery
+- This is Chuck Moore's last Forth chip, the GA144. 
+- It's so low powered you can run it from a battery made with lemon juice and bleach.
 
 5 Dec 2021
 
-Hi Stephen!
+jh
+- Hi Stephen!
+- Mint is going to rock the TEC-1. or at least I hope you'll like it.
+- It's very close to complete and should run on a classic TEC-1 even without a 6850 ACIA
 
-Mint is going to rock the TEC-1. or at least I hope you'll like it.
-It's very close to complete and should run on a classic TEC-1 even without a 6850 ACIA
+sj
+- HI, wow that's good news, rock it!! you guys work so quietly, i feel like no ones doing anything, but it's not true. 
+- High compliments to you and the teams doing all this. 
+- Will be splendid to read the details and i am behind any effort to spread the news.
 
-HI  , wow that's good news, rock it!! you guys work so quietly, 
-i feel like no ones doing anything, but it's not true. 
-High compliments to you and the the teams doing all this. 
-Will be splendid to read the details and i am behind any effort to spread the news.
-
-Yeah we've been pretty quiet. I know Ken would have liked to post something but I told him to not make any announcements until we have video proof of it running on the TEC. 
-Hopefully we can get people interested enough to try it. 
-It's kind of a TEC-1 exclusive right now 😂 
-but obviously it can be made to work anywhere.
-
-wow, It fits in just 2K and you can imagine how much squeezing I had to do to get it to fit! I think it's going to pretty fast and will run with Bit-banged io. Craig is working on that part of course. and Ken Boak.
-We are working on the documentation. 
+jh
+- Yeah we've been pretty quiet. 
+- I know Ken would have liked to post something but I told him to not make any announcements until we have video proof of it running on the TEC. 
+- Hopefully we can get people interested enough to try it. 
+- It's kind of a TEC-1 exclusive right now 😂 
+- but obviously it can be made to work anywhere.
+- It fits in just 2K and you can imagine how much squeezing I had to do to get it to fit! 
+- I think it's going to pretty fast and will run with Bit-banged io. 
+- Craig is working on that part of course. and Ken Boak.
+- We are working on the documentation. 
 - https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md
+- Ken B did a great first draft but we are now working on better examples. 
+- I think this current document just shows you the basics of stack manipulation and arithmetic 
+- but now I've got Ken working on practical projects and the result is getting better.
+- GitHub - monsonite/MINT-Documentation
+- My contention has always been you need to use the language in order to understand it.
+- Yes otherwise you're just narrating a language specification.
+- The Mint language as you know started out as Ken's little language, but I've basically taken over the entire project and turned it into a very cut down Forth. 
+- I used my experience implementing Sandor's STABLE language to fix the original MINT 
+- but all the really good ideas come from my experience in writing Forth systems. 
+- The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. 
+- It's a batteries included language. 
 
-Ken B did a great first draft but we are now working on better examples. 
-I think this current document just shows you the basics of stack manipulation and arithmetic but now I've got Ken working on practical projects and the result is getting better.
+sj
+- cool, have u been inspired by APL style ?
 
-- GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
-github.com
-
-My contention has always been you need to use the language in order to understand it.
-Yes otherwise you're just narrating a language specification.
-
-The Mint language as you know started out as Ken's little language other but I've basically taken over the entire project 
-and turned it into a very cut down Forth. 
-I used my experience implementing Sandor's STABLE language to fix the original MINT but all the really good ideas come from my experience in writing Forth systems. So a blend of 3 or more!! roll ur own!!   "Exactly !" The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. It's a batteries included language. 
-
-sj; cool, have u been inspired by APL style ?
-
-jh; I confess I still need to study APL but I have been inspired by other array processing languages 
-so it's easy to write, reduce, map and filter routines.
-
-You can see how to reduce an array here 
+jh
+- I confess I still need to study APL 
+- but I have been inspired by other array processing languages 
+- so it's easy to write, reduce, map and filter routines.
+- You can see how to reduce an array here 
 - https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md
+- Yeah I feel APL has a passionate following like other unappreciated but powerful languages. 
+- I need to spend some time with it eventually
 
-Yeah I feel APL has a passionate following like other unappreciated but powerful languages. 
-I need to spend some time with it eventually
+sj
+- i have a copy of the apl 8080 source code, off then net.
+jh
+- Hmm ok I can read 8080 or at least I used to be able to! It's my first microprocessor
 
-sj; i have a copy of the apl 8080 source code, off then net.
+sj
+- i want to bridge the analog computing gap as well, B Ulmann does great things.
+- this is exciting; have to match the projects to the new MINT and explore the project universe
 
-Hmm ok I can read 8080 or at least I used to be able to! It's my first microprocessor
-
-sj; i want to bridge the analog computing gap as well, B Ulmann does great things.
-
-this is exciting; have to match the projects to the new MINT and explore the project universe
-
-You know Bernd wrote his own APL style forth language
-
-yes i saw that somewhere
-
-I feel this is the right combination you've been looking for. 
-To be honest i think it's better than Forth at least as a the starting point. 
-I still need to make it more powerful to handle bigger projects
-
-yes agree, i hope it will grow and evolve
-
-At this stage with the 2K limit I had to leave out some features. 
-I'm working with Craig to then design it to work with 8K. Then I think it will be very capable. 
-Even now there are parts of it that are written in Mint itself. 
-The text line editor and the backspace handler is written in Mint 😅
-
-so right now mint can do prog, drive and read ports etc ?  - Yes, You can do anything that machine code can do including 
-accessing all the TEC-1 hardware
-
-so right now i could burn a rom drop it in and bang to port ?   -Yes
-
-That might make exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in mint
-
-To output a byte to port one you go: 
+jh
+- You know Bernd wrote his own APL style forth language
+- I feel this is the right combination you've been looking for. 
+- To be honest i think it's better than Forth at least as a the starting point. 
+- I still need to make it more powerful to handle bigger projects
+- At this stage with the 2K limit I had to leave out some features. 
+- I'm working with Craig to then design it to work with 8K. 
+- Then I think it will be very capable. 
+- Even now there are parts of it that are written in Mint itself. 
+- The text line editor and the backspace handler is written in Mint 😅
+- so right now mint can do prog, drive and read ports etc
+- You can do anything that machine code can do including accessing all the TEC-1 hardware
+- right now u could burn a rom drop it in and bang to port 
+- That might make exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in mint
+- To output a byte to port one you go: 
+`
 > #FF 1 \O
-
 > #FF 
+`
 is just hex notation. It could have been 
+`
 > 255 1 \O
+`
 
-what bang port talks to the terminal
-jh; I'm not sure about that part. 
-Craig has all the details. 
-It seems pretty straightforward code though. 
-Less than 200 bytes for bit banging. Even less for 6850. It requires a 4mhz crystal try be accurate.
-And it talks at 4000 baud. You can go faster with the chip /4800 baud
-
-as long as u got the right baud crystal i think its just a divisor
-
-Yes that's how it works I think. It's basically whatever Craig did on the original Southern Cross.
-It doesn't use interrupts so it's more limited but it's amazing that it works as well as it does.
-With an interrupt driven acia you can paste text into your terminal program and the TEC can receive it as fast as you can send it. 
-With bit bang you paste with a delay in each character but it actually works just fine apart from that.
-So you can edit your program on your laptop and use cut and paste to get code sent to Mint.
-the delay is a terminal feature. 
-
-use Tera Term - Terminal Emulator for Windows
+- bit bang port talks to the terminal, Craig has all the details. 
+- It seems pretty straightforward code though. 
+- Less than 200 bytes for bit banging. Even less for 6850. 
+- It requires a 4mhz crystal try be accurate.
+- And it talks at 4000 baud. You can go faster with the chip /4800 baud
+- as long as u got the right baud crystal i think its just a divisor
+- It's basically whatever Craig did on the original Southern Cross.
+- It doesn't use interrupts so it's more limited 
+- but it's amazing that it works as well as it does.
+- With an interrupt driven acia you can paste text into your terminal program and the TEC can receive it as fast as you can send it. 
+- With bit bang you paste with a delay in each character but it actually works just fine apart from that.
+- So you can edit your program on your laptop and use cut and paste to get code sent to Mint.
+- the delay is a terminal feature. 
+- use Tera Term - Terminal Emulator for Windows
 - https://ttssh2.osdn.jp/index.html.en
 
-JH; Yes I wanted you to know first what's planned. 
-I think we will have a ROM ready shortly so the plan is to announce in December. 
-Sooner the better but Craig wants to get some issues fixed on his 6850 board.
-Yeah I want it to work. It has automated tests so I'm pretty confident it will work. 
-It means I can refactor code without fear of breaking things without knowing it.
-It already runs in asm80 of course. You could try it out there 
+JH
+- Yes I wanted you to know first what's planned. 
+- I think we will have a ROM ready shortly so the plan is to announce in December. 
+- Sooner the better but Craig wants to get some issues fixed on his 6850 board.
+- Yeah I want it to work. It has automated tests so I'm pretty confident it will work. 
+- It means I can refactor code without fear of breaking things without knowing it.
+- It already runs in asm80 of course. You could try it out there 
 - https://github.com/monsonite/MINT
+- You just import the repo into asm80 and emulate the file TEC-1ROM10.z80
+- Apparently the word "refactor code" was not used before the forth community coined the term in the 1980s. 
+- It's very mathematical of course but programming with a stack is very similar to doing algebra. 
+- It's a common term in software engineering.
 
-You just import the repo into asm80 and emulate the file TEC-1ROM10.z80
-
-Apparently the word "refactor code" was not used before the forth community coined the term in the 1980s. It's very mathematical of course but programming with a stack is very similar to doing algebra. It's a common term in software engineering.
-
+`
 > 1 2 + .
 > 00003
+`
 
-I would have preferred to drop the leading zeros.
-This is Ken's code. One day I'll fix it so it just shows 3 😉.
-
-No dictionary so it's just all the symbols plus many alt combinations
-
-To count to 100 
-
+- I would have preferred to drop the leading zeros.
+- This is Ken's code. One day I'll fix it so it just shows 3 😉.
+- No dictionary so it's just all the symbols plus many alt combinations
+- To count to 100 
+`
 10(.)
-
-They at least start aligned like hex numbers do
-
-With nearly nothing spare any improvements will have to wait
-
-The README has the whole language in a table
-
-You declare a definition but can only use 26 upper case letters
-
+`
+- They at least start aligned like hex numbers do
+- With nearly nothing spare any improvements will have to wait
+- The README has the whole language in a table
+- You declare a definition but can only use 26 upper case letters
+`
 :A hello World ;
+`
 
-Yes think of it like a zx81 basic but in 2k instead of 8k, And faster I think. More like a Jupiter Ace but 2k, 
-Did I mention it was 2k 😅, I think you will have an easier time reading and understand this code, It's way simpler 
-to read (and frankly develop and debug) than Firth 😍😍
-
-If you define a few definitions you can list them by pressing crtl-L
-
-You can edit an old definition with ctrl-E, It will ask you which letter to edit, You can use all the lower case letters as variables. 
-Many commands are accessed by a 
+- Yes think of it like a zx81 basic but in 2k instead of 8k, 
+- And faster I think. More like a Jupiter Ace but 2k, Did I mention it was 2k 😅, 
+- I think you will have an easier time reading and understand this code, 
+- It's way simpler to read (and frankly develop and debug) than Firth 😍😍
+- If you define a few definitions you can list them by pressing crtl-L
+- You can edit an old definition with ctrl-E, 
+- It will ask you which letter to edit, You can use all the lower case letters as variables. 
+- Many commands are accessed by a 
+`
 > \   
-
-You can see the state of the stack with 
+`
+- You can see the state of the stack with 
+`
 > ctrl-P
+`
 
 Honestly Stephen I think any feedback you can give would be a big help
 
