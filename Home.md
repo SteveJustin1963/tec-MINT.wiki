@@ -662,14 +662,10 @@ JP (IY)
 `
 
 - You need Mint to be in memory but then you can have your own code in rom too
-
-so call mint from asm, as well as call asm form mint
-
-zzzz prints zzzz in Mint
-
-Yes to call ASM from Mint
-
-You could load some code in an array
+- so call mint from asm, as well as call asm form mint
+- zzzz prints zzzz in Mint
+- Yes to call ASM from Mint
+- You could load some code in an array
 
 \[ #c3 00 00 c9 ] \X
 
