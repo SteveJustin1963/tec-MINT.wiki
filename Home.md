@@ -1,5 +1,5 @@
 # chat log
-
+`
 JH and SJ
 Jan 2, 2021, 
  
@@ -1124,7 +1124,7 @@ No its all good. It comes up in forth discussions as well
  
 In Forth there is usually a third stack just to handle floating point numbers
 
-000000000000000
+`
 
 2 feb 2022
 Wed 11:45 AM
@@ -1160,7 +1160,7 @@ John
 I'll have to think about it. It's an error condition caused by any numeric routine. 
 But for a simple increment of one, just checking for zero should be enough
 
-00000000000000
+`
 
 sj. hi when u run \X how do u recover back to mint? i put in code and it goes into darkness.
 
@@ -1187,7 +1187,7 @@ This returns an address and a length. Drop the length and execute
 
 > \ [ FF FF c9 ] ' \#0
 
-
+`
 Mar 9, 2022, 10:04 AM
 You sent
 hi how do i read the value of registers ?
