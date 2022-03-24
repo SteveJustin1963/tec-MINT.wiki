@@ -806,6 +806,7 @@ printStk:                   ;= 40
 - so me putting a long row of ....................... is digging into the negative range
 - so you pushed 5 numbers, printed stack, dot printed 7 numbers, print stack. The depth of the stack \D should have been negative and the test for - - - - negative numbers should have kicked in
 - try 
+
 ```
 \D
 1 2 3 \D
