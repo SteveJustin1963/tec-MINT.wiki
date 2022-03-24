@@ -118,7 +118,9 @@ jh
 - One of the tedious things about assembly for the z80 is that it has over 700 instruction that really dont all that much. 
 - you could imagine a series of Forth compile time words that worked more like this
 - ( add two numbers n n -- n )
-`: + C! add ;`
+```
+: + C! add ;
+```
 - or something. I need to think about this a bit more.
 
 Jul 29
@@ -138,7 +140,8 @@ jh
 - Start by looking at TEST.Z80 and I'll be adding to our piece by piece.
 - For a more complete Forth take a look at stc-forth 
 - which I think you will find more understandable than Firth. 
-- It doesn't use weird macros and stc stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel forth. - It's really just a bunch of subroutine calls.
+- It doesn't use weird macros and stc stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel forth. 
+- It's really just a bunch of subroutine calls.
 - After getting a fair way down the track I started thinking that these Forths I was building were not performant enough 
 - so I started to look closer at my design decisions and started comparing and measuring different execution strategies. 
 - I have now decided that trying to design the fastest Forth available for the z80 is a worthy goal. 
@@ -213,12 +216,14 @@ jh
 - I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). 
 - You can understand the tests. They are in files ending with .test.z80
 
- ``   _test``
- ``   .... Some code you want to test here``
- ` `  _end``
-   `` .... Some code that pushes values on the stack``
-    _expect "error message if test fails"``
-``
+
+```
+_test
+.... Some code you want to test here
+_end
+.... Some code that pushes values on the stack
+_expect "error message if test fails"
+```
  
 - The test runs and leaves some items on the stack. Calculates a checksum.
 - The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. 
@@ -275,7 +280,8 @@ jh
 - GitHub - monsonite/MINT-Documentation
 - My contention has always been you need to use the language in order to understand it.
 - Yes otherwise you're just narrating a language specification.
-- The Mint language as you know started out as Ken's little language, but I've basically taken over the entire project and turned it into a very cut down Forth. 
+- The Mint language as you know started out as Ken's little language, 
+- but I've basically taken over the entire project and turned it into a very cut down Forth. 
 - I used my experience implementing Sandor's STABLE language to fix the original MINT 
 - but all the really good ideas come from my experience in writing Forth systems. 
 - The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. 
@@ -317,15 +323,14 @@ jh
 - right now u could burn a rom drop it in and bang to port 
 - That might make exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in mint
 - To output a byte to port one you go: 
-`
+```
 > #FF 1 \O
-
 > #FF 
-`
+```
 is just hex notation. It could have been 
-`
+```
 > 255 1 \O
-`
+```
 
 - bit bang port talks to the terminal, Craig has all the details. 
 - It seems pretty straightforward code though. 
@@ -356,26 +361,25 @@ JH
 - It's very mathematical of course but programming with a stack is very similar to doing algebra. 
 - It's a common term in software engineering.
 
-`
+```
 > 1 2 + .
-
 > 00003
-`
+```
 
 - I would have preferred to drop the leading zeros.
 - This is Ken's code. One day I'll fix it so it just shows 3 😉.
 - No dictionary so it's just all the symbols plus many alt combinations
 - To count to 100 
-`
+```
 10(.)
-`
+```
 - They at least start aligned like hex numbers do
 - With nearly nothing spare any improvements will have to wait
 - The README has the whole language in a table
 - You declare a definition but can only use 26 upper case letters
-`
+```
 :A hello World ;
-`
+```
 
 - Yes think of it like a zx81 basic but in 2k instead of 8k, 
 - And faster I think. More like a Jupiter Ace but 2k, Did I mention it was 2k 😅, 
@@ -385,26 +389,26 @@ JH
 - You can edit an old definition with ctrl-E, 
 - It will ask you which letter to edit, You can use all the lower case letters as variables. 
 - Many commands are accessed by a 
-`
+```
 > \   
-`
+```
 - You can see the state of the stack with 
-`
+```
 > ctrl-P
-`
+```
 - Honestly Stephen I think any feedback you can give would be a big help
 - I try to keep the README up to date. The documentation might lag a bit but it's pretty good
 - Just allow some time to get it. The great thing is that you have these variables a..z to use 
 - so you don't need to do as much stack juggling as Forth
 - A secret (less documented) is that you actually have \a..\z to use as well so that's 52 variables
 - I used a symbol to mark a character following
-`
+```
 :A ....... ;
-`
+```
 - I could have said
-`
+```
 :<char>...........;
-`
+```
 - You can run the definition by using \G
 
 - ?A\G would do the same thing as simply A
@@ -419,22 +423,32 @@ jh
 - Better now than once you've learned and memorised ask the WTFs 😂
 - Because everyone at this stage is a noob. There's a lot that will be familiar but the syntax is new.
 - also 
-`"
-`
+```
+"
+```
 -  means duplicate the top of the stack. 
 - Why? Because there are two ticks side by side
 - In forth that's DUP
-`
-'`
+- this
+```
+'
+```
 - means drop the top of the stack. Why because it's a single tick by itself.
 - That's DROP in forth.
 - Yeah most are ok once you've learned them. They make sense like 
-`& | ^ ~ for. AND OR XOR INVERT.`
+```
+& | ^ ~ for. AND OR XOR INVERT.
+```
 
 - There is a weird one that I will blame Ken for 😂 
-`{`
+```
+{
+```
 - means shift left and 
-`} `
+
+```
+}
+```
 - means shift right.
 - You get used to it. Most things are learned quickly. 
 - `(....)` is a loop. You put a number at the start.
@@ -495,12 +509,12 @@ cj
 SJ and JH
 
 sj
-`
+```
 56000 44 / .
 00032
 .
 01272
-`
+```
 - hi what is the 32 ?
 
 jh
@@ -509,17 +523,17 @@ jh
 - So the / is really "/ mod" and it returns two values. 
 - If you just want the whole number division you drop the modulus part.
 
-`
-56000 44 / '
-`
+```
+56000 44 / 
+```
 - If you want just the modulus you swap the results and drop the division part
-`
-56000 44 / $'
-`
+```
+56000 44 / $
+```
 - This means that every division is basically a fraction 
-`
+```
 56000 / 44 = 1272 32/44
-`
+```
 -No floating point arithmetic but no loss of accuracy either. (apart from 16 bit accuracy)
 
 
@@ -610,9 +624,9 @@ sj
 - the classic toggle a led, what wud the mint code look like ?
 jh
 - If it's on say port 2, bit 1
-`
+```
 1 2\O 0 2\O
-`
+```
 - 2\I reads the port and puts the result in the stack
 - \I and \O are examples of \ commands, that's how I expanded the vocabulary from tiny languages like STABLE 
 - and made it more capable like Forth
@@ -651,21 +665,21 @@ jh
 - There are some exceptions like Brian but most are hardware first people
 - You can embed Mint in your machine code very easily too
 
-`
+```
 CALL enter
 .cstr "Hello World"
 JP (IY)
-`
+```
 
 - You need Mint to be in memory but then you can have your own code in rom too
 - so call mint from asm, as well as call asm form mint
 - zzzz prints zzzz in Mint
 - Yes to call ASM from Mint
 - You could load some code in an array
-
+```
 \[ #c3 00 00 c9 ] \X
-
-That's just one way but \X executes machine code
+```
+- That's just one way but \X executes machine code
 
 I'll need to check but RET returns you to Mint
 
