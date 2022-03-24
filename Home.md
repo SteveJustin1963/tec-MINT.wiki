@@ -2855,6 +2855,7 @@ John Hardy
 Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing Mint needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer
 You sent
 Write to John Hardy
+```
 
 
 
