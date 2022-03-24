@@ -2318,6 +2318,543 @@ You sent
 You unsent a message
 Write to John Hardy
 
+```
+
+You sent
+You unsent a message
+You sent
+:A 2 1 > a(x);
+You sent
+4 a!
+You sent
+A
+You sent
+wow alot of xxxxxx
+You sent
+maybe bug? i wanted to loop and print 4 of x
+You sent
+xxxx
+John
+Not a bug
+John
+:A 2 1 > a@ (x);
+John
+John Hardy
+You wanted to loop the value in a instead you looped the 16 bit address of a
+You sent
+omg. sorry
+John
+John Hardy
+It takes a little getting used to. It's the same as Forth
+Tue 4:55 PM
+You sent
+i thought a@ would have droped the value in stack and that value is used as loop counter, why did the address of a get used?
+You sent
+so what is the right way to write it
+You sent
+i tried :A 2 1 > a@.(x);
+You sent
+got 00004 x
+You sent
+when i press ctrl-J i cant edit the line other than back space
+You sent
+also if i hav more than one command it only edits the last one, eg :A...; and :B,,,,; . it edits B not a choice
+You sent
+i fixed it
+You sent
+:A 2 1 > a@"(z);
+John
+John Hardy
+The only way to edit is backspace
+You sent
+this works now
+You sent
+MINT V1.1                                > :A a@(z);
+2 a!                                   > A                                      zz                                                                              
+John
+John Hardy
+Yes!
+You sent
+i thought it would loop mem address times
+John
+a@.
+Will print 2
+John
+So it's like 
+
+2(z)
+John
+John Hardy
+a. 
+Will print an memory address
+You sent
+You unsent a message
+John
+a@ pushes 2 on the stack
+John
+John Hardy
+a pushes the address of a on the stack
+You sent
+ah ok
+You sent
+i see
+John
+John Hardy
+The edit stuff should ask you which definition you want to edit
+You sent
+nope
+John
+John Hardy
+Do you get a ? Prompt?
+You sent
+ah nope, just tried again, i put in A and B, ctrl-L can see both, ctrlJ it brings up B right away
+John
+Ctrl E
+John
+Ctrl J just brings back the last one
+John
+John Hardy
+Control keys
+Symbol	Description
+^B	toggle base decimal/hexadecimal
+^E	edit a definition
+^H	backspace
+^J	re-edit
+^L	list definitions
+^P	print stack
+You sent
+oh yes it works now, it did hang so thight was issue
+John
+John Hardy
+Use control E (^E is just notation, confusing)
+You sent
+thought
+John
+John Hardy
+Maybe not hanging, you didn't know it was asking you for input
+You sent
+i press ctrlE then get ? then i add A enter and brings it up, great!!
+John
+John Hardy
+Yes you need that 😅
+You sent
+maybe me lol
+John
+John Hardy
+Sorry it's not fresh in my mind at the moment, even I have to look things up
+You sent
+sorry
+John
+No problem this stuff is exactly the kind of stuff that new users have to go through.
+John
+John Hardy
+So it's good to hear
+You sent
+it proves am trying
+You sent
+lol
+You sent
+green thumbs
+John
+No seriously it does
+John
+I feel that the language has a lot of challenges that could be fixed with better syntax
+John
+Things like a should just return its value, you don't need it's address most of the time
+John
+Stack manipulation could also be simplified
+John
+John Hardy
+But these are just high level thoughts at this stage
+You sent
+i see. i pondered this about reteiving the stack, 2 3, recall 3 2, soo if i do a / it treats it in reverse to call off stack
+You sent
+2 3 / is litery 2/3, back to front of stack 3 2
+John
+John Hardy
+Yes it can be a bit confusing. That's why variables are usually easier to use. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones
+You sent
+ok
+Tue 10:35 PM
+You sent
+in this file
+You sent
+https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser
+
+GitHub - orgMINT/MINT-cookbook
+You sent
+i dont understyand this
+You sent
+#40| ensure that bit 6 of the selector byte is high
+John
+John Hardy
+40 hex keeps bit 6 high. Bit 6 is used by Craig's bit bang interface so that's just to stop noise going out on the serial line
+You sent
+so it logical OR 20 and 40 to lock bit 6
+You sent
+#20 #40|,                                                                     
+
+0060                                                                            
+John
+John Hardy
+Any value ORed with #40 will set bit 6 high
+You sent
+oh yeah, its the only bit thanks
+You sent
+wow thats convient thru the number range. i was used to masking with AND and now OR as in | has a whole new meaning. nice trick
+You sent
+1 2 4 8 10 20 40 80 100 200 ....
+John
+John Hardy
+Yes OR is kind of the opposite process to AND masking. it sets things to 1 as opposed to resetting things to 0
+You sent
+You sent
+this was weird
+You sent
+:A B |;                                                                       
+
+                                                                                
+:B a@B@;                                                                      
+
+                                                                                
+:C ??;                                                                        
+
+                                                                                
+A                                                                             
+
+MINT V1.1                                                                       
+                                                                                
+?                                                                             
+?                                                                             
+?                                                                             
+You sent
+was tying to take input to feed a b but didnt type it right then executed C and it reset
+You sent
+am i using ? correct
+You sent
+.....                                                                         
+
+00012 00013 00049 00000 00000                                                   
+?12                                                                           
+
+                                                                                
+=> 00013 00012                                                                
+
+                                                                                
+?                                                                             
+
+                                                                                
+22                                                                            
+
+                                                                                
+=> 00013 00012 00050 00022                                                    
+
+                                                                                
+? 22                                                                          
+
+                                                                                
+=> 00013 00012 00050 00022 00013 00022                                        
+
+                                                                                
+You sent
+whats the extra numbers on the stack
+John
+John Hardy
+No idea what you are doing
+You sent
+just reading input with ?
+You sent
+the ctr-L
+You sent
+in the stack is extra number
+John
+John Hardy
+? 12
+
+Will take input and then push 12
+
+If you hit enter then you'll get
+
+13 12 
+
+On the stack because carriage return is 13 in ASCII
+You sent
+oh
+You sent
+what the proper intended use of ?
+You sent
+i want the prog to ask for input
+John
+To get a key press and put it on the stack
+John
+John Hardy
+Yes
+You sent
+: A ? a! a@ .;
+You sent
+i tried it and it terminated at one input
+You sent
+:A ? a! a@ .;                                                                 
+
+                                                                                
+A                                                                             
+
+00050                                                                           
+John
+John Hardy
+Yes it just collects a single key press
+You sent
+oh i thoought it reads input
+You sent
+is just go or no go
+You sent
+on or off
+You sent
+binary
+John
+John Hardy
+No just a key. You need to write a routine to read a string
+You sent
+my head hurts😭
+You sent
+:A ? .;
+You sent
+it displases ascii code for the key ?
+You sent
+displays
+John
+John Hardy
+Yes
+You sent
+i type A the 1 get 49
+You sent
+i have to check asci table, but u know it of by heart lol
+John
+So you know 49 is the ASCII for 1
+John
+If you had used , instead of . You would see it in hex
+John
+1 is #31
+John
+John Hardy
+2 is #32
+John
+John Hardy
+I suppose a more intelligent ? Could have read a string into the buffer and returned a pointer to the start of it and a length
+You sent
+how to increment a auto and display them all
+You sent
+oh
+You sent
+a discovery ?
+John
+It would be a different routine but maybe more use than the current one
+John
+Just because this write that routine in Mint is a bit of work
+John
+John Hardy
+To write that routine*
+You sent
+and to write it in mint itself is better
+You sent
+dont need more primitives
+John
+John Hardy
+Agreed. Its a challenge though
+John
+John Hardy
+The easiest way I can think of is to store a pointer to the buffer and loop around getting each character and writing it to the pointer. Incrementing the pointer and looping again. It should stop when it sees a delimiter like carriage return but it might be able to detect any specific character (like space)
+You sent
+noob asnwer.. yes sir
+You sent
+if its in the exam i fail
+John
+This might be an argument for having a nicer primitive 🙂
+John
+John Hardy
+Mint is still a tricky language. A bit easier than machine code but still harder than a higher level language
+You sent
+:A \c ? increment \c  (\~ );
+You sent
+\h in there somewhere
+You sent
+so its a hard one, its not me
+John
+Hmm \c might be useful
+John
+John Hardy
+I think it might only point to the start of the buffer. Can't remember
+You sent
+thats ok can chew this another day
+You sent
+i am working thru the spreadsheet trying to understad it bit by bit
+John
+Yep
+John
+John Hardy
+That's great
+You sent
+iloveprogramming!! shud have made it a careers, got badly sidetracked
+You sent
+oh well at least i can get good at mint and asm
+John
+Nothing stopping you now. But I hope you also use high level languages. These low level ones are heavy going
+John
+John Hardy
+JavaScript and Python are good to learn
+You sent
+python have tried
+You sent
+not much progreess
+You sent
+how to increment say a or b
+You sent
+in mint
+John
+John Hardy
+a@ 1+ a!
+You sent
+oh thats simple
+You sent
+and inc a loop?
+You sent
+put this in front of ( )
+You sent
+:A a@1+a!;  A(,,,,,,)
+John
+How many times are you looping?
+John
+Because that's what you put at the start of the ()
+John
+If you don't know then you need an infinite loop which breaks
+John
+And you put the increment code inside the loop
+John
+John Hardy
+0 a! 1000(A)
+You sent
+then as inc u test it to break
+John
+Yes
+John
+John Hardy
+Using \~
+You sent
+ok ill try, btw i just tried 90000() vs 300(300()) and the second ones slower
+John
+John Hardy
+Yes a bit I guess. How much slower
+You sent
+2 1 > \~
+You sent
+twice as slow
+You sent
+nesting is bad ?
+John
+Right that figures
+John
+Yes because each loop has overhead
+John
+The first example is running as fast as possible. Nothing to do
+John
+The second loop repeats the overhead of the loop 300 times
+John
+John Hardy
+Every extra instruction in an interpreter is overhead. This is noticeable in loops
+You sent
+i see, flattenign things out is better
+You sent
+unrolling
+John
+John Hardy
+Yes but speed isn't everything. Solve the problem the simplest way first then look at how to speed it up.
+You sent
+i did 300(300(300())) vs 27000000() the second one is fast
+You sent
+27000000000()
+John
+Yes
+John
+John Hardy
+Empty loops are fast!
+You sent
+nice
+You sent
+bed calls
+You sent
+thanks john
+John
+Yes
+John
+John Hardy
+Good night
+Wed 11:55 AM
+You sent
+HI when u press the hex pad on the tec1d, the 74c923 chip sends a NMI, can mint be coded to catch this like the MINT "?" command and put it on the stack, my tec-scope may need this to choose different features of software, or is this redundant ?
+Wed 1:03 PM
+John
+It would be possible. Right now $66 is doesn't do anything but it could be used to put the key in a memory location. Mint could then monitor this location to create what you are asking for
+John
+John Hardy
+Craig has mainly decided what goes into the ROM below $100
+Wed 1:19 PM
+You sent
+thanks
+10:50 AM
+You sent
+HI John, Craig help me prog a ROM all good , but the tec1-group is only holding ver1.0. and CJ said he was not even aware you are upto 1.1 with fixes. when u have time cud u upload 1.1 with fixes to the tec1group. m
+You sent
+the other thing i noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. a little note on ho to setit up wud bbe be nice or its prob noted nomewhere
+John
+The TEC-1 group is certainly out of date. Better to use orgMINT
+John
+I think MINT should be removed from the TEC1group
+John
+John Hardy
+No point having multiple versions
+You sent
+true. how is the config file and setttings to make it run from rom rather than asm80. is it intuative
+You sent
+just leave a link in tecgroup pointing to orgMint incase
+John
+Mint doesn't currently run on the simulator. I haven't thought about getting the bit banging to work on that
+John
+I mean the wicked TEC-1  emulator. Not sure if that's what you mean.
+John
+John Hardy
+I invited you as a contributer to org MINT
+You sent
+oh thankyou am sure to kill something lol. not wicked thr sim of asm80
+You sent
+maybe just leave out the asm80 machine config file and add in bit bang
+You sent
+uncoment bitbang
+You sent
+ill try
+John
+John Hardy
+You can't damage a version control system. That's the point of version control 🙂
+You sent
+😅
+John
+John Hardy
+I can't run the bitbang stuff in ASM80, it just doesn't have the configuration.
+You sent
+John
+John Hardy
+It doesn't emulate enough of the hardware
+You sent
+so i cut and past it in and comment out the rest
+John
+John Hardy
+But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation
+You sent
+i see,
+John
+John Hardy
+Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing Mint needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer
+You sent
+Write to John Hardy
 
 
 
