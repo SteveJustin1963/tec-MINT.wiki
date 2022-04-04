@@ -876,17 +876,10 @@ jh
 - But I don't think its too hard to match them in code
 - It's a sub-optimum solution 😉 "known behaviour"
 - Like typing too long on a line, I think this is a bug from the interactive use perspective. So I'll fix it
- 
-i only did 3 ...
- 
-not deep
- 
-it's potentially a pretty serious issue
- 
- 
-anything that pops above the stack is not good
- 
-'
+- i only did 3 ... not deep
+- it's potentially a pretty serious issue
+- anything that pops above the stack is not good
+```
 .ORG RAMSTART
         
             DS DSIZE
@@ -906,89 +899,56 @@ vS0:        DS 2                ; a
 vBase16:    DS 2                ; b
 vTIBPtr:    DS 2                ; c
 vDefs:      DS 2                ; d
-'
+```
 
-was hoping crt-p wud be rock solid as its a checking tool to see wer ur at
- 
-\D is
- 
- 
-but you shouldn't have this issue. I'll reset the stack pointer to 0 if it goes negative while in interactive mode
- 
- 
- 
-The data stack grows down like the return stack. Pop too many data items and then push some and it starts to write into the RAM of the return stack (!) fortunately the return stack is pretty large so I don't think that's a big issue but you can see that interactive mode pushing and popping needs to be made more robust
- 
-yep
-12/24/21, 3:04 pm
- 
- 
-OK I put in an extra check to deal with popping the stack on the command line. 
-If the stack pointer goes below the start of the stack it resets it to the start. It won't stop everything you might manage to do within a single line of text but it will do a better job of keeping MINT on the rails.
-12/24/21, 8:20 pm
- 
-Merry Christmas  , blessings to you and your family.!
- 
- 
-Same you Stephen. Hope you have a good one.
-Fri 10:44 pm
- 
-happy new year. u made this year awsome.
- 
- 
-Thanks Stephen. All the best to you and your family. Hopefully 2022 will be even better!
- 
-yay
- 
- 
-😂
-1:24 pm
- 
-HI, after doing >< or = the original parameters are removed from the stack. why? is that normal ?
- 
-You unsent a message
- 
-You unsent a message
- 
-'
+- was hoping crt-p wud be rock solid as its a checking tool to see wer ur at
+- `\D` is
+- but you shouldn't have this issue. I'll reset the stack pointer to 0 if it goes negative while in interactive mode
+- The data stack grows down like the return stack. 
+- Pop too many data items and then push some and it starts to write into the RAM of the return stack (!) 
+- fortunately the return stack is pretty large so I don't think that's a big issue 
+- but you can see that interactive mode pushing and popping needs to be made more robust
+- 
+- 12/24/21, 3:04 pm
+- 
+- OK I put in an extra check to deal with popping the stack on the command line. 
+- If the stack pointer goes below the start of the stack it resets it to the start. 
+- It won't stop everything you might manage to do within a single line of text 
+- but it will do a better job of keeping MINT on the rails.
+- 12/24/21, 8:20 pm
+- Merry Christmas  , blessings to you and your family.!
+- Same you Stephen. Hope you have a good one.
+- Fri 10:44 pm
+- happy new year. u made this year awsome.
+- Thanks Stephen. All the best to you and your family. Hopefully 2022 will be even better!
+- yay 😂
+- 1:24 pm
+- HI, after doing >< or = the original parameters are removed from the stack. why? is that normal ?
+```
 10 5 /                                                                        
 => 00002 00000                                                                
 ' ' 5 10 /                                                                      
 => 00000 00005                                                               
-
-'
-shouldn't the second answer be 0 10 ?
-2:52 pm
- 
- 
-Can you paste that again but put ``` on a line above and ``` on a line below? that way I can be certain I got the text right
- 
- 
-is this the text?
-
+```
+- shouldn't the second answer be 0 10 ?
+- Can you paste that again but put ``` on a line above and ``` on a line below? that way I can be certain I got the text right
+- is this the text?
+```
 10 5 /                                                                        
 => 00002 00000                                                                
 ' ' 5 10 /                                                                      
 => 00000 00005                                                               
-3:11 pm
-  replied to you
-Original message:
-HI, after doing >< or = the original parameters are removed from the sta…
-yes this is normal. every operation consumes its arguments. if you want to preserve the two values you should copy them
- 
-to copy one argument, you duplicate it with "
- 
-to copy two arguments is tricky but easy to do with %%
- 
-% means OVER ( a b -- a b a )
- 
-%% means ( a b -- a b a b )
- 
- 
-So use %% before < > or = if you want to keep the values for a later calculation. Always assume that a command will eat its arguments
-  replied to you
-Original message:
-'
+```
+- HI, after doing >< or = the original parameters are removed from the sta…
+- yes this is normal. every operation consumes its arguments. 
+- if you want to preserve the two values you should copy them
+- to copy one argument, you duplicate it with `"`
+- to copy two arguments is tricky but easy to do with %%
+- % means OVER ( a b -- a b a )
+- %% means ( a b -- a b a b )
+- So use %% before < > or = if you want to keep the values for a later calculation. 
+- Always assume that a command will eat its arguments
+```
 10 5 /                                                                        
 => 00002 00000                                                                
 ' ' 5 10 /                                                                      
@@ -996,148 +956,82 @@ Original message:
 …
 5 10 /
 => 0 5
- 
-this is correct
- 
-how many times does 10 go into 5? 0
- 
-what is the remainder of the division 5/10? 5
- 
- 
-(it's the numerator)
- 
- 
-if it goes in 0 then 10 is still left over ?
- 
- 
-No. It's a modulus of 10. It's the top part of the fraction
- 
+``` 
+- this is correct
+- how many times does 10 go into 5? 0
+- what is the remainder of the division 5/10? 5
+- (it's the numerator)
+- if it goes in 0 then 10 is still left over ?
+- No. It's a modulus of 10. It's the top part of the fraction
+``` 
 15 10 / 
 => 1 5
- 
-5/10 is 0 with 5 left over
- 
- 
-10/10 is 1 with 0 left over
- 
-so "left over" is not the implied meaning, its modulus used
- 
-confusing
- 
- 
-Modulus is the remainder. Same thing
- 
-so its not even left over, it was used
- 
-if the division was not able to run, then what keep 5
- 
-why keep...
- 
- 
-This is integer division, you end up with fractions. 5/10 gives you zero but you know there's more than zero. You can't express it as an integer but you can express it as a fraction. You know the denominator already (it's 10). The remainder or modulus is the numerator. 
-
-The answer is X whole numbers Y modulus.
-
+``` 
+- 5/10 is 0 with 5 left over
+- 10/10 is 1 with 0 left over
+- so "left over" is not the implied meaning, its modulus used
+-
+- confusing
+- Modulus is the remainder. Same thing
+- so its not even left over, it was used
+- if the division was not able to run, then what keep 5
+- 
+- why keep...
+- This is integer division, you end up with fractions. 5/10 gives you zero but you know there's more than zero. You can't express it as an integer but you can express it as a fraction. You know the denominator already (it's 10). The remainder or modulus is the numerator. 
+- The answer is X whole numbers Y modulus.
+```
 X Y/10
-
-In this case that's
-
+```
+- In this case that's
+```
 O 5/10
- 
- 
-Obviously 5/10 can be rationalised further to 1/2
- 
-ok i see
- 
-have to think whole numbers
- 
-That's the complexity of not having floating point. But you get very good precision for rational numbers
- 
-1/3 instead of 0.33333333333 etc
- 
- 
-Irrational numbers like pi have to be approximated by fractions
- 
-so we lose precision
- 
-no rational for pi then
- 
-22/7 is not good enough
- 
-355/113 is a reasonable approximation. With bigger numbers on numerator and denominator you can get a higher and higher  degree of accuracy
- 
-Ultimately floating point is just a hack  like this
- 
- 
-Everything is an integer in computing
- 
-this is very interesting, have to rethink lazy notion of floating and get back to integers
- 
-leaving things as integers is a method i havnt got muy head around yet. due to lack of programing, hehe
- 
-The Z80 doesn't have a coprocessor
- 
-Unlike modern CPUs
- 
- 
-Yeah. You can implement floats in Mint but it's more work
- 
-when i get around to doing git/tec-scope i will have to think alot about fractions to figure out the coordinate system
- 
-stellaris can output co ords in serial io i hope to feed to the mint ap
- 
-to control the motors
- 
-or read the rotary encoder and go back the otherway
- 
-i have to see how stellaris does it, maybe they are fraction codes
- 
- 
-The alternative to ratios is fixed point arithmetic. The results need to be scaled
- 
- 
-Floating point can also be done. Floating point is an integer part (mantissa) representing a number starting with 0.xxxxxxxx and an exponent part representing a power of 10 (or 2). It's the equivalent of scientific notation for large numbers.
- 
-gotchya, sorry about dum basic ques, shudnt load u with it.
- 
-To add two floating point numbers you have to scale them so they both have the same exponent and then add the mantissas. Ie to add 0.123x10^9 to 0.1111x10^10 you have to scale the first one to 0.0123x10^10 then add them.
-
+```
+- Obviously 5/10 can be rationalised further to 1/2
+- 
+- ok i see, have to think whole numbers
+- That's the complexity of not having floating point. But you get very good precision for rational numbers
+- 1/3 instead of 0.33333333333 etc
+- Irrational numbers like pi have to be approximated by fractions, so we lose precision, no rational for pi then
+- 22/7 is not good enough ? 355/113 is a reasonable approximation. 
+- With bigger numbers on numerator and denominator you can get a higher and higher  degree of accuracy
+- Ultimately floating point is just a hack like this
+- Everything is an integer in computing
+- this is very interesting, have to rethink lazy notion of floating and get back to integers
+- leaving things as integers is a method i havnt got muy head around yet. due to lack of programing, hehe
+- The Z80 doesn't have a coprocessor, Unlike modern CPUs
+- Yeah. You can implement floats in Mint but it's more work
+- when i get around to doing git/tec-scope i will have to think alot about fractions to figure out the coordinate system, stellaris can output co ords in serial io, i hope to feed to the mint ap, to control the motors, or read the rotary encoder and go back the otherway. i have to see how stellaris does it, maybe they are fraction codes. 
+-
+- The alternative to ratios is fixed point arithmetic. The results need to be scaled
+- Floating point can also be done. Floating point is an integer part (mantissa) representing a number starting with 0.xxxxxxxx and an exponent part representing a power of 10 (or 2). It's the equivalent of scientific notation for large numbers.
+-
+- gotchya, sorry about dum basic ques, shudnt load u with it.
+- To add two floating point numbers you have to scale them so they both have the same exponent and then add the mantissas. 
+- Ie to add 0.123x10^9 to 0.1111x10^10 you have to scale the first one to 0.0123x10^10 then add them.
+```
 0.0123x10^10 + 0.1111x10^10
 
 => 0.1234x10^10
- 
-No its all good. It comes up in forth discussions as well
- 
- 
-In Forth there is usually a third stack just to handle floating point numbers
+```
+- No its all good. It comes up in forth discussions as well
+- In Forth there is usually a third stack just to handle floating point numbers
 
 `
-
-2 feb 2022
-Wed 11:45 AM
-You sent
-hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. if i can get the stepper motor to move a second(still too big) it wud ne a start
-
-John Hardy
-Are you talking z80 or Mint. In z80 you have the carry flag.
-Wed 12:07 PM
-You sent
-mint sorry
-
-John Hardy
-I think you to detect for zero after an increment
-
-You sent
-ok thanks
-
-Wed 2:32 PM
-John Hardy
-So yeah carry or overflow would be good to handle but there's no mechanism in Mint. 
-Only something like
-
+- 2 feb 2022 Wed 11:45 AM
+- hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. 
+- with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. 
+- if i can get the stepper motor to move a second (still too big) it wud be a start
+- John Hardy
+- Are you talking z80 or Mint. In z80 you have the carry flag.
+- mint sorry
+- I think you to detect for zero after an increment
+- ok thanks
+- So yeah carry or overflow would be good to handle but there's no mechanism in Mint. 
+- Only something like
+```
 a@ 1+ a! a@0=(b@ 1+ b!)
-
-Where b only gets incremented when a wraps around to zero.
+```
+- Where b only gets incremented when a wraps around to zero.
 
 Wed 4:34 PM
 You sent
