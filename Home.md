@@ -182,38 +182,16 @@ is just hex notation. It could have been
 -
 - maybe write a program in mint to check your mint program. I would like to make things nicer. Crashes are not good. 
 -
-- lets call it "Mint Lint" I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. Too many Forth rewrites...I need to release version 1.0 before looking at that. True id like to write most utilities in Mint. You will see a file there test.z80 it has a lot of tests. You can learn Mint by looking at it BUT unfortunately the assembler forces me to write `\ as \\` .  so you need to remove the second `\` before typing the code onto the MINT command line.
-- So you can do an array of 16 bit values by simply typing [ 1 2 3 ] 
-- Mint will allocate the array and return a pointer to it on the stack and the length.
-- You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
-- That's pretty powerful for a simple language. 
-- I want to do strings as well but ran out of room. Next version.
-- But you can print strings of text by typing hello, That's the backtick ` not ' .
-- So anyway that's a lot to take in right now. Do feel free to ask me any questions, 
-- I'd appreciate any time you put into it.
+- lets call it "Mint Lint" I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. Too many Forth rewrites...I need to release version 1.0 before looking at that. True id like to write most utilities in Mint. You will see a file there test.z80 it has a lot of tests. You can learn Mint by looking at it BUT unfortunately the assembler forces me to write `\ as \\` .  so you need to remove the second `\` before typing the code onto the MINT command line. So you can do an array of 16 bit values by simply typing `[ 1 2 3 ]` , Mint will allocate the array and return a pointer to it on the stack and the length. You can declare a byte array by doing `\[ 1 2 3 ]` and it returns the address and length in bytes. That's pretty powerful for a simple language. I want to do strings as well but ran out of room. Next version. But you can print strings of text by typing hello, That's the backtick ``` not `'` . So anyway that's a lot to take in right now. Do feel free to ask me any questions, I'd appreciate any time you put into it. 
 
 ### SJ and CJ
-
-sj
 - mint nice work
-
-cj
-- My job is getting it to run on the TEC/SC so I have to learn how to program it myself, 
-- I'm not a Forth guy either so it's going to be a steep learning curve! 
-- I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM.
-- Yes, It only runs through a serial port, 
-- The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram.
-- Of course you need to add a serial port to the original TEC, 
-- it will support either bit bang like the SC or 6850 ACIA. 
-- your APU board would be perfect!
-- the maths chip as well so mint can do higher maths, it's all part of the fun!😂😉
-- we will have to do a mod on the TEC board to gain some IO, I will talk to CH and get his thoughts.
-- I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
-
-11dec2021 
-SJ and JH
-
-sj
+- 
+- My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM. Yes, It only runs through a serial port, The whole idea is to get it to run on an old TEC-1, 2k rom 2k ram. Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. your APU board would be perfect! the maths chip as well so mint can do higher maths, it's all part of the fun!😂😉 we will have to do a mod on the TEC board to gain some IO, I will talk to CH and get his thoughts. I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
+-
+-11dec2021 
+-SJ and JH
+-
 ```
 56000 44 / .
 00032
@@ -221,113 +199,38 @@ sj
 01272
 ```
 - hi what is the 32 ?
+-
+- I'm not sure if it's documented well but it's the remainder, 56000 modulo 44. Sorry I meant to type more and got distracted. So the `/`is really `/ mod and it returns two values. If you just want the whole number division you drop the modulus part. `56000 44 /` If you want just the modulus you swap the results and drop the division part `56000 44 / $`  This means that every division is basically a fraction `56000 / 44 = 1272 32/44`  .  No floating point arithmetic but no loss of accuracy either. (apart from 16 bit accuracy).
 
-jh
-- I'm not sure if it's documented well but it's the remainder, 56000 modulo 44
-- Sorry I meant to type more and got distracted. 
-- So the / is really "/ mod" and it returns two values. 
-- If you just want the whole number division you drop the modulus part.
-
-```
-56000 44 / 
-```
-- If you want just the modulus you swap the results and drop the division part
-```
-56000 44 / $
-```
-- This means that every division is basically a fraction 
-```
-56000 / 44 = 1272 32/44
-```
--No floating point arithmetic but no loss of accuracy either. (apart from 16 bit accuracy)
-
-
-16 dec 2001
-
-sj and jh
-
-sj
-- HI. sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ?
-
-jh
-- Hi Stephen, it's a little early because Chris is still working on the low level routines 
-- and hasn't merged them back to the main repo yet.
-- I think the place to look right now is https://github.com/crsjones/MINT where there is working code for the TEC-1F
-- GitHub - crsjones/MINT: 
-- You'll need a bit banged serial connected to the TEC-1D, 
-- you can probably then run Chris's serial monitor. Once that is going Mint should drop in just fine
-- We will be making a release shortly with everything in one place
-- Hi Stephen, we have put a fork of Mint and the Mint documentation into the tec1group. 
-- This will be the place where all the tec1 specifics will be made available in the next few days 
+- 16 dec 2001 sj and jh
+-
+- HI. sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ? 
+-
+- Hi Stephen, it's a little early because Chris is still working on the low level routines and hasn't merged them back to the main repo yet. I think the place to look right now is https://github.com/crsjones/MINT where there is working code for the TEC-1F. You'll need a bit banged serial connected to the TEC-1D, you can probably then run Chris's serial monitor. Once that is going Mint should drop in just fine. We will be making a release shortly with everything in one place. Hi Stephen, we have put a fork of Mint and the Mint documentation into the tec1group. This will be the place where all the tec1 specifics will be made available in the next few days 
 - https://github.com/tec1group/MINT 
 - https://github.com/tec1group/MINT-Documentation. 
-- You can see an example of creating a counter on the tec1 displays here https://github.com/tec1group/MINT-Documentation/blob/main/counter.md
-
-sj
+- You can see an example of creating a counter on the tec1 displays here 
+- https://github.com/tec1group/MINT-Documentation/blob/main/counter.md
+-
 - excellent, well done!!! am in ur debt
-
-jh
-- It's shaping up to be pretty good. I'm pretty happy with it.
-- We measured some rough speeds, Mint is at least 10 times faster than BASIC on a Z80, maybe a 10th the speed of native but we'll have to see
-- so for a 4 mhz clock is that like 400 kHz clock
-- we need to come up with more representative programs in native and mint to get a fair comparison, 
-- right now we are just doing raw loops with noting in them
-- On a 4Mhz Z80 run Mint, it would be a 10th less of the speed of native, that's a guess, 
-- so that means it would act like a native z80 running at 400 KHz
-- Given that the original tec-1 ran at like 100Khz and Mon-1 expects that to do the music, I think we have enough speed. 😉 
-- I was worried about this for a while but it seems pretty good. 
-- I need to give it more realistic benchmarks though, ones with calculations before I make too many claims.
-- Yeah take a look at this example because it uses a number of Mint concepts, 
-- you can use the documentation https://github.com/tec1group/MINT-Documentation/blob/main/counter.md for more explanations or just ask me
-- documentation: https://github.com/tec1group/MINT-Documentation/blob/main/All_Chapters.md
-- I really don't know why BASIC was the only option back in the 1980s, 
-- There was one Forth based Sinclair clone but not much else
-- These days its all MicroPython but thats slow too on small machines
-
-sj
-- maybe the change was so radical, forth can look off world to the lazy eye. 
-- it's a good ques. maybe the syntax put pll off. i think its super good or the lack of higherlevel maths
-jh
-- Yeah it's probably fell between the stools, neither machine code nor high level language. 
-- The target for Mint is for machine code programmers who want to prototype quickly. 
-- The interactivity and no assembler or compiler is the main selling point. 
-- But you still need to understand bits, bytes, memory and ports
-sj
+-
+- It's shaping up to be pretty good. I'm pretty happy with it. We measured some rough speeds, Mint is at least 10 times faster than BASIC on a Z80, maybe a 10th the speed of native but we'll have to see, so for a 4 mhz clock is that like 400 kHz clock, we need to come up with more representative programs in native and mint to get a fair comparison, right now we are just doing raw loops with noting in them. On a 4Mhz Z80 run Mint, it would be a 10th less of the speed of native, that's a guess, so that means it would act like a native z80 running at 400 KHz. Given that the original tec-1 ran at like 100Khz and Mon-1 expects that to do the music, I think we have enough speed. 😉 I was worried about this for a while but it seems pretty good. I need to give it more realistic benchmarks though, ones with calculations before I make too many claims. Yeah take a look at this example because it uses a number of Mint concepts, you can use the documentation https://github.com/tec1group/MINT-Documentation/blob/main/counter.md for more explanations or just ask me. 
+Documentation: https://github.com/tec1group/MINT-Documentation/blob/main/All_Chapters.md I really don't know why BASIC was the only option back in the 1980s, There was one Forth based Sinclair clone but not much else. These days its all MicroPython but thats slow too on small machines, maybe the change was so radical, forth can look off world to the lazy eye. it's a good ques. maybe the syntax put pll off. i think its super good or the lack of higherlevel maths
+-
+- Yeah it's probably fell between the stools, neither machine code nor high level language. The target for Mint is for machine code programmers who want to prototype quickly. The interactivity and no assembler or compiler is the main selling point. But you still need to understand bits, bytes, memory and ports
+-
 - its perfect 😍 i want to write a sine function, or log or roots
-
-jh
+-
 - I think you'll find it useful
-- Ok let me assist you because there's probably a lot to learn for both of us.
-- The techniques of Forth style programming can be daunting at first but I think there are some good practices to learn. 
-- Also I though Mint is easier to use than Forth. Anything you learn in Mint can be applied to Forth however
-- The best thing is there are lots of global variables available so you can get away with less stack juggling
-sj
-- i thought of that so many variables and forth is just a stack. 
-- perhaps a first step is take all the regular forth words and line up to mint, 
-- then write mint code to bridge all the gaps them build up from there; to evolv a libry
-
-jh
-- Yes. I mean you can create variables in Forth but I find variables easier especially while learning and still trying things out.
-- The system is still limited though, 
-- keep in mind it's a 2K language 
-- but we can explore how to work with those limitations and to expand and improve them
-- Tiny basic, the smallest basic is still 4k
-- add more ram and u cab write more code
-- it uses a heap, you don't always have the use the variables. You can create arrays of any length in memory
-- Yeah a big part of introducing Mint to the TEC-1 group should be the explain how the ROM works
-- trampoline; That's a definite speed feature I learned from Australian forther Peter Jackaki. 
-- It means you only need to look up a byte instead of a 16 bit word, this makes the lookup much faster, maybe double
-- But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page 
-- (hence the"trampoline" which is Ken's term he learned from the Gigatron guys), 
-- So you put you primitives in that first page and jump out for the longer routines
-- A byte gives you one in 256 bytes to jump to. 
-- You can put a routine right there or a jump. 
-- Short really common routines are inlined in the 256 bytes but you can't fit everything in there. 
-- So all the classics are there like dup, drop, swap etc
-
-sj
+- Ok let me assist you because there's probably a lot to learn for both of us. The techniques of Forth style programming can be daunting at first but I think there are some good practices to learn. Also I though Mint is easier to use than Forth. Anything you learn in Mint can be applied to Forth however
+the best thing is there are lots of global variables available so you can get away with less stack juggling
+-
+- i thought of that so many variables and forth is just a stack. perhaps a first step is take all the regular forth words and line up to mint, then write mint code to bridge all the gaps them build up from there; to evolv a libry
+-
+- Yes. I mean you can create variables in Forth but I find variables easier especially while learning and still trying things out. The system is still limited though, keep in mind it's a 2K language, but we can explore how to work with those limitations and to expand and improve them. Tiny basic, the smallest basic is still 4k add more ram and u cab write more code. it uses a heap, you don't always have the use the variables. You can create arrays of any length in memory. Yeah a big part of introducing Mint to the TEC-1 group should be the explain how the ROM works, trampoline; That's a definite speed feature I learned from Australian forther Peter Jackaki. It means you only need to look up a byte instead of a 16 bit word, this makes the lookup much faster, maybe double. But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page (hence the"trampoline" which is Ken's term he learned from the Gigatron guys), So you put you primitives in that first page and jump out for the longer routines. A byte gives you one in 256 bytes to jump to. You can put a routine right there or a jump. Short really common routines are inlined in the 256 bytes but you can't fit everything in there. So all the classics are there like dup, drop, swap etc.
+-
 - the classic toggle a led, what wud the mint code look like ?
-jh
+-
 - If it's on say port 2, bit 1
 ```
 1 2\O 0 2\O
