@@ -306,6 +306,7 @@ printStk:                   ;= 40
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
 '''
+
 - it's weird that it stopped working because i didnt intend that, emulate also compiles so changes will take. i found the problem. OK and you are running TEC-1ROM10.z80. i have a TSR for APL in background i killed it. it works now, F.... so sorry, ahhh was the key being intercepted? yep. i play with APL with that weird keyboard, right! awesome. Ive never done anything with APL, a project for another day. too much to learn , ur skill level does my head in. lol. i like APL, has that roots feel. yes I like the idea that its all arrays based. I feel there is something cool about that for small languages all the chars are weird but anyway so true. did crt-p went mad, started dumping endless 5 group numners, lol, so is it working now. i hit reset to stop it. OK I need to prevent that, that's an underflow but it shouldn't print anything if the stack is like that. doing crt-p a few times is always ok, but if doing a row of ....... then crt-p again, bug, underflow?, negative stack position? yes. so me putting a long row of ....................... is digging into the negative range, so you pushed 5 numbers, printed stack, dot printed 7 numbers, print stack. The depth of the stack `\D` should have been negative and the test for - - - - negative numbers should have kicked in, try 
 ```
 \D
