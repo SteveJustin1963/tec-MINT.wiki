@@ -114,10 +114,8 @@ Yeah I feel APL has a passionate following like other unappreciated but powerful
 .
 01272
 ```
-- hi what is the 32 ?
-- I'm not sure if it's documented well but it's the remainder, 56000 modulo 44. Sorry I meant to type more and got distracted. So the `/`is really `/ mod and it returns two values. If you just want the whole number division you drop the modulus part. `56000 44 /` If you want just the modulus you swap the results and drop the division part `56000 44 / $`  This means that every division is basically a fraction `56000 / 44 = 1272 32/44`  .  No floating point arithmetic but no loss of accuracy either. (apart from 16 bit accuracy).
-- 16 dec 2001 sj and jh
-- HI. sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ? 
+- hi what is the 32 ? I'm not sure if it's documented well but it's the remainder, 56000 modulo 44. Sorry I meant to type more and got distracted. So the `/`is really `/ mod and it returns two values. If you just want the whole number division you drop the modulus part. `56000 44 /` If you want just the modulus you swap the results and drop the division part `56000 44 / $`  This means that every division is basically a fraction `56000 / 44 = 1272 32/44`  .  No floating point arithmetic but no loss of accuracy either. (apart from 16 bit accuracy).
+- 16 dec 2001 sj and jh. HI. sorry to distrub in day time, quick ques, is it time to burn a rom from git/mint and try in tec1-d ? 
 - Hi Stephen, it's a little early because Chris is still working on the low level routines and hasn't merged them back to the main repo yet. I think the place to look right now is https://github.com/crsjones/MINT where there is working code for the TEC-1F. You'll need a bit banged serial connected to the TEC-1D, you can probably then run Chris's serial monitor. Once that is going Mint should drop in just fine. We will be making a release shortly with everything in one place. Hi Stephen, we have put a fork of Mint and the Mint documentation into the tec1group. This will be the place where all the tec1 specifics will be made available in the next few days 
 - https://github.com/tec1group/MINT 
 - https://github.com/tec1group/MINT-Documentation. 
