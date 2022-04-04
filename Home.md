@@ -180,18 +180,9 @@ is just hex notation. It could have been
 ```
 - means shift right. You get used to it. Most things are learned quickly. `(....)` is a loop. You put a number at the start. But a loop that goes only once it's like an IF THEN. So if the number is 0 that's considered false and the (...) Won't run. If it's 1 it's considered true and runs once. Read the documentation I linked to earlier https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md The README is a very brief summary the documentation is like 9 chapters so far. This is like a tutorial. I think it's good, Ken did all the work. I just think it only scratches the surface of what you can do with Mint, so we are working on much deeper examples than the see here. bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. For example you can crash it with a ; if there's not a matching :   .   catching errors takes space so not needed if u know what ur doing. But I don't think there are actual bugs. That's what my tests are for. 
 -
-123456
-- maybe write a program in mint to check your mint program. 
-- I would like to make things nicer. Crashes are not good.
-jh
-- lets call it "Mint Lint"
-- I think I will have space after I optimise the code. 
-- But I'm resisting the urge to rewrite it from scratch right now. 
-- Too many Forth rewrites...I need to release version 1.0 before looking at that.
-- True id like to write most utilities in Mint.
-- You will see a file there test.z80 it has a lot of tests.
-- You can learn Mint by looking at it BUT unfortunately the assembler forces me to write \ as \\ .
-- so you need to remove the second \ before typing the code onto the MINT command line.
+- maybe write a program in mint to check your mint program. I would like to make things nicer. Crashes are not good. 
+-
+- lets call it "Mint Lint" I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. Too many Forth rewrites...I need to release version 1.0 before looking at that. True id like to write most utilities in Mint. You will see a file there test.z80 it has a lot of tests. You can learn Mint by looking at it BUT unfortunately the assembler forces me to write `\ as \\` .  so you need to remove the second `\` before typing the code onto the MINT command line.
 - So you can do an array of 16 bit values by simply typing [ 1 2 3 ] 
 - Mint will allocate the array and return a pointer to it on the stack and the length.
 - You can declare a byte array by doing \[ 1 2 3 ] and it returns the address and length in bytes.
