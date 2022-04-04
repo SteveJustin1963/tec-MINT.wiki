@@ -777,7 +777,7 @@ printStk:                   ;= 40
         JP (IY)
 
 ;*******************************************************
-''''
+'''
 
 - it's weird that it stopped working because i didnt intend that
 - emulate also compiles so chnages will take
