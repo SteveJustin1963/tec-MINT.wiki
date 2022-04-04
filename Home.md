@@ -864,32 +864,18 @@ jh
 - so how to manage the sp status ?
 - its a literal stack pointer so if you pop a lot then it could go below its starting state. It could be fixed with more pushes but I think it needs to be fixed for command lines use
  
-\D.
+`\D.`
  
-65532 is the correct answer above (-1)
- 
-MINT doesn't automatically format numbers as signed so numbers about 32000 are actually negative numbers
- 
- 
-I'll think more about this. when \D goes into negative territory, it's basically an error state for the command line. I think it should be reset to 0 in that case
- 
-ok
- 
-When running a MINT program though I won't check it, just make sure they match
- 
-Chuck Moore got around this in his later forths by making his stacks circular
- 
- 
-so it didn't matter if pushes and pops were matched.
- 
-so then i hvnt found an error
- 
-But I don't think its too hard to match them in code
- 
-It's a sub-optimum solution 😉 "known behaviour"
- 
- 
-Like typing too long on a line, I think this is a bug from the interactive use perspective. So I'll fix it
+`65532` is the correct answer above (-1)
+- MINT doesn't automatically format numbers as signed so numbers about 32000 are actually negative numbers
+- I'll think more about this. 
+- when `\D` goes into negative territory, it's basically an error state for the command line. I think it should be reset to 0 in that case
+- When running a MINT program though I won't check it, just make sure they match
+- Chuck Moore got around this in his later forths by making his stacks circular
+- so it didn't matter if pushes and pops were matched.
+- But I don't think its too hard to match them in code
+- It's a sub-optimum solution 😉 "known behaviour"
+- Like typing too long on a line, I think this is a bug from the interactive use perspective. So I'll fix it
  
 i only did 3 ...
  
