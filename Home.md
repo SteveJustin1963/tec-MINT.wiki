@@ -279,15 +279,20 @@ Well definitely do it. We'll solve it in Mint.
 -
 - That's a controversial statement! But we can do anything. Brian has shown the most interest apart from you. I'm going to put together more TEC-1 specific examples. Check out the Mint-cookbook repo. Only one example in it so far but it will grow over the coming days. Also check out the tutorial I'm writing there https://github.com/tec1group/MINT-cookbook/blob/main/mint-tutorial.md .It's slightly different from the text Ken wrote. hi Stephen I pushed a quick fix into the repo so you should have a more stable version now. The issue was just with `^P` (ie control-p). let me know if you see anything else that's not quite right. Just pull again from github into asm80 to get the latest. Underflowing the stack is going to cause issues with the print stack routine. I'll have to see what I can do. The problem with underflows is that the depth of the stack becomes negative. Print Stack is supposed to detect negative numbers but it's not working too well at the moment obviously. If you treat a negative number as a positive one accidentally it's going to be a really big positive number. eg `-1 is $FFFF`. It's good. I will see what can be done to make it more robust. The latest is at https://github.com/monsonite/MINT the TEC 1 group is gets synchronised manually. I haven't done that yet so use the monsonite one for asm80 emulation. I've got a few things to look at tonight. I'll let you know when I've got something worth looking at. OK I think I finally fixed the if...then...else mechanism which was also breaking ctrl P. even if you underflow the stack it should still keep working (printing just => for a negative stack depth)
 So pull from https://github.com/monsonite/MINT into asm80 and continue to experiment. As long as its the latest code, ctrl-P should work. Please let me know if you cant get it to work. Also keep trying to crash the command line. It is valuable info especially if you know the steps that led to the crash. This will help me improve the robustness. Unfortunately crashes ruin the interactive experience so I'm trying to reduce the most common cases. The piece of code I was trying to get working is `\()()` , this is the IF THEN ELSE mechanism of MINT. You put a condition of TRUE (1) or FALSE (0) in front of `\(` then you put the "then" clause and close with `)` then else clause then follows between `(` and `)`. For example:
+
 ```
 2 3 < \(true)(false)
 true
 ```
+
 - The problem I was having was that it wasn't nesting inside loops and I was using that to drive the code behind ctrl-P . Anyway it seems to be working now. Please keep the bug reports coming they are really helpful.
+
 ```
 2 3 < \(`true`)(`false`)
 ```
+
 Facebook mangles MINT code but you can preserve code in messenger by starting with ``` on a line by itself and ending with another ``` on a line by itself.
+
 ```
 :A 100. ;
 ^L
@@ -300,20 +305,21 @@ printStk:                   ;= 40
         call ENTER
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
-;
 printStk:                   ;= 40
         call ENTER
         .cstr "\\a@2-\\D1-",$22,"\\_0=((",$22,"@\\b@\\(,)(.)2-))'"             
         JP (IY)
-'''
+```
 
 - it's weird that it stopped working because i didnt intend that, emulate also compiles so changes will take. i found the problem. OK and you are running TEC-1ROM10.z80. i have a TSR for APL in background i killed it. it works now, F.... so sorry, ahhh was the key being intercepted? yep. i play with APL with that weird keyboard, right! awesome. Ive never done anything with APL, a project for another day. too much to learn , ur skill level does my head in. lol. i like APL, has that roots feel. yes I like the idea that its all arrays based. I feel there is something cool about that for small languages all the chars are weird but anyway so true. did crt-p went mad, started dumping endless 5 group numners, lol, so is it working now. i hit reset to stop it. OK I need to prevent that, that's an underflow but it shouldn't print anything if the stack is like that. doing crt-p a few times is always ok, but if doing a row of ....... then crt-p again, bug, underflow?, negative stack position? yes. so me putting a long row of ....................... is digging into the negative range, so you pushed 5 numbers, printed stack, dot printed 7 numbers, print stack. The depth of the stack `\D` should have been negative and the test for - - - - negative numbers should have kicked in, try 
+
 ```
 \D
 1 2 3 \D
 .
 ..... \D .
 ```
+
 - Yeah so `\D` pushed the depth of the stack on  the stack, yeah but you did ....... first. I agree its the wrong answer. I was expecting a higher number so my test is failing, needs work. Indeed, I have a few ideas, the \D should be returning a bigger negative number. I'll look into it, not at all this has been a really interesting challenge, also the size constraint has been very tricky. im really pleased with what i managed to squeeze in. it's fairly decent. It's got arrays. i am stoked as well. its super excellent. but every modification usually involves shift routines around to fit, it's better than basic, agree. 
 - Mark Jelic remains unconvinced about it. he think its harder than assembly but I actually think is hard because he already knows this hard thing which took him years to learn and finds the simpler thing harder because its unfamiliar. It's the difference between "easy" and "simple". Easy is the thing you already know. Simple is the thing with less complexity. new stuff is exciting and the possibilities, id never trade into simple unless its "irreducible complexity", simple can sometime be hard. I'm a big fan of simple, it's harder to reduce complexity than it is to increase it. Learning new concepts is harder but the end result can lead to greater simplicity. It's like mathematics where someone talks about the elegant simplicity of an unfamiliar concept. It takes work to get to simple. 250 old nerds; 50 year old teenagers 😉😆😆. its why I still have to choose my words carefully when I talk about TE, they are deeply conservative. frankly only a few are creative and they have taken to Mint, less than a handful have to crank out some project to draw it in, yeah we have to be like the magazine, lots of projects, lots of repetition; exactly! it will get there but it needs perseverance. I want to go bigger with mint than this group but it needs a lot of work no matter what My advice is to forget other languages and think about it like assembly for an imaginary 16 bit cpu. Use lots of definitions and keep them short, like 30-40 chars long, each definition should only do one simple thing, it will be made up of groups of commands, use spaces to separate them when it makes sense. Use variables rather than a lot of stack juggling, you have a..z and \a..\z, don't pass too many arguments in a definition, just 1 or 2, maximum 3. This is not C.  so this is kind of like the advice that Chuck Moore gives. The beauty of MINT and Forth is that composition, in the mathematical / algebraic sense is easier than with other languages. You can make these short reusable pieces, test them thoroughly and then just join them together like legos. I think it's extremely powerful. no I think the errors are correct. the emulator will be in sync with the mint engine. it prints slowly though, so I/O is much slower than on real hardware. Mint without serial i/O is very fast, so great for hardware. I'll fix the errors. You've given me plenty to go on. btw anything you learn in Mint will help with Forth, although now I'm more interested in Mint than Forth 😉😉 I'll be presenting Mint to the Forth2020 group in February. with ken, u did the heavy lifting, yes, and Craig if he can stay up that late. It's tough. - It's been a great collaboration but they let me take over in the areas I wanted to take over. Craig's bit bang routines made it possible for the TEC-1. Eventually I hope to get USB working my original TEC-1, but I still have some work to do on that. Hardware is not my strong suit these days 😉
 - 
@@ -384,6 +390,7 @@ vDefs:      DS 2                ; d
 15 10 / 
 => 1 5
 ``` 
+
 - 5/10 is 0 with 5 left over. 10/10 is 1 with 0 left over. so "left over" is not the implied meaning, its modulus used
 -
 - confusing. Modulus is the remainder. Same thing. so its not even left over, it was used if the division was not able to run, then what keep 5
@@ -393,11 +400,13 @@ vDefs:      DS 2                ; d
 ```
 X Y/10
 ```
+
 - In this case that's
 
 ```
 O 5/10
 ```
+
 - Obviously 5/10 can be rationalised further to 1/2
 - 
 - ok i see, have to think whole numbers. That's the complexity of not having floating point. But you get very good precision for rational numbers. 1/3 instead of 0.33333333333 etc. Irrational numbers like pi have to be approximated by fractions, so we lose precision, no rational for pi then 22/7 is not good enough ? 355/113 is a reasonable approximation. With bigger numbers on numerator and denominator you can get a higher and higher degree of accuracy. Ultimately floating point is just a hack like this. Everything is an integer in computing, this is very interesting, have to rethink lazy notion of floating and get back to integers. leaving things as integers is a method i havnt got muy head around yet. due to lack of programing, hehe. The Z80 doesn't have a coprocessor, Unlike modern CPUs. Yeah. You can implement floats in Mint but it's more work. when i get around to doing git/tec-scope i will have to think alot about fractions to figure out the coordinate system, stellaris can output co ords in serial io, i hope to feed to the mint ap, to control the motors, or read the rotary encoder and go back the otherway. i have to see how stellaris does it, maybe they are fraction codes. 
@@ -411,11 +420,9 @@ O 5/10
 
 => 0.1234x10^10
 ```
+
 - No its all good. It comes up in forth discussions as well. In Forth there is usually a third stack just to handle floating point numbers. 
-- 2 feb 2022 Wed 11:45 AM
-- hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. if i can get the stepper motor to move a second (still too big) it wud be a start.
--
-- Are you talking z80 or Mint. In z80 you have the carry flag. mint sorry. I think you to detect for zero after an increment. ok thanks. So yeah carry or overflow would be good to handle but there's no mechanism in Mint. Only something like,
+- 2 feb 2022 Wed 11:45 AM hi John, when dealing with big numbers, when it exceeds the limit it rolls over to 0 again and again, is there a way to count the number of times it rolls over. with telescope code i need 60minx60secx360deg=1296000, seconds in a full revolution. if i can get the stepper motor to move a second (still too big) it wud be a start. Are you talking z80 or Mint. In z80 you have the carry flag. mint sorry. I think you to detect for zero after an increment. ok thanks. So yeah carry or overflow would be good to handle but there's no mechanism in Mint. Only something like,
 
 ```
 a@ 1+ a! a@0=(b@ 1+ b!)
@@ -424,128 +431,15 @@ a@ 1+ a! a@0=(b@ 1+ b!)
 -
 - would a small code change to trip the flag be possible in mint? I'll have to think about it. It's an error condition caused by any numeric routine. But for a simple increment of one, just checking for zero should be enough. hi when u run `\X` how do u recover back to mint? i put in code and it goes into darkness. I will have to check but you should be able to ret to Mint. do i use op code ret? I'm not sure what version of Mint you are using, But yes RET. But I changed the syntax in the latest MINT. jh. `\X` is deprecated, there's another way. `\A` to `\Z` are not used any more. Been like that for a few months ago I need to see what documentation i need to change. sj. what is the central source ? is it still orgMINT ? jh.Yes, Get everything from orgMINT, That is the source now. So for example `\O` is now `\>`. I just think you need to make sure you are using the latest. It's been stable for a few months. I haven't changed it (need to get back to it again). Keep me informed of your progress and problems. I'll try to fix them if they are bugs or wrong documentation. Don't use anything from monsonite or TEC1group. sj. in ver 1.1 u have `\#0` execute machine code at address. i want to execute from array etc `[ff ff c9]`. jh. You could do it. Make it a byte array ie `> \ [ ff ff c9 ]` . This returns an address and a length. Drop the length and execute 
 ` > \ [ FF FF c9 ] ' \#0`.
-- Mar 9, 2022, 10:04 AM
-- hi how do i read the value of registers ? Hi Stephen. Mint is an interpreter so the registers are being used in various ways. So they will keep changing unless you are very careful. You can execute machine code though. You can push the value on to the stack but you need to do it with care. 
-Have you tried to run some machine code in a byte array yet? You can push a register pair's value on to the stack and read it from Mint later. 
+- Mar 9, 2022, 10:04 AM hi how do i read the value of registers ? Hi Stephen. Mint is an interpreter so the registers are being used in various ways. So they will keep changing unless you are very careful. You can execute machine code though. You can push the value on to the stack but you need to do it with care. Have you tried to run some machine code in a byte array yet? You can push a register pair's value on to the stack and read it from Mint later. 
 But I'll explain the details after you tell me what you are trying to do and what you've attempted so far. It might help if we do a video chat in the evening. I haven't been doing much coding lately but I'd be happy to help get you over some hurdles. If Mint needs some tweaking this would be a good opportunity to do it. Can be any evening. 
-- Mar 13, 2022, 3:24 PM
-- hi so many versions of mint. which is right version for 2k ROM tec1d with bitbang? 
-- The other day my question about registers was to to do with a program that was calculating square roots I wanted to call that program but not my muk up the internal registers of mint but I haven’t quite worked it out yet because the code is not mine it’s off the Internet and it’s still a learning process for me but I thought it was rather interesting I’m trying to go to the next step in and burn rom. Chris told me not to bother with burning but rather to get the EE version which I have ordered from the Internet and it will take some time with all the usual disruptions. I love the TE1 very much and all the work u guys have done. Best to ask Craig Jones but bitbang is turned on by changing the value of a constant in the constants file. I haven't got it in front of me at the moment but it's fairly straightforward. I would suggest you create a small routine which does very little. For example adding two 16 bit numbers and pushing the result in the stack. Then it will be a simple case of swapping the adding code for something more complex. Leave it with me and I'll create an example of this as a starter, then we can take your routine and set the registers as appropriate. I'll let you know when the example is complete. Really appreciate your perseverance Stephen. Let's work together to solve this issue. The reason why I need to be involved is that there are tricks with the stack involved which i just need to work out so your routine can work from MINT. 
+- Mar 13, 2022, 3:24 PM hi so many versions of mint. which is right version for 2k ROM tec1d with bitbang? The other day my question about registers was to to do with a program that was calculating square roots I wanted to call that program but not my muk up the internal registers of mint but I haven’t quite worked it out yet because the code is not mine it’s off the Internet and it’s still a learning process for me but I thought it was rather interesting I’m trying to go to the next step in and burn rom. Chris told me not to bother with burning but rather to get the EE version which I have ordered from the Internet and it will take some time with all the usual disruptions. I love the TE1 very much and all the work u guys have done. Best to ask Craig Jones but bitbang is turned on by changing the value of a constant in the constants file. I haven't got it in front of me at the moment but it's fairly straightforward. I would suggest you create a small routine which does very little. For example adding two 16 bit numbers and pushing the result in the stack. Then it will be a simple case of swapping the adding code for something more complex. Leave it with me and I'll create an example of this as a starter, then we can take your routine and set the registers as appropriate. I'll let you know when the example is complete. Really appreciate your perseverance Stephen. Let's work together to solve this issue. The reason why I need to be involved is that there are tricks with the stack involved which i just need to work out so your routine can work from MINT. 
 
-- Mar 14, 2022, 9:17 PM
-- hi silly little github ques. why do some folders import into asm80 and some dont. is it to do with path depth, or a permission thing? As far as I understand if ASM80 doesn't work with folders at all. It imports folders but turns them into files which is useless. so I think it's better to just import repos that don't have any folders in them. so it can only access root level at destination. i see. Yes. I don't use folders in MINT just keeping everything flat. the notes suggest got to mint-builds, pick the one u want then import, when u do this it fails, then a newbie out there has to convolute a way to get all the files across, this shud i suppose be more tidy . wud be nice if within asm80 can call a source ?
-- I think Craig Jones can help better in this area. I haven't run MINT on TEC-1 hardware yet. Only ASM80 using the 6850 emulation. Craig has run it using a TEC-1 with bit-banged serial. ah there a local file beta system that seems fine. am whating on a uv eraser for the roms and some EE roms, soon mine will bootm1.1,  mint 1.1. .. have u stopped development on it for now ? Yes for now.
-John
-John Hardy
-So it's stable
-You sent
-i did a ctrl-d today and it hangs. i ment to do ctrl-b for base
-You sent
-i shud not send any illegal input
-John
-Ok I'm not sure. Anything else should have caused a no op so I'm not sure what happened. The system should be robust against this sort of thing. So consider that a bug
-John
-John Hardy
-Ctrl-d should do nothing
-You sent
-i am embarised to find bugs
-You sent
-i love mint
-John
-John Hardy
-Finding bugs is useful testing. I'm embarrassed that I put the bugs in in the first place 😂
-You sent
-😆
-John
-John Hardy
-The tricky part is the 2K means that any code change requires code shuffling to make it fit. Its very very tight
-You sent
-thats a miracle and super useful
-John
-John Hardy
-It does a lot in other 2K
-You sent
-it does
-You sent
-Cramming for maths stuff like log, roots, sin etc is out if the ques and more string manipulation
-You sent
-more maths...
-John
-Yeah I think about 2k would be needed to add real mathematical routines to Mint
-John
-John Hardy
-You can do anything with more ROM
-You sent
-so true. but 2k is a landmark!!
-John
-John Hardy
-Tiny BASIC does less and requires 4K
-You sent
-mint is way better!!
-You sent
-or forth
-John
-John Hardy
-Yes. With more ROM I would use it to implement Forth. Mint is a bit simple and harder to read. But I think it would be possible to make a more friendly language which was still tiny
-You sent
-Sounds awesome. The camp is still split between 2k tec1 or modding it and the SC-tec1
-John
-Unfortunately it's still locked to the Talking Electronics stuff which was never intended to be so limited
-John
-John Hardy
-I'm more interested in innovation and so is Craig. I couldn't care less if JMON does or does not work. Its a curse
-You sent
-lol, it had its time. ur right innovation is needed and is coming slowly.
-You sent
-ques
-You sent
-? \< 80
-You sent
-this would take input from a port is is \< enough
-You sent
-or is ...
-John
-John Hardy
-80 \< I think
-You sent
-and the ? is input from keyboard only
-John
-John Hardy
-I think so. I made this changes in 1.1 I'm a bit vague because I need to look
-
-But yes ? Gets input from keyboard \< reads from input port
-You sent
-You unsent a message
-You sent
-these \< \> are on and off the stack then
-John
-Yes 
-
-xdata xport \> 
-
-outputs xdata to xport
-
-xport \< 
-
-Reads from xport and places the data on the stack
-John
-John Hardy
-Everything uses the stack
-You sent
-yep
-You sent
-there is a lot of explanation missing in the chapters. can i help with it?
-John
-John Hardy
-YES!
-John
-John Hardy
-Ken Boak has lost interest in it particularly the newer stuff I added. He mainly wrote about the arithmetic stuff which is fairly straightforward. Anything starting with \ is kind of "new" and not really covered by his documentation. That's why I started the cookbook but it's incomplete as well
-You sent
-so i shud find the gaps and make a list then ask, ur answers then i write up
-John
-John Hardy
-Sounds like a good plan. I can add you as a contributor to the orgMINT repos. You are in the best position at the moment because you are trying to piece it together and get it to make sense. I'm both too close and (lately) not close enough. 
+- Mar 14, 2022, 9:17 PM hi silly little github ques. why do some folders import into asm80 and some dont. is it to do with path depth, or a permission thing? As far as I understand if ASM80 doesn't work with folders at all. It imports folders but turns them into files which is useless. so I think it's better to just import repos that don't have any folders in them. so it can only access root level at destination. i see. Yes. I don't use folders in MINT just keeping everything flat. the notes suggest got to mint-builds, pick the one u want then import, when u do this it fails, then a newbie out there has to convolute a way to get all the files across, this shud i suppose be more tidy . wud be nice if within asm80 can call a source ? I think Craig Jones can help better in this area. I haven't run MINT on TEC-1 hardware yet. Only ASM80 using the 6850 emulation. Craig has run it using a TEC-1 with bit-banged serial. ah there a local file beta system that seems fine. am whating on a uv eraser for the roms and some EE roms, soon mine will bootm1.1,  mint 1.1. .. have u stopped development on it for now ? Yes for now. So it's stable. I did a ctrl-d today and it hangs. i ment to do ctrl-b for base. i shud not send any illegal input ? Ok I'm not sure. Anything else should have caused a no op so I'm not sure what happened. The system should be robust against this sort of thing. So consider that a bug. Ctrl-d should do nothing. i am embarrassed to find bugs. i love mint. Finding bugs is useful testing. I'm embarrassed that I put the bugs in in the first place 😂. The tricky part is the 2K means that any code change requires code shuffling to make it fit. Its very very tight. thats a miracle and super useful. It does a lot in other 2K. it does. Cramming for maths stuff like log, roots, sin etc is out if the ques and more string manipulation. more maths... Yeah I think about 2k would be needed to add real mathematical routines to Mint. You can do anything with more ROM. so true. but 2k is a landmark!! Tiny BASIC does less and requires 4K. mint is way better!! or forth. Yes. With more ROM I would use it to implement Forth. Mint is a bit simple and harder to read. But I think it would be possible to make a more friendly language which was still tiny. Sounds awesome. The camp is still split between 2k tec1 or modding it and the SC-tec1. Unfortunately it's still locked to the Talking Electronics stuff which was never intended to be so limited. I'm more interested in innovation and so is Craig. I couldn't care less if JMON does or does not work. Its a curse.
+lol, it had its time. ur right innovation is needed and is coming slowly. ques. `? \< 80` this would take input from a port is is `\<` enough. or is ...
+`80 \<  I think. and the `?` is input from keyboard only? I think so. I made this changes in 1.1 I'm a bit vague because I need to look. But yes `?` Gets input from keyboard `\<` reads from input port. these `\<` `\>` are on and off the stack then. xdata xport `\>` outputs xdata to xport, xport \< Reads from xport and places the data on the stack. Everything uses the stack. yep. there is a lot of explanation missing in the chapters. can i help with it?
+YES! Ken Boak has lost interest in it particularly the newer stuff I added. He mainly wrote about the arithmetic stuff which is fairly straightforward. Anything starting with `\` is kind of "new" and not really covered by his documentation. That's why I started the cookbook but it's incomplete as well.
+so i shud find the gaps and make a list then ask, ur answers then i write up. Sounds like a good plan. I can add you as a contributor to the orgMINT repos. You are in the best position at the moment because you are trying to piece it together and get it to make sense. I'm both too close and (lately) not close enough. 
 
 All of us are motivated by interest. I haven't done that much in MINT because interest in it has been low.
 You sent
