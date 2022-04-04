@@ -3,19 +3,10 @@
 JH and SJ
 Jan 2, 2021, 
  
-jh
-- Hey Stephen, I've been talking a bit with Sandor, 
-- the one who wrote C code that code you were trying to understand a few months ago. 
-- I agree we need to bring it to the z80. It's much simpler than forth to implement
-sj
-- Thanks for agreeing, 
-- I went for it like a candy eyed child, compact, fast, sweet and most of all esoteric. 
-- For its code size, an experienced programmer could z80 it, in short time. 
-- Sandor is also Hungarian like me, though he is from the old world and I from born in Sydney, 
-- none the less we connected as friends. 
-- I found it hard to keep up with his knowledge in chats, 
-- but his humour and skill is up there.
-jh
+- Hey Stephen, I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. I agree we need to bring it to the z80. It's much simpler than forth to implement
+-
+- Thanks for agreeing, I went for it like a candy eyed child, compact, fast, sweet and most of all esoteric. For its code size, an experienced programmer could z80 it, in short time. Sandor is also Hungarian like me, though he is from the old world and I from born in Sydney, none the less we connected as friends. I found it hard to keep up with his knowledge in chats, but his humour and skill is up there.
+- 
 - Yes Sandor is good value. 
 - He kept sending me cryptic bits of code until I decided to start paying attention. 
 - It's a nice little language it's just interpreted not compiled 
