@@ -114,7 +114,7 @@ So pull from https://github.com/monsonite/MINT into asm80 and continue to experi
 > true
 ```
 
-- The problem I was having was that it wasn't nesting inside loops and I was using that to drive the code behind ctrl-P . Anyway it seems to be working now. Please keep the bug reports coming they are really helpful. also Facebook mangles MINT code but you can preserve code in messenger by starting with "```" on a line by itself and ending with another "```" on a line by itself.
+- The problem I was having was that it wasn't nesting inside loops and I was using that to drive the code behind ctrl-P . Anyway it seems to be working now. Please keep the bug reports coming they are really helpful. also Facebook mangles MINT code but you can preserve code in messenger by starting with ``` on a line by itself and ending with another ``` on a line by itself.
 
 ```
 :A 100. ;
