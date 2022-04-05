@@ -50,43 +50,9 @@ Yeah I feel APL has a passionate following like other unappreciated but powerful
 > 1 2 + .
 > 00003
 ```
-- I would have preferred to drop the leading zeros. This is Ken's code. One day I'll fix it so it just shows 3 😉. No dictionary so it's just all the symbols plus many alt combinations. To count to 100 
-```
-10(.)
-```
-- They at least start aligned like hex numbers do. With nearly nothing spare any improvements will have to wait. The README has the whole language in a table. You declare a definition but can only use 26 upper case letters.
-```
-:A `hello World`;
-```
-- Yes think of it like a zx81 basic but in 2k instead of 8k, And faster I think. More like a Jupiter Ace but 2k, Did I mention it was 2k 😅, I think you will have an easier time reading and understand this code, It's way simpler to read (and frankly develop and debug) than Firth 😍😍 If you define a few definitions you can list them by pressing crtl-L. You can edit an old definition with ctrl-E, It will ask you which letter to edit, You can use all the lower case letters as variables. Many commands are accessed by a 
-```
-> \   
-```
-- You can see the state of the stack with 
-
-```
-> ctrl-P
-```
-- Honestly Stephen I think any feedback you can give would be a big help. I try to keep the README up to date. The documentation might lag a bit but it's pretty good. Just allow some time to get it. The great thing is that you have these variables a..z to use so you don't need to do as much stack juggling as Forth. A secret (less documented) is that you actually have \a..\z to use as well so that's 52 variables. I used a symbol to mark a character following
-```
-:A ....... ;
-```
-- I could have said
-```
-:<char>...........;
-```
-
-- You can run the definition by using \G. ?A\G would do the same thing as simply A  .  Yeah I think the wording needs correction. I use the word opcode but there are user defined definitions and built in operations. They are both a single character. 
-- i trigger on opcode as z80 , its mintcode, 
-- I'll probably call them operations, But getting the language right is certainly an issue. No I appreciate it. This is exactly the time to all questions. Better now than once you've learned and memorised ask the WTFs 😂 Because everyone at this stage is a noob. There's a lot that will be familiar but the syntax is new. also 
-```
-"
-```
-- means duplicate the top of the stack. Why? Because there are two ticks side by side. In forth that's DUP. like this
-```
-'
-```
-- means drop the top of the stack. Why because it's a single tick by itself. That's DROP in forth. Yeah most are ok once you've learned them. They make sense like `& | ^ ~ \\` for AND OR XOR INVERT. There is a weird one that I will blame Ken for 😂 the `{` it means shift left and `}` means shift right. You get used to it. Most things are learned quickly. `(....)` is a loop. You put a number at the start. But a loop that goes only once it's like an IF THEN. So if the number is 0 that's considered false and the (...) Won't run. If it's 1 it's considered true and runs once. Read the documentation I linked to earlier https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md The README is a very brief summary the documentation is like 9 chapters so far. This is like a tutorial. I think it's good, Ken did all the work. I just think it only scratches the surface of what you can do with Mint, so we are working on much deeper examples than the see here. bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. For example you can crash it with a `;` if there's not a matching `:` . Catching errors takes space so not needed if u know what ur doing. But I don't think there are actual bugs. That's what my tests are for.  
+- I would have preferred to drop the leading zeros. This is Ken's code. One day I'll fix it so it just shows 3 😉. No dictionary so it's just all the symbols plus many alt combinations. To count to 100 `10(.)` They at least start aligned like hex numbers do. With nearly nothing spare any improvements will have to wait. The README has the whole language in a table. You declare a definition but can only use 26 upper case letters. `:A `hello World`;` .
+Yes think of it like a zx81 basic but in 2k instead of 8k, And faster I think. More like a Jupiter Ace but 2k, Did I mention it was 2k 😅, I think you will have an easier time reading and understand this code, It's way simpler to read (and frankly develop and debug) than Firth 😍😍 If you define a few definitions you can list them by pressing crtl-L. You can edit an old definition with ctrl-E, It will ask you which letter to edit, You can use all the lower case letters as variables. Many commands are accessed by a `\` . You can see the state of the stack with `ctrl-P` . Honestly Stephen I think any feedback you can give would be a big help. I try to keep the README up to date. The documentation might lag a bit but it's pretty good. Just allow some time to get it. The great thing is that you have these variables a..z to use so you don't need to do as much stack juggling as Forth. A secret (less documented) is that you actually have \a..\z to use as well so that's 52 variables. I used a symbol to mark a character following `:A .... ;` or `
+:<char>.....;` . You can run the definition by using `\G`. `?A\G` would do the same thing as simply `A` . Yeah I think the wording needs correction. I use the word opcode but there are user defined definitions and built in operations. They are both a single character. i trigger on opcode as z80 stuff, but its mintcode, I'll probably call them operations, But getting the language right is certainly an issue. No I appreciate it. This is exactly the time to all questions. Better now than once you've learned and memorised ask the WTFs 😂 Because everyone at this stage is a noob. There's a lot that will be familiar but the syntax is new. also `"`, means duplicate the top of the stack. Why? Because there are two ticks side by side. In forth that's DUP. like this `'`, means drop the top of the stack. Why because it's a single tick by itself. That's DROP in forth. Yeah most are ok once you've learned them. They make sense like `& | ^ ~ \\` for AND OR XOR INVERT. There is a weird one that I will blame Ken for 😂 the `{` it means shift left and `}` means shift right. You get used to it. Most things are learned quickly. `(....)` is a loop. You put a number at the start. But a loop that goes only once it's like an IF THEN. So if the number is 0 that's considered false and the (...) Won't run. If it's 1 it's considered true and runs once. Read the documentation I linked to earlier https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md The README is a very brief summary the documentation is like 9 chapters so far. This is like a tutorial. I think it's good, Ken did all the work. I just think it only scratches the surface of what you can do with Mint, so we are working on much deeper examples than the see here. bug free ? I think so, but it's not very tolerant of user errors right now so it can crash. For example you can crash it with a `;` if there's not a matching `:` . Catching errors takes space so not needed if u know what ur doing. But I don't think there are actual bugs. That's what my tests are for.  
 - maybe write a program in mint to check your mint program. I would like to make things nicer. Crashes are not good. lets call it "Mint Lint" I think I will have space after I optimise the code. But I'm resisting the urge to rewrite it from scratch right now. Too many Forth rewrites...I need to release version 1.0 before looking at that. True id like to write most utilities in Mint. You will see a file there test.z80 it has a lot of tests. You can learn Mint by looking at it BUT unfortunately the assembler forces me to write `\ as \\` .  so you need to remove the second `\` before typing the code onto the MINT command line. So you can do an array of 16 bit values by simply typing `[ 1 2 3 ]` , Mint will allocate the array and return a pointer to it on the stack and the length. You can declare a byte array by doing `\[ 1 2 3 ]` and it returns the address and length in bytes. That's pretty powerful for a simple language. I want to do strings as well but ran out of room. Next version. But you can print strings of text by typing hello, That's the back-tick 
 ```
 `  not '
