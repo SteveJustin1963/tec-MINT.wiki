@@ -342,312 +342,47 @@ Symbol	Description
 ```
 - oh yes it works now, it did hang so that was issue. Use control-E (^E is just notation, confusing). oh Maybe not hanging, you didn't know it was asking you for input, i press ctrl-E then get ? then i add `A` enter and brings it up, great, nice! Yes you need that 😅. maybe me lol. Sorry it's not fresh in my mind at the moment, even I have to look things up. sorry. No problem this stuff is exactly the kind of stuff that new users have to go through. So it's good to hear. it proves am trying, lol, am all green thumbs. No seriously it does, I feel that the language has a lot of challenges that could be fixed with better syntax, Things like a should just return its value, you don't need it's address most of the time. Stack manipulation could also be simplified, But these are just high level thoughts at this stage. i see. i pondered this about retrieving the stack, 2 3, recall 3 2, so if i do a `/` it treats it in reverse to call it off the stack, ie, `2 3 /` is literary 2 / 3, back to front of stack 3 2. Yes it can be a bit confusing. That's why variables are usually easier to use. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones. 
 ok. 
-Tue 10:35 PM re https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser; i dont understand this 123456
-You sent
-#40| ensure that bit 6 of the selector byte is high
-John
-John Hardy
-40 hex keeps bit 6 high. Bit 6 is used by Craig's bit bang interface so that's just to stop noise going out on the serial line
-You sent
-so it logical OR 20 and 40 to lock bit 6
-You sent
-#20 #40|,                                                                     
-
-0060                                                                            
-John
-John Hardy
-Any value ORed with #40 will set bit 6 high
-You sent
-oh yeah, its the only bit thanks
-You sent
-wow thats convient thru the number range. i was used to masking with AND and now OR as in | has a whole new meaning. nice trick
-You sent
-1 2 4 8 10 20 40 80 100 200 ....
-John
-John Hardy
-Yes OR is kind of the opposite process to AND masking. it sets things to 1 as opposed to resetting things to 0
-You sent
-You sent
-this was weird
-You sent
-:A B |;                                                                       
-
-                                                                                
+Tue 10:35 PM re https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser; i dont understand this. `#40|` ensure that bit 6 of the selector byte is high, 40 hex keeps bit 6 high. Bit 6 is used by Craig's bit bang interface so that's just to stop noise going out on the serial line. so it logical OR's 20 and 40 to lock bit 6. ie `#20 #40|,  gives 0060` . Any value ORed with #40 will set bit 6 high. oh yeah, its the only bit thanks. wow thats convenient thru the number range. i was used to masking with AND and now OR is useful as in `|` has a whole new meaning. nice trick. so the range is `1 2 4 8 10 20 40 80 100 200 ...` Yes OR is kind of the opposite process to AND masking. it sets things to 1 as opposed to resetting things to 0. 
+- this was weird 
+```
+:A B |
 :B a@B@;                                                                      
-
-                                                                                
 :C ??;                                                                        
-
-                                                                                
 A                                                                             
 
 MINT V1.1                                                                       
-                                                                                
+                                                                               
 ?                                                                             
 ?                                                                             
 ?                                                                             
-You sent
-was tying to take input to feed a b but didnt type it right then executed C and it reset
-You sent
-am i using ? correct
-You sent
+```
+- I was tying to take input to feed a b but didnt type it right then executed C and it reset MINT. am i using `?` correctly?
+```
 .....                                                                         
-
 00012 00013 00049 00000 00000                                                   
 ?12                                                                           
-
-                                                                                
 => 00013 00012                                                                
-
-                                                                                
 ?                                                                             
-
-                                                                                
 22                                                                            
-
-                                                                                
 => 00013 00012 00050 00022                                                    
-
-                                                                                
 ? 22                                                                          
-
-                                                                                
 => 00013 00012 00050 00022 00013 00022                                        
-
-                                                                                
-You sent
-whats the extra numbers on the stack
-John
-John Hardy
-No idea what you are doing
-You sent
-just reading input with ?
-You sent
-the ctr-L
-You sent
-in the stack is extra number
-John
-John Hardy
-? 12
-
-Will take input and then push 12
-
-If you hit enter then you'll get
-
-13 12 
-
-On the stack because carriage return is 13 in ASCII
-You sent
-oh
-You sent
-what the proper intended use of ?
-You sent
-i want the prog to ask for input
-John
-To get a key press and put it on the stack
-John
-John Hardy
-Yes
-You sent
-: A ? a! a@ .;
-You sent
-i tried it and it terminated at one input
-You sent
+```
+- whats the extra numbers on the stack ? No idea what you are doing. am just reading input with ? the ctr-L, in the stack is extra number. 
+do you mean `? 12` ? Will take input and then push 12. If you hit enter then you'll get `13 12`. Its on the stack because carriage return is 13 in ASCII. 
+oh, what the proper intended use of `?` then? i want the program to ask for input. To get a key press and put it on the stack, Yes, You send
+`: A ? a! a@ .;`. i tried it and it terminated at one input. 
+```
 :A ? a! a@ .;                                                                 
-
-                                                                                
 A                                                                             
-
 00050                                                                           
-John
-John Hardy
-Yes it just collects a single key press
-You sent
-oh i thoought it reads input
-You sent
-is just go or no go
-You sent
-on or off
-You sent
-binary
-John
-John Hardy
-No just a key. You need to write a routine to read a string
-You sent
-my head hurts😭
-You sent
-:A ? .;
-You sent
-it displases ascii code for the key ?
-You sent
-displays
-John
-John Hardy
-Yes
-You sent
-i type A the 1 get 49
-You sent
-i have to check asci table, but u know it of by heart lol
-John
-So you know 49 is the ASCII for 1
-John
-If you had used , instead of . You would see it in hex
-John
-1 is #31
-John
-John Hardy
-2 is #32
-John
-John Hardy
-I suppose a more intelligent ? Could have read a string into the buffer and returned a pointer to the start of it and a length
-You sent
-how to increment a auto and display them all
-You sent
-oh
-You sent
-a discovery ?
-John
-It would be a different routine but maybe more use than the current one
-John
-Just because this write that routine in Mint is a bit of work
-John
-John Hardy
-To write that routine*
-You sent
-and to write it in mint itself is better
-You sent
-dont need more primitives
-John
-John Hardy
-Agreed. Its a challenge though
-John
-John Hardy
-The easiest way I can think of is to store a pointer to the buffer and loop around getting each character and writing it to the pointer. Incrementing the pointer and looping again. It should stop when it sees a delimiter like carriage return but it might be able to detect any specific character (like space)
-You sent
-noob asnwer.. yes sir
-You sent
-if its in the exam i fail
-John
-This might be an argument for having a nicer primitive 🙂
-John
-John Hardy
-Mint is still a tricky language. A bit easier than machine code but still harder than a higher level language
-You sent
-:A \c ? increment \c  (\~ );
-You sent
-\h in there somewhere
-You sent
-so its a hard one, its not me
-John
-Hmm \c might be useful
-John
-John Hardy
-I think it might only point to the start of the buffer. Can't remember
-You sent
-thats ok can chew this another day
-You sent
-i am working thru the spreadsheet trying to understad it bit by bit
-John
-Yep
-John
-John Hardy
-That's great
-You sent
-iloveprogramming!! shud have made it a careers, got badly sidetracked
-You sent
-oh well at least i can get good at mint and asm
-John
-Nothing stopping you now. But I hope you also use high level languages. These low level ones are heavy going
-John
-John Hardy
-JavaScript and Python are good to learn
-You sent
-python have tried
-You sent
-not much progreess
-You sent
-how to increment say a or b
-You sent
-in mint
-John
-John Hardy
-a@ 1+ a!
-You sent
-oh thats simple
-You sent
-and inc a loop?
-You sent
-put this in front of ( )
-You sent
-:A a@1+a!;  A(,,,,,,)
-John
-How many times are you looping?
-John
-Because that's what you put at the start of the ()
-John
-If you don't know then you need an infinite loop which breaks
-John
-And you put the increment code inside the loop
-John
-John Hardy
-0 a! 1000(A)
-You sent
-then as inc u test it to break
-John
-Yes
-John
-John Hardy
-Using \~
-You sent
-ok ill try, btw i just tried 90000() vs 300(300()) and the second ones slower
-John
-John Hardy
-Yes a bit I guess. How much slower
-You sent
-2 1 > \~
-You sent
-twice as slow
-You sent
-nesting is bad ?
-John
-Right that figures
-John
-Yes because each loop has overhead
-John
-The first example is running as fast as possible. Nothing to do
-John
-The second loop repeats the overhead of the loop 300 times
-John
-John Hardy
-Every extra instruction in an interpreter is overhead. This is noticeable in loops
-You sent
-i see, flattenign things out is better
-You sent
-unrolling
-John
-John Hardy
-Yes but speed isn't everything. Solve the problem the simplest way first then look at how to speed it up.
-You sent
-i did 300(300(300())) vs 27000000() the second one is fast
-You sent
-27000000000()
-John
-Yes
-John
-John Hardy
-Empty loops are fast!
-You sent
-nice
-You sent
-bed calls
-You sent
-thanks john
-John
-Yes
-John
-John Hardy
-Good night
-Wed 11:55 AM
+```
+- Yes it just collects a single key press, oh i thought it reads input, is just go, or no go, on or off, binary. No just a key. You need to write a routine to read a string. oh my head hurts😭 again, must be learning, `:A ? .;` , it displays ascii code for the key? Yes. i type A the 1 get 49, i have to check ascii table, but you know it of by heart lol. So you know 49 is the ASCII for `1`. If you had used `,` instead of `.` You would see it in hex
+`1 is #31`, `2 is #32` . I suppose a more intelligent ? Could have read a string into the buffer and returned a pointer to the start of it and a length. ques how to increment a auto and display them all, oh, a discovery ?. Ans It would be a different routine but maybe more use than the current one. Just because to write that routine in Mint is a bit of work. and to write it in mint itself is better, dont need more primitives. Agreed. Its a challenge though. The easiest way I can think of is to store a pointer to the buffer and loop around getting each character and writing it to the pointer. Incrementing the pointer and looping again. It should stop when it sees a delimiter like carriage return but it might be able to detect any specific character (like space). This might be an argument for having a nicer primitive 🙂 Mint is still a tricky language. A bit easier than machine code but still harder than a higher level language
+-another; `:A \c ?` increment `\c ` or \~`; `\h` in there somewhere, so its a hard one, its not me. Hmm `\c` might be useful. I think it might only point to the start of the buffer. Can't remember. thats ok can chew this another day, i am working thru the spreadsheet trying to understand it bit by bit. Yep That's great. i love programming!! should have made it a careers, got badly sidetracked, oh well at least i can get good at mint and asm. Nothing stopping you now. But I hope you also use high level languages. These low level ones are heavy going. JavaScript and Python are good to learn. python have tried not much progress.
+- how to increment say a or b in mint? `a@ 1+ a!`. oh thats simple, and inc a loop? put this `( )` around it, ie `:A a@1+a!;`  `A(,,,,,,)`. How many times are you looping? Because that's what you put at the start of the (). If you don't know then you need an infinite loop which breaks. And you put the increment code inside the loop, ie `0 a! 1000(A)` then as inc you test it to break. Yes. Using `\~`. ok ill try, btw i just tried `90000() vs 300(300())` and the second ones slower. Yes a bit I guess. How much slower. `2 1 > \~`. twice as slow. nesting is bad ? Right that figures. Yes because each loop has overhead. The first example is running as fast as possible. Nothing to do. The second loop repeats the overhead of the loop 300 times. Every extra instruction in an interpreter is overhead. This is noticeable in loops. i see, flattening things out is better; unrolling. Yes but speed isn't everything. Solve the problem the simplest way first then look at how to speed it up. i did `300(300(300())) vs 27000000()` the second one is fast. 
+`27000000000()` Yes. Empty loops are fast! nice. 
+- Wed 11:55 AM 123456
 You sent
 HI when u press the hex pad on the tec1d, the 74c923 chip sends a NMI, can mint be coded to catch this like the MINT "?" command and put it on the stack, my tec-scope may need this to choose different features of software, or is this redundant ?
 Wed 1:03 PM
