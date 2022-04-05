@@ -291,77 +291,16 @@ In think it's a typo. ok. Its annoying that so many \ errors crept in. ok. so `\
 Yes you'll see some examples in  test.FAST.z80 . ok. They are certainly the trickiest to understand. ok. `\@` how to use it? Its a byte fetch. is it a hex address ? fetch from mem location, or a label? Fetch an 8 bit value, `\@ 0cff`. Whereas `@` will fetch a 16 bit value. If u use `\@` it will only return the lower byte. what value do u write after `@` ? You don't write anything after `@`. the notes say `-- val`, so is `--` is a value? Not sure I understand. `--` means "becomes" ? Yes. am confused. ok. `@` then `--` val. i see. Yes `a b c -- b c a`. how would i use `@` ? Before and after. `1000 @`
 returns the 16 bit value at 1000. 1000 is the hex address raw? its Decimal. oh yeah it defaults dec. or use `#0800 @`. i see! i got confused between mint memory and real memory. `#0800 \@` returns the byte at #0800, one is virtual other real. These are all the same memory space, you can treat them the same. True, in variables you don't care where they are. ques `! a`; how do i know where is? you need to know where the variables are stored. maybe need a ctrl-something to display the values stored in `a...z`. Yes good idea. is it? Look in ram.asm to see the layout. You could write a routine to do it. I didn't add it for no good reason I can remember. ok. there is no code in ram asm, space holders. Yes. You can't fill ram from the assembler. i dont get it. The assembler writes to a ROM. oh you cant concatenate ram to rom, i see. It can't define data in ram but it can decide where things will get read and written. this is the memory real estate. Yes. i see. How to use, read a char from input; is input a port or kb, etc? It will wait for the keyboard or 
 serial I meant. And put the char on the stack. 
-123456
-- i have a telescope project where i will add a second serial port so i can run x.200 protocol, its just a dumb asii control like gerber numbers. how will i refernce ? to the second or even third port. i figued i can add even a total of 4 bit bangs to the tec1
-You sent
-i will need the second serial so i can read the x and y encoders
-You sent
-maybe ass some more code into the core of mint
-You sent
-add
-John
-John Hardy
-Right now ? Is connected to the getchar routine written in the lower $100 of ROM
-You sent
-so i need a getchar2 linked to another port number
-John
-John Hardy
-I agree, you can customise Mint
-You sent
-so wont be hard
-You sent
-but i habe no idea hahah😂.
-John
-Yes the current approach is the simplest one possible so it can be made more sophisticated. Mint can be adapted
-John
-John Hardy
-You probably need to talk to Craig about this detail
-You sent
-ok will do
-John
-John Hardy
-I'm going to have to sleep now though
-You sent
-me too ur help is SUPER thank u for helping a dummy
-You sent
-u are top man willlove to meet u one day
-You sent
-and Craig and more
-John
-John Hardy
-Yes I would like that too.
-You sent
-thank u John
-You sent
-good nite
-You sent
-am still here
-John
-When we move around more let me know if you are even in Melbourne and I'll do the same
-John
-If I'm ever in Queensland
-John
-John Hardy
-Good night
-You sent
-good n
-10:39 AM
-You sent
-idea
-You sent
-propose
-free up ctr-p for somthing else
-ctr-l \\listing all in one hit
-
-
+- i have a telescope project where i will need dedicated serial ports one for terminal other for x.200 protocol; like asii control codes similar to cnc Gerber control codes. i will also need dedicated io to read x and y encoders that are dual channel. Right now? MINT is connected to the getchar routine written in the lower $100 of ROM. so i need a getchar linked to another port number? I agree, you can customise Mint. so wont be hard? but i have no idea hahah😂. The current approach is the simplest one possible so it can be made more sophisticated. Mint can be adapted. You probably need to talk to Craig about this detail. ok will do. me too your help is SUPER thank u for helping a dummy like me. you are top man, will love to meet u one day and Craig and more. Yes I would like that too. thank u John. good nite. am still here. When we move around more let me know if you are even in Melbourne and I'll do the same. If I'm ever in Queensland. Good night. good n. 
+- 10:39 AM; idea, propose free up ctr-p for something else, ctr-l \\ listing all in one hit, eg 
+```
+contrl-L
+>
 => 00002 00003 00004
                  
 :A $ " { . ;
 :B 5(A);             
 4 a! 5 a! 12 z! 13 \c!
-
-  
-
 
 ctr-l
 
@@ -372,186 +311,27 @@ a 00004 b 00005 z 00012 \c 00013
 1520   
 
 \\ the last is memory left
-11:05 AM
-John
-John Hardy
-Well that's different from the way it works. Sure I can show the stack with a listing of the definitions.
-
-The last line is not a definition and doesn't get stored after it's run.  It gets thrown away.
-
-In my opinion a program is only the code stored in a definition. The rest are commands used to run definitions and these are not stored
-John
-The last line I'm referring to is 
-4a! 5a! ...Etc. 
-I consider this a command not a definition
-John
-An immediately executed command
-John
-John Hardy
-So to be clear, a program is a list of definitions. You can run a program by executing a definition. If you want to add command code to your program, put it in a definition
-You sent
-i thought lower case a to z was variables and uppercase was command. i stand corrected.
-John
-Ok maybe my terminology isn't clear.
-John
-There are immediately executed things and stored for later things.
-
-Definitions do not immediately execute they just get stored. Everything else is immediately executed. The immediate stuff is not part of the program
-John
-John Hardy
-A program is a list of stored definitions
-You sent
-so a b c is more than a memory location
-John
-John Hardy
-I mean that when you do this 
-
-100 a !
-
-You are not adding to the program listing you are just updating a variable
-
-If you do this
-
-:M 100 a ! ;
-
-You are adding something to your program. To run it you have to execute the command M
-You sent
-aha
-You sent
-so will the idea to get a group list with crr-l work? or is bad idea bcoz its in flux
-You sent
-a ir b can change during execution
-You sent
-or
-John
-John Hardy
-Its just a design decision. You can't list these immediately executed command because they aren't stored anywhere after they are run
-You sent
-i think i get it
-You sent
-so i but 4 in to a! then run A then a! is destroyed
-You sent
-put
-John
-I can explain it this way: when you type a line of text in it gets stored in a buffet. It then is executed and the buffer is reused
-John
-John Hardy
-Buffer
-John
-John Hardy
-If while executing this buffer it reads a : it knows that it's a definition. It reads the next letter let's say it's A , it remembers this and copies the rest of the definition to somewhere in memory . It stops copying when it sees ; now you have a definition stored for A which you can run later. The buffer is then reused
-John
-John Hardy
-So : is a command but it's effect is to store something and not run it
-John
-John Hardy
-So I consider a group of stored definitions to be a program and control L lists these stored definitions. There's nothing permanent stored in the input buffer, it's always being overwritten.
-
-What you are thinking about is keeping a history of past executed lines. This would be possible (think of how you can bring back of lines from the Windows command prompt) but I haven't implemented this. I thought it would consume your limited memory too quickly. It could be done but I think stored definitions are the things you need to store, not transient commands
-You sent
-ok thanks makes sense
-9:10 PM
-You sent
-You unsent a message
-Write to John Hardy
-
-`
-
-You sent
-You unsent a message
-You sent
+```
+- 11:05 AM; Well that's different from the way it works. Sure I can show the stack with a listing of the definitions. The last line is not a definition and doesn't get stored after it's run.  It gets thrown away. In my opinion a program is only the code stored in a definition. The rest are commands used to run definitions and these are not stored. The last line I'm referring to is `4a! 5a! ` ...Etc. I consider this a command not a definition. An immediately executed command. So to be clear, a program is a list of definitions. You can run a program by executing a definition. If you want to add command code to your program, put it in a definition. i thought lower case a to z was variables and uppercase was command. i stand corrected. Ok maybe my terminology isn't clear. There are immediately executed things and stored for later things. Definitions do not immediately execute they just get stored. Everything else is immediately executed. The immediate stuff is not part of the program. A program is a list of stored definitions. so a b c is more than a memory location ? I mean that when you do this `100 a !` . You are not adding to the program listing you are just updating a variable. If you do this
+`:M 100 a !;` ; You are adding something to your program. To run it you have to execute the command M. aha, i see. so will the idea to get a group list with ctr-L work? or is bad idea bcoz its in flux. a or b can change during execution, or else ? Its just a design decision. You can't list these immediately executed command because they aren't stored anywhere after they are run. i think i get it, so i but 4 in to a! then run A, then a! is destroyed, sent, put... I can explain it this way: when you type a line of text in it gets stored in a buffet. It then is executed and the buffer is reused. Buffer; If while executing this buffer it reads a `:` it knows that it's a definition. It reads the next letter let's say it's A , it remembers this and copies the rest of the definition to somewhere in memory . It stops copying when it sees `;` now you have a definition stored for A which you can run later. The buffer is then reused. So `:` is a command but it's effect is to store something and not run it. So I consider a group of stored definitions to be a program and control-L lists these stored definitions. There's nothing permanent stored in the input buffer, it's always being overwritten. What you are thinking about is keeping a history of past executed lines. This would be possible (think of how you can bring back lines from the Windows command prompt) but I haven't implemented this. I thought it would consume your limited memory too quickly. It could be done but I think stored definitions are the things you need to store, not transient commands. ok thanks makes sense, thanks. 
+- I tried;
+```
 :A 2 1 > a(x);
-You sent
 4 a!
-You sent
 A
-You sent
-wow alot of xxxxxx
-You sent
-maybe bug? i wanted to loop and print 4 of x
-You sent
-xxxx
-John
-Not a bug
-John
-:A 2 1 > a@ (x);
-John
-John Hardy
-You wanted to loop the value in a instead you looped the 16 bit address of a
-You sent
-omg. sorry
-John
-John Hardy
-It takes a little getting used to. It's the same as Forth
-Tue 4:55 PM
-You sent
-i thought a@ would have droped the value in stack and that value is used as loop counter, why did the address of a get used?
-You sent
-so what is the right way to write it
-You sent
-i tried :A 2 1 > a@.(x);
-You sent
-got 00004 x
-You sent
-when i press ctrl-J i cant edit the line other than back space
-You sent
-also if i hav more than one command it only edits the last one, eg :A...; and :B,,,,; . it edits B not a choice
-You sent
-i fixed it
-You sent
-:A 2 1 > a@"(z);
-John
-John Hardy
-The only way to edit is backspace
-You sent
-this works now
-You sent
-MINT V1.1                                > :A a@(z);
-2 a!                                   > A                                      zz                                                                              
-John
-John Hardy
-Yes!
-You sent
-i thought it would loop mem address times
-John
-a@.
-Will print 2
-John
-So it's like 
-
-2(z)
-John
-John Hardy
-a. 
-Will print an memory address
-You sent
-You unsent a message
-John
-a@ pushes 2 on the stack
-John
-John Hardy
-a pushes the address of a on the stack
-You sent
-ah ok
-You sent
-i see
-John
-John Hardy
-The edit stuff should ask you which definition you want to edit
-You sent
-nope
-John
-John Hardy
-Do you get a ? Prompt?
-You sent
-ah nope, just tried again, i put in A and B, ctrl-L can see both, ctrlJ it brings up B right away
-John
-Ctrl E
-John
-Ctrl J just brings back the last one
-John
-John Hardy
-Control keys
+```
+- wow alot of xxxxxx's maybe bug? i wanted to loop and print 4 of x, ie xxxx. its Not a bug `:A 2 1 > a@ (x);`. You wanted to loop the value in `a` instead you looped the 16 bit address of `a`. omg sorry. yes! It takes a little getting used to. It's the same as Forth. i thought `a@` would have dropped the value on the stack and that value is used as loop counter, why did the address of `a` get used?. so what is the right way to write it ?
+I tried `:A 2 1 > a@.(x);` got `00004 x` . when i press ctrl-J i cant edit the line other than back space, also if i have more than one command it only edits the last one, eg `:A...;` and `:B,,,,;` . it edits B not a choice. i fixed it lol, `:A 2 1 > a@"(z);`. The only way to edit is backspace. this works now....
+```
+MINT V1.1                                
+> :A a@(z);
+2 a!                                   
+> A                                      
+zz                                                                              
+```
+John- Yes! sj- I thought it would loop the memory address times. `a@.` Will print 2. So it's like `2(z)` then `a.` Will print a memory address.
+then `a@` pushes 2 on the stack, `a` pushes the address of `a` on the stack....ah ok, i see. The edit stuff should ask you which definition you want to edit. Do you get a ? Prompt? ah nope, just tried again, i put in A and B, ctrl-L can see both, ctrl-J it brings up B right away. Ctrl-E . Ctrl-J just brings back the last one. Control keys; 
+```
 Symbol	Description
 ^B	toggle base decimal/hexadecimal
 ^E	edit a definition
@@ -559,68 +339,10 @@ Symbol	Description
 ^J	re-edit
 ^L	list definitions
 ^P	print stack
-You sent
-oh yes it works now, it did hang so thight was issue
-John
-John Hardy
-Use control E (^E is just notation, confusing)
-You sent
-thought
-John
-John Hardy
-Maybe not hanging, you didn't know it was asking you for input
-You sent
-i press ctrlE then get ? then i add A enter and brings it up, great!!
-John
-John Hardy
-Yes you need that 😅
-You sent
-maybe me lol
-John
-John Hardy
-Sorry it's not fresh in my mind at the moment, even I have to look things up
-You sent
-sorry
-John
-No problem this stuff is exactly the kind of stuff that new users have to go through.
-John
-John Hardy
-So it's good to hear
-You sent
-it proves am trying
-You sent
-lol
-You sent
-green thumbs
-John
-No seriously it does
-John
-I feel that the language has a lot of challenges that could be fixed with better syntax
-John
-Things like a should just return its value, you don't need it's address most of the time
-John
-Stack manipulation could also be simplified
-John
-John Hardy
-But these are just high level thoughts at this stage
-You sent
-i see. i pondered this about reteiving the stack, 2 3, recall 3 2, soo if i do a / it treats it in reverse to call off stack
-You sent
-2 3 / is litery 2/3, back to front of stack 3 2
-John
-John Hardy
-Yes it can be a bit confusing. That's why variables are usually easier to use. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones
-You sent
-ok
-Tue 10:35 PM
-You sent
-in this file
-You sent
-https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser
-
-GitHub - orgMINT/MINT-cookbook
-You sent
-i dont understyand this
+```
+- oh yes it works now, it did hang so that was issue. Use control-E (^E is just notation, confusing). oh Maybe not hanging, you didn't know it was asking you for input, i press ctrl-E then get ? then i add `A` enter and brings it up, great, nice! Yes you need that 😅. maybe me lol. Sorry it's not fresh in my mind at the moment, even I have to look things up. sorry. No problem this stuff is exactly the kind of stuff that new users have to go through. So it's good to hear. it proves am trying, lol, am all green thumbs. No seriously it does, I feel that the language has a lot of challenges that could be fixed with better syntax, Things like a should just return its value, you don't need it's address most of the time. Stack manipulation could also be simplified, But these are just high level thoughts at this stage. i see. i pondered this about retrieving the stack, 2 3, recall 3 2, so if i do a `/` it treats it in reverse to call it off the stack, ie, `2 3 /` is literary 2 / 3, back to front of stack 3 2. Yes it can be a bit confusing. That's why variables are usually easier to use. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones. 
+ok. 
+Tue 10:35 PM re https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser; i dont understand this 123456
 You sent
 #40| ensure that bit 6 of the selector byte is high
 John
