@@ -246,9 +246,7 @@ A 10 5 > ( 4"*.);
 Symbol	Description	                                Effect                          Changes		
 ~	rotate the top 2 members of the stack ROT	a b c -- b c a	new name	was \R
 ```
-- it still rotates top 3 ? maybe it shud say rotate top 3 not top 2; typo ?
-- `\#5` and `\>` do the same thing,  wasted code space ?
-- `\#4` and `ctrl p` (notes say uppercase P) both do same, waste code space?
+- it still rotates top 3? maybe it should say rotate top 3 not top 2; typo? `\#5` and `\>` do the same thing, wasted code space? `\#4` and `ctrl p` (notes say uppercase P) both do same, waste code space?
 - Sun 8:14 PM entering `:` or `;` with crlf echos crlf and cant do anything until hit ctr - p or ctrl-l to break out back to prompt.
 - with `/`  `2 2 /..` get `0000 0001`
 - with `4 1 /..`  get 00000 00004    is that right>
@@ -256,92 +254,22 @@ Symbol	Description	                                Effect                       
 - with `>`  i think the stack retreaval is back to front? if we say `3 4 >.` thats like `3>4 = 0` ie false, but when we put `3 4` on stack it looks like `00003 00004` . so we call `>,` then it fetches first value off stack `4` then `>` then fetch `3,` answer `1` . what do u think?
 - same for `-` stack recall is reversed like `3 4 - .` get `65535` . retreve stack is 4 3
 - why need ^H when we have backspace key already ? wasted code bytes
-- Sun 10:43 PM have sent a link in ur email to spreadsheet. `~`should say it rotates the top 3 items, its a typo.
+- Sun 10:43 PM have sent a link in your email to spreadsheet. `~`should say it rotates the top 3 items, its a typo.
 - i have been pumping it into a spreadsheet also. Ok that's helpful. https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
-- `^H` is literally backspace in ASCII so it's not wasted. ok thats good. u said every byte counts. the syntax `^` and ctrl are not the same.
-Yes I'll look at any savings, if you see functions duplicated they probably aren't wasting space, just both pointing to the same code. ok .
+- `^H` is literally backspace in ASCII so it's not wasted. ok thats good. you said every byte counts. the syntax `^` and ctrl are not the same.
+Yes I'll look at any savings, if you see functions duplicated they probably aren't wasting space, just both pointing to the same code. ok.
 `^H` is a convention meaning control H... I agree that's confusing. I'll avoid using that in the documentation. cool. 
 - has `\\>` become `\>`. `\\>` is not valid. Maybe an error in the markdown .md file. Its `\>` . Which means OUT. maybe .md error. yep.
 - `\>` is output. Yes it's an error good catch. Yes there is a lot of work to do, all fun. can u access that spread sheet link? Hehe yeah errors in markdown are a problem. `\` already has a special meaning in markdown; can be confusion. I'll try it now, ok. yep. i can see ur box moving, Yes I can edit it. I'm just using my phone but it works fine. i keep working in it and u can mark my homework, lol, or add examples if missing. mint is hot!
-Thanks Stephen I will go over each one and confirm if it's expected behaviour or not. ok. I'm glad you're using it. That's gratifying. i will use it alot. alot of projects lined up. i have seen the speed reduction so pulling asm code will still be needed, mix of both, mint works really well, amazing.
-Yes it's about an order of magnitude slower. 4mz to 400khz? Which is ok for an interpreter but eventually it needs a compiler. Yes. mmm compiler. thats interesting. forth inc do that and any code not used gets stripped. Its still fast enough to scan displays but yes it would be possible to expand the code into machine code. expanding does that means faster? It will generally be larger but each instruction would be faster. Mint is small but each instruction runs 10 times slower due to the overhead of the interpreter. ok. so mixing mint with asm is still ok? Yes I think it's desirable to use machine code for performance critical sections. thanks
-- i dont understand arrays []
-You sent
-[ ]
-You sent
-i make an array cant cant see it iwth cntl-p
-John
-John Hardy
-Ok they are integer arrays. You probably want byte arrays \[ ]
-You sent
-[ 1 2 3 4]
-You sent
-ctril-p
-John
-John Hardy
-When you create an array you get it's address and length
-You sent
-3378 00004
-You sent
-ok
-John
-Ctrl-p won't work, it's not on the stack
-John
-Just the pointer
-John
-John Hardy
-And length
-You sent
-so i can @3378
-John
-[ 1 2 3 ] ' @ .
-John
-1
-John
-That's from memory
-John
-John Hardy
-I haven't tested it but something like that should work
-You sent
-' is drop
-John
-John Hardy
-Yes, we want to get rid of the length
-You sent
-so drop fetch display
-You sent
-ok
-John
-John Hardy
-Drop to get at the pointer
-You sent
-ok
-You sent
-does @ need a suffix value?
-You sent
-@	FETCH a value from memory
-John
-John Hardy
-It just reads the integer value at the address.
-You sent
-so 20(@.) dumps 20 locations
-John
-John Hardy
-20(\i @.)
-You sent
-i did 200(@.) and it crashed
-You sent
-lol
-John
-John Hardy
-Not sure why it would crash bit consider that a bug
-You sent
-\i loop counter var
-John
-John Hardy
-Yeah, the loop counter var needs to be added to a pointer to be useful
-You sent
-my heads spinning. wow need lots of exaampls
+Thanks Stephen I will go over each one and confirm if it's expected behaviour or not. ok. I'm glad you're using it. That's gratifying. i will use it alot. I have a lot of projects lined up. i have seen the speed reduction so pulling asm code will still be needed, mix of both, mint works really well, amazing.
+Yes it's about an order of magnitude slower. 4mz to 400khz? Which is ok for an interpreter but eventually it needs a compiler. Yes compiler, thats interesting. forth inc do that and any code not used gets stripped. Its still fast enough to scan displays but yes it would be possible to expand the code into machine code. expanding does that means faster? It will generally be larger but each instruction would be faster. Mint is small but each instruction runs 10 times slower due to the overhead of the interpreter. ok. so mixing mint with asm is still ok? Yes I think it's desirable to use machine code for performance critical sections. thanks
+- i dont understand arrays `[ ]`, i make an array and cant cant see it with ctrl-p. Ok they are integer arrays. You probably want byte arrays `\[ ]`
+such as `\[ 1 2 3 4]` . When you create an array you get it's address and length ie `3378 00004` .ok. Ctrl-p won't work, it's not on the stack, just the pointer, and length, so i can `@3378` or `[ 1 2 3 ] ' @ .` 1 . That's from memory, I haven't tested it but something like that should work. 
+`
+'
+`
+is drop. Yes, we want to get rid of the length, so drop fetch display. ok. Drop to get at the pointer. ok. does `@` need a suffix value? `@` is 	FETCH a value from memory, It just reads the integer value at the address. so `20(@.)` dumps 20 locations. `20(\i @.)`. i did 200(@.) and it crashed. lol. Not sure why it would crash bit consider that a bug. `\i` loop counter var. Yeah, the loop counter var needs to be added to a pointer to be useful.
+my heads spinning. wow need lots of examples
 John
 John Hardy
 I have some on my tests
