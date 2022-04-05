@@ -384,38 +384,8 @@ A
 `27000000000()` Yes. Empty loops are fast! nice. 
 - Wed 11:55 AM HI when u press the hex pad on the tec1d, the 74c923 chip sends a NMI, can mint be coded to catch this like the MINT "?" command and put it on the stack? my tec-scope may need this to choose different features of software, or is this redundant ? It would be possible. Right now `$66` is doesn't do anything but it could be used to put the key in a memory location. Mint could then monitor this location to create what you are asking for. 
 Craig has mainly decided what goes into the ROM below $100. thanks. 
-- HI John, Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. when u have time could you upload 1.1 with fixes to the tec1group. the other thing i noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. a little note on how to set it up would be be nice or its probably noted somewhere. The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. true. how is the config file and settings to make it run from rom rather than asm80. is it intuitive? just leave a link in tecgroup pointing to orgMint incase. Mint doesn't currently run on the simulator. I haven't thought about getting the bit banging to work on that. I mean the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. oh thankyou am sure to kill something lol. not wicked, the sim of asm80.123456
-You sent
-maybe just leave out the asm80 machine config file and add in bit bang
-You sent
-uncoment bitbang
-You sent
-ill try
-John
-John Hardy
-You can't damage a version control system. That's the point of version control 🙂
-You sent
-😅
-John
-John Hardy
-I can't run the bitbang stuff in ASM80, it just doesn't have the configuration.
-You sent
-John
-John Hardy
-It doesn't emulate enough of the hardware
-You sent
-so i cut and past it in and comment out the rest
-John
-John Hardy
-But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation
-You sent
-i see,
-John
-John Hardy
-Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing Mint needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer
-You sent
-Write to John Hardy
-`
+- HI John, Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. when u have time could you upload 1.1 with fixes to the tec1group. the other thing i noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. a little note on how to set it up would be be nice or its probably noted somewhere. The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. true. how is the config file and settings to make it run from rom rather than asm80. is it intuitive? just leave a link in tecgroup pointing to orgMint incase. Mint doesn't currently run on the simulator. I haven't thought about getting the bit banging to work on that. I mean the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. oh thankyou am sure to kill something lol. not wicked, the sim of asm80. maybe just leave out the asm80 machine config file and add in bit bang, uncoment bitbang, ill try. You can't damage a version control system. That's the point of version control. I can't run the bitbang stuff in ASM80, it just doesn't have the configuration. It doesn't emulate enough of the hardware. so i cut and past it in and comment out the rest? But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation. i see. Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing Mint needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer. 
+- 
 
 
 
