@@ -284,7 +284,7 @@ But they are essential in any assembly project. so it a quick way to test after 
 \i
 \j
 ```
-Correct, The rest are available to use in your code, and can make more like `\\a.....\\z` No. it said you could in the notes or thats a .md error.
+- Correct, The rest are available to use in your code, and can make more like `\\a.....\\z` No. it said you could in the notes or thats a .md error.
 In think it's a typo. ok. Its annoying that so many \ errors crept in. ok. so `\a` is just like a just extra same for `\A....\Z` extra. Yes. ok. 
 `\A ... \Z` are currently unused in MINT. why did u make `\#1 \#2 \#3` etc. like `\#4` is same `ctrl-p`. It was only for low level operations. 
 `\#4` is used by `ctrl-p`. so code can call it but not human keyboard. i see. So I see the `\#` numbers like operating system calls. Low level, speciality use only. I wanted to free up `\A...\Z` but I don't have any uses in mind. why not use double letters, `AA AB AC... BA BB BC` etc, or that breaks the quick ascii scan. Its a good question. an option for later. I think the language could be made much more readable like that I just haven't decided on the direction yet. ok. i need to practice arrays  and loops alot, i think that will make most of the code and i love the factoring. 
