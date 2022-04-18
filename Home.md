@@ -400,6 +400,568 @@ You sent. useful! these are the basis of the \group to break out counters flags 
 
 - Detailed Explanation of Z80 MINT, https://youtube.com/watch?v=m66y6C54Cds&feature=share
 
+//////////////
+
+Apr 3, 2022, 11:17 PM
+You sent
+i got ver 1.0 and 1.1 running boot from rom with bitbang on tec1d. but found arror. lower case alphabet goopy. upper case ok.
+You sent
+John
+I wonder if it's the protocol
+John
+John Hardy
+6 bit or 7 bits
+You sent
+ooph ok  can try that
+You sent
+so 4800 7n1
+You sent
+or 6n1
+You sent
+only goes to 7n1 on terminal, same issue
+You sent
+but upper case works
+You sent
+or bingbang side
+John
+Yeah I think Chris might be able to assist. I'd been looking at the communication protocol first
+John
+John Hardy
+Craig I meant
+You sent
+or i goofed the blend of gils
+You sent
+files
+You sent
+ok ill try cj
+John
+John Hardy
+Uppercase only needs 6 bits
+You sent
+its cools doing math and loops on real tec1
+You sent
+oh i see
+You sent
+lower is 7
+John
+Yes
+John
+I'm not saying that's the reason just that it's a clue.
+John
+John Hardy
+Look at an ASCII table to see what I mean
+You sent
+ok
+Apr 4, 2022, 8:20 PM
+You sent
+hi is it me or.  i just cant find were we upload stuff onto tec FB. has fb changed again?
+Apr 4, 2022, 10:33 PM
+John
+John Hardy
+Not sure. I haven't looked for a while. It should be the same
+You sent
+ok
+Apr 6, 2022, 11:12 PM
+You sent
+hi john am Minting PWM, the ```?``` takes the ascii of input, is there a quick way to inout the actual number of that code , like 1 is 49, so how to shortcut it to 1, or do i have to write a routine
+You sent
+input*
+John
+John Hardy
+This want to input a number? You'll need a routine.
+You sent
+coding for pwm, making delay toggle io. then scaling the delay
+John
+Numbers are #30 to #39 in ascii
+John
+John Hardy
+So is a single digit ok?
+You sent
+yes for now, rather 1-255
+John
+John Hardy
+? #30 -
+You sent
+what is the 
+-
+John
+John Hardy
+Subtract
+You sent
+so input the byte take off 1 result in actual numbe
+John
+John Hardy
+So if you hit 7 on the keyboard, ? Will put #37 on the stack
+You sent
+so i need to convert the ascii code to base 10 number
+John
+John Hardy
+Yes. Subtract the ASCII for '0' gives you the number value
+You sent
+0 is 48
+You sent
+#30
+John
+John Hardy
+Use hex it's easier to understand
+You sent
+ok
+John
+John Hardy
+But yes you can subtract 48 or #30. Same thing
+You sent
+true,
+You sent
+aim is to make a pule width ratio, 1-9, 2-8, 3-7...
+You sent
+pulse
+John
+John Hardy
+You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key
+You sent
+so if i use 1 digit then its only 1-10 steps
+John
+Ok
+John
+John Hardy
+0-9
+You sent
+what if go 255 steps
+You sent
+incements
+John
+John Hardy
+So a better routine takes more than one char
+You sent
+howto?
+John
+And stops at the first non number
+John
+John Hardy
+Its a bit more work.
+You sent
+so i have to add the ascii and subtrc a larger num
+John
+You need a variable to store the total number
+John
+John Hardy
+You multiply the total by 10 and add the new digit
+You sent
+? #30 - 10 * a!
+John
+Total = 0
+Input '1'
+Total = total * 10 + ('1'-#30)
+Etc
+John
+Yes
+John
+John Hardy
+My code was not Mint
+You sent
+lol
+You sent
+u hand me
+You sent
+had
+You sent
+sudo
+John
+John Hardy
+I hope it's obvious, yes pseudo code
+John
+John Hardy
+John unsent a message
+John
+John Hardy
+a @ 10 * ? #30 - + a !
+You sent
+ill try
+John
+John Hardy
+It needs to be in a loop
+You sent
+soo for 255 3 loops
+You sent
+2 5 5
+John
+John Hardy
+I think we discussed the problem before. We could add numeric input to the language. It currently isn't a primitive
+You sent
+just needs a routine. so it could ne a built in  mint scipt
+John
+Sure
+John
+John Hardy
+One more idea is to input as hex digits
+You sent
+that would save code effort as its a feq task
+You sent
+but i like the challenge
+John
+John Hardy
+I think it would be a good learning exercise.
+You sent
+add to the tutorials
+John
+Its a medium level programming task. Not hard but not easy
+John
+John Hardy
+Agreed
+You sent
+i have approached mint like a pocket calculator and its not, it really is low level
+John
+John Hardy
+Yes it's a kind of imaginary machine code
+You sent
+ok ill have a crack at the code, am sure will fail . ill try and make it for 0-255 or 0-FFFF
+John
+John Hardy
+Yes break it up into several commands. Don't try to do it all in a long command
+You sent
+You sent
+You sent
+love this stuff!!!
+John
+John Hardy
+Each one can be tested separately
+You sent
+indeed another gem
+John
+John Hardy
+I will help but you'll learn a lot just trying
+You sent
+concatenate
+You sent
+yes dont give it away just yet
+You sent
+see what a noob comes up with
+You sent
+lol
+John
+John Hardy
+I'll let you try because it would be a good tutorial
+You sent
+yep
+You sent
+ill report backk 2morw
+John
+And we might discover a better pattern in the process
+John
+John Hardy
+Ok then
+You sent
+maybe
+You sent
+ill play with it now
+John
+Cool.
+
+I suggest you start with a command for is this a numeric digit?
+
+I mean is the char between #30 and #39
+John
+You can use this to terminate the loop
+John
+John Hardy
+If it's not numeric
+You sent
+ok
+You sent
+oh just discovered something
+You sent
+if u do ```?``` the crlf, then . u get the ascii, but
+You sent
+if u
+You sent
+```?333<enter>``` the 333 actualy goes on the stack, wow
+John
+John Hardy
+Yes the crlf should also be on the stack I think
+
+13 333
+You sent
+nope
+You sent
+oh ll check
+You sent
+yep
+You sent
+333 12
+You sent
+333 13
+John
+John Hardy
+Ok I guess that's right 😂
+You sent
+wow so dont need the code, lol shucks no chalenge mints too good
+John
+John Hardy
+There may be some counterintuitive things
+You sent
+its not good with letters, eg 
+?e..
+John
+John Hardy
+Yes I think you need to understand what's happening with
+
+?333
+
+Its 
+
+? Followed by 333
+
+That means wait for input and then push 333
+You sent
+oh ur right, my bad
+You sent
+back to the drawinf bord
+John
+John Hardy
+Yes we need to write something more clever to solve this common task
+You sent
+ok
+You sent
+whats the command again after i push a num into say a! , is it a@.   ?
+You sent
+12 a! a@ .   result is 12 ?
+John
+John Hardy
+Yes
+You sent
+ok
+You sent
+i thought i got bad result
+John
+John Hardy
+a @ means the value "at" a
+You sent
+ok
+You sent
+why this dont work 
+:A `enter num 0-255` a! a@ ` you typed` . ; 
+You sent
+scratching
+John
+John Hardy
+Need a ?
+You sent
+```A 23``` does not give 23
+You sent
+?
+John
+John Hardy
+23 A
+You sent
+oh reverse
+You sent
+sorry
+John
+John Hardy
+A works on the stack
+You sent
+revse polish
+John
+John Hardy
+Yes
+You sent
+yep. mybad
+You sent
+this is cool
+John
+John Hardy
+Bass ackwards
+You sent
+lol
+You sent
+good pun
+John
+John Hardy
+So think always about the stack. Your routine use the stack and return to the stack
+You sent
+yes
+John
+John Hardy
+? Is different because it reads the keys directly but returns the value on the stack
+You sent
+yes . i tink is sinking in, oh bed time. thanks for chat and help!!
+John
+John Hardy
+Good night. Chat again soon
+You sent
+nite!! thanks and yes pls
+John
+John Hardy
+Any time
+Apr 8, 2022, 4:14 PM
+You sent
+am frustrated. i wrote a small program to do that /\\\\/// maze map in mint. i was in infinite loop. reset to get out. lost the program. spent last 2 days trying to remake it. fails. 😞
+Apr 8, 2022, 6:27 PM
+John
+John Hardy
+Volatile memory is a real problem. Unfortunately Mint crashes.
+
+The way Craig did it was the paste the text from a text editor window into terraterm (his terminal program). To make this work, there is an option to slow the pasting down to a few dozen chars per second. That way the tec-1 on bit-bang serial could keep up.
+
+Talk to Craig about the settings he uses
+Apr 10, 2022, 11:46 AM
+You sent
+HI made a simple sudo random generator, a! is the seed. run once each time works, run as 10(A) fails as in it repeats same answer.
+You sent
+``` 10498                                                                           
+A                                                                             
+
+20994                                                                           
+A                                                                             
+
+09218                                                                           
+A                                                                             
+
+18434                                                                           
+A                                                                             
+
+04098                                                                           
+A                                                                             
+
+08194                                                                           
+A                                                                             
+
+16386                                                                           
+A                                                                             
+
+00002                                                                           
+10(A)                                                                         
+
+00002 00002 00002 00002 00002 00002 00002 00002 00002 00002                     
+                                                                              
+
+:A a@ " * } " a! . ;                                                            
+                                                                                
+> 10(h)                                                                       
+hhhhhhhhhh                                                                      
+10(A)                                                                         
+
+00002 00002 00002 00002 00002 00002 00002 00002 00002 00002                     
+              ~~~
+You sent
+i think this is a bug
+You sent
+i did this in emulator will try now on tec1
+Apr 10, 2022, 1:15 PM
+You sent
+I think my code is crashing the stack
+Apr 10, 2022, 5:25 PM
+John
+Pretty sure it's not a bug
+John
+10498 10(A)
+John
+John Hardy
+I'll be back later.
+You sent
+Apr 10, 2022, 10:17 PM
+John
+John Hardy
+I don't completely understand what you are doing. a needs to be initialised
+
+10498 a! 10(A)
+Apr 10, 2022, 11:02 PM
+John
+John Hardy
+100 a! 
+
+a@ "        \\ 100 100
+*               \\ 10000
+}  "             \\ 5000 5000
+a!              \\ 5000
+.                \\
+You sent
+this works.. fun!!
+You sent
+:A 7 x@ * 3 + " x! 32555 > (`_`)(`|`);
+:B 10000(A);
+John
+John Hardy
+Ok so that looks good
+You sent
+now realise so many ways to do sudo random, fun
+John
+That's great!
+John
+So you've worked out what you need to do
+John
+John Hardy
+Usually it's about breaking things down into smaller and smaller pieces so you can test each piece independently
+You sent
+so true, i kept overloading the stack, lost in loops, or mint freaked
+John
+Yes loops are a real weak point
+John
+John Hardy
+Putting the inner part of a loop inside a command (as you did with A) is a good practice.
+Wed 5:18 PM
+You sent
+HI am trying to make the spkr buzz at a freq, i can see chip select at the 138 port but nothing out of spkr. its on bit 7 so thats #100.
+You sent
+```
+You sent
+:B #100 1\> 1000() #0 1\> 1000() ;
+:C 10000(B);
+You sent
+still scratching
+Wed 5:56 PM
+John
+John Hardy
+I'll take a look later but it looks like you're on the right path
+Wed 7:01 PM
+You sent
+Mon 8:46 PM
+You sent
+HI I know Brian had a go at deciphering it. could i request a detailed explanation of https://www.facebook.com/ken.boak/videos/235016715376763    pleaeeeeezzzeee.
+
+TEC-1 Z80 Computer Group
+Written entirely in just 9 lines of MINT code, running on a Z80A with 4800baud serial link.
+
+Have a Merry (MINTY) Christmas!
+John
+John Hardy
+No way. Sorry. Ask Ken. Its a nightmare
+John
+Unfortunately it's in old mind
+
+\E is now \,
+John
+\N is now \$
+John
+John Hardy
+Old Mint
+You sent
+oh right yes best see his git if he has docod it
+You sent
+ill try and decode it if i can fid info
+John
+John Hardy
+Yeah. I mean he's definited each letter as a byte array. Each scan line takes a different slice. The code is not designed for readability and I've forgotten the details.
+You sent
+oh'i found banner stuff in https://github.com/monsonite/MINT-Documentation/blob/main/MINT_examples.txt
+
+GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
+John
+John Hardy
+Great.
+You sent
+ive been wanting a array example nice
+John
+John Hardy
+It would be good to rewrite in a way that made how it worked clearer
+You sent
+ill try that
+John
+John Hardy
+It looks like a good exercise.
+You sent
+Write to John Hardy
+
 
 
 
