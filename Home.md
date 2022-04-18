@@ -402,121 +402,40 @@ You sent. useful! these are the basis of the \group to break out counters flags 
 
 //////////////
 
-Apr 3, 2022, 11:17 PM
-You sent
-i got ver 1.0 and 1.1 running boot from rom with bitbang on tec1d. but found arror. lower case alphabet goopy. upper case ok.
-You sent
-John
-I wonder if it's the protocol
-John
-John Hardy
-6 bit or 7 bits
-You sent
-ooph ok  can try that
-You sent
-so 4800 7n1
-You sent
-or 6n1
-You sent
-only goes to 7n1 on terminal, same issue
-You sent
-but upper case works
-You sent
-or bingbang side
-John
+- i got ver 1.0 and 1.1 running boot from rom with bitbang on tec1d. but i got an error. lower case alphabet goopy. upper case ok. I wonder if it's the protocol, 6 bit or 7 bits. ooph ok  can try that. so 4800 7n1 or 6n1. only goes to 7n1 on terminal, same issue. 
 Yeah I think Chris might be able to assist. I'd been looking at the communication protocol first
-John
-John Hardy
 Craig I meant
-You sent
 or i goofed the blend of gils
-You sent
-files
-You sent
 ok ill try cj
-John
-John Hardy
 Uppercase only needs 6 bits
-You sent
 its cools doing math and loops on real tec1
-You sent
-oh i see
-You sent
 lower is 7
-John
-Yes
-John
 I'm not saying that's the reason just that it's a clue.
-John
-John Hardy
 Look at an ASCII table to see what I mean
-You sent
-ok
-Apr 4, 2022, 8:20 PM
-You sent
 hi is it me or.  i just cant find were we upload stuff onto tec FB. has fb changed again?
-Apr 4, 2022, 10:33 PM
-John
-John Hardy
 Not sure. I haven't looked for a while. It should be the same
-You sent
-ok
-Apr 6, 2022, 11:12 PM
-You sent
 hi john am Minting PWM, the ```?``` takes the ascii of input, is there a quick way to inout the actual number of that code , like 1 is 49, so how to shortcut it to 1, or do i have to write a routine
-You sent
 input*
-John
-John Hardy
 This want to input a number? You'll need a routine.
-You sent
 coding for pwm, making delay toggle io. then scaling the delay
-John
 Numbers are #30 to #39 in ascii
-John
-John Hardy
 So is a single digit ok?
-You sent
 yes for now, rather 1-255
-John
-John Hardy
 ? #30 -
-You sent
 what is the 
--
-John
-John Hardy
 Subtract
-You sent
 so input the byte take off 1 result in actual numbe
-John
-John Hardy
 So if you hit 7 on the keyboard, ? Will put #37 on the stack
-You sent
 so i need to convert the ascii code to base 10 number
-John
-John Hardy
 Yes. Subtract the ASCII for '0' gives you the number value
-You sent
 0 is 48
-You sent
 #30
-John
-John Hardy
 Use hex it's easier to understand
-You sent
 ok
-John
-John Hardy
 But yes you can subtract 48 or #30. Same thing
-You sent
 true,
-You sent
 aim is to make a pule width ratio, 1-9, 2-8, 3-7...
-You sent
 pulse
-John
-John Hardy
 You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key
 You sent
 so if i use 1 digit then its only 1-10 steps
