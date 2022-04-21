@@ -398,106 +398,26 @@ You sent. useful! these are the basis of the \group to break out counters flags 
 - so `\_` `\~` is useless ? I'll check but I think `\~` used to be called `\B` and is useful for leaving a loop early. ques - just count out loop early to leave, why was `\j` outer loop counter variable removed ? True, but I think it will skip everything after it inside the loop so it saves you from needing to put an if statement around the rest. I agree that it might not be that useful. Its most like the break command in C loops. ques- outside not control inside; ah is see. And `\j` was removed to save space in the ROM, no other reason. You can easily write your own J in MINT ie
 `:J \i 6 + ;`. ok. Based on the description I gave earlier you can see that the address of the outer counter variable is 6 bytes (3 words) higher than the current counter variable. They are stored on a special stack (called the loop stack) which always grows down in memory. Yes, and you can see that the outer outer counter is + 12 bytes (see .lst). MINT is really just a kind of assembly language for an imaginary machine. Let's do a zoom session and we can go over the whole listing. 
 
+### Video
 - Detailed Explanation of Z80 MINT, https://youtube.com/watch?v=m66y6C54Cds&feature=share
 
-//////////////
 
-- i got ver 1.0 and 1.1 running boot from rom with bitbang on tec1d. but i got an error. lower case alphabet goopy. upper case ok. I wonder if it's the protocol, 6 bit or 7 bits. ooph ok  can try that. so 4800 7n1 or 6n1. only goes to 7n1 on terminal, same issue. 
-Yeah I think Chris might be able to assist. I'd been looking at the communication protocol first
-Craig I meant
-or i goofed the blend of gils
-ok ill try cj
-Uppercase only needs 6 bits
-its cools doing math and loops on real tec1
-lower is 7
-I'm not saying that's the reason just that it's a clue.
-Look at an ASCII table to see what I mean
-hi is it me or.  i just cant find were we upload stuff onto tec FB. has fb changed again?
-Not sure. I haven't looked for a while. It should be the same
-hi john am Minting PWM, the ```?``` takes the ascii of input, is there a quick way to inout the actual number of that code , like 1 is 49, so how to shortcut it to 1, or do i have to write a routine
-input*
-This want to input a number? You'll need a routine.
-coding for pwm, making delay toggle io. then scaling the delay
-Numbers are #30 to #39 in ascii
-So is a single digit ok?
-yes for now, rather 1-255
-? #30 -
-what is the 
-Subtract
-so input the byte take off 1 result in actual numbe
-So if you hit 7 on the keyboard, ? Will put #37 on the stack
-so i need to convert the ascii code to base 10 number
-Yes. Subtract the ASCII for '0' gives you the number value
-0 is 48
-#30
-Use hex it's easier to understand
-ok
-But yes you can subtract 48 or #30. Same thing
-true,
-aim is to make a pule width ratio, 1-9, 2-8, 3-7...
-pulse
-You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key
-You sent
-so if i use 1 digit then its only 1-10 steps
-John
-Ok
-John
-John Hardy
-0-9
-You sent
-what if go 255 steps
-You sent
-incements
-John
-John Hardy
-So a better routine takes more than one char
-You sent
-howto?
-John
-And stops at the first non number
-John
-John Hardy
-Its a bit more work.
-You sent
-so i have to add the ascii and subtrc a larger num
-John
-You need a variable to store the total number
-John
-John Hardy
-You multiply the total by 10 and add the new digit
-You sent
-? #30 - 10 * a!
-John
+
+- i got ver 1.0 and 1.1 running boot from rom with bitbang on tec1d. 
+- am Minting PWM, the ```?``` takes the ascii of input, is there a quick way to input the actual number of that code , like 1 is 49, so how to shortcut it to 1, or do i have to write a routine? you want to input a number? You'll need a routine. coding for pwm, making delay toggle io. then scaling the delay. Numbers are #30 to #39 in ascii, So is a single digit ok? Yes for now, rather 1-255. `? #30 -` 
+- what is the subtract for? so input the byte take off 1 result in actual number, So if you hit 7 on the keyboard, ? Will put #37 on the stack. so i need to convert the ascii code to base 10 number? Yes. Subtract the ASCII for '0' gives you the number value, `0 is 48` #30. Use hex it's easier to understand. But yes you can subtract 48 or #30. Same thing. My aim is to make a pulse width ratio, 1-9, 2-8, 3-7...pulse. You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key. so if i use 1 digit then its only 1-10 steps? what if go 255 steps incements?
+So a better routine takes more than one char. howto? And stops at the first non number. Its a bit more work. so i have to add the ascii and subtract a larger number? You need a variable to store the total number, You multiply the total by 10 and add the new digit. so like this `? #30 - 10 * a!`  
+pseudo code... 
+```
 Total = 0
 Input '1'
 Total = total * 10 + ('1'-#30)
-Etc
-John
-Yes
-John
-John Hardy
-My code was not Mint
-You sent
-lol
-You sent
-u hand me
-You sent
-had
-You sent
-sudo
-John
-John Hardy
-I hope it's obvious, yes pseudo code
-John
-John Hardy
-John unsent a message
-John
-John Hardy
+```
+
+```
 a @ 10 * ? #30 - + a !
-You sent
-ill try
-John
-John Hardy
+```
+
 It needs to be in a loop
 You sent
 soo for 255 3 loops
