@@ -817,5 +817,96 @@ You sent
 Write to John Hardy
 
 
+xxxxxxxxxxxx
 
+Thu 4:05 PM
+You sent
+HI sorry dumb quest, how to get the absolute value of a +- num in mint considering - numbers are 2s comp? so wud i just turn -ve back to positive? is it that simple or have i missed something ?
+You sent
+so if its neg i need to detect this ? how wud i know a result was -ve after a fucntion is run
+John
+Yes
+John
+So there used to be a way to detect the sign of a number but it can be worked out a number of ways.
+John
+So if the number is -ve then negate
+John
+A negative number can be detected by looking at bit 15 of a 16 bit number.
+John
+John Hardy
+Negative numbers always set this bit to 1
+You sent
+b15....b0
+You sent
+msb
+You sent
+is 1
+John
+John Hardy
+Yes
+You sent
+ok!!
+John
+Most significant bit is 1
+John
+#8000 & 0=0=
+John
+Might work
+John
+John Hardy
+}}} }}}} might work
+You sent
+cool! thaks
+John
+John Hardy
+These are untested. There might be smarter ways
+You sent
+so #7FFF is larget +ve number then we cross over
+You sent
+ill use it.
+John
+Yes correct
+John
+Yes you can just compare.
+John
+John Hardy
+#7FFF>
+You sent
+ok
+You sent
+found a good approx for sin
+You sent
+x (1 - abs(x))
+You sent
+sine
+John
+Right, interesting. Not sure where I've heard of that one but there are several approximation hacks around like that
+John
+John Hardy
+Whether*
+You sent
+true
+You sent
+ran it thru 200 points on x got this
+You sent
+You sent
+i like it
+You sent
+way simpler than cordic
+You sent
+anyway thanks john
+You sent
+am still working on the past things, code examples, updating to 1.1, etc
+Thu 5:00 PM
+John replied to you
+Original message:
+am still working on the past things, code examples, updating to 1.1, etc
+That's a huge help Stephen. Thanks. I've been very busy at work and haven't had much time to look into things related to MINT
+John
+John Hardy
+The difference with 1.0 is going to be a big problem until more code is written using 1.1
+
+Unfortunately Ken keeps linking to monsonite as the home of MINT. That's not really helping
+
+xxxxxxxxx
 
