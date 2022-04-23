@@ -247,17 +247,22 @@ Labels; `a.....z` and `\a....\z` is an extra 26. Yes. but some are already reser
 
 Why did you make `\#1 \#2 \#3` etc, like `\#4` is same as `ctrl-p`. It was only for low level operations. The `\#4` is used by `ctrl-p`, so code can call it but not human keyboard. So I see the `\#` numbers like operating system calls. Low level, speciality use only. I wanted to free up `\A...\Z` but I don't have any uses in mind. Why not use double letters, `AA AB AC... BA BB BC` etc, or that breaks the quick ASCII scan? Its a good question, an option for later. I think the language could be made much more readable like that I just haven't decided on the direction yet. 
 
-zzz
-Yes you'll see some examples in test.FAST.z80 . ok. They are certainly the trickiest to understand. ok. `\@` how to use it? Its a byte fetch. is it a hex address ? fetch from mem location, or a label? Fetch an 8 bit value, `\@ 0cff`. Whereas `@` will fetch a 16 bit value. If you use `\@` it will only return the lower byte. what value do you write after `@` ? You don't write anything after `@`. the notes say `-- val`, so is `--` is a value? Not sure I understand. `--` means "becomes" ? Yes. am confused. ok. `@` then `--` val. i see. Yes `a b c -- b c a`. how would i use `@` ? Before and after. `1000 @`
-returns the 16 bit value at 1000. 1000 is the hex address raw? its Decimal. oh yeah it defaults dec. or use `#0800 @`. i see! i got confused between MINT memory and real memory. `#0800 \@` returns the byte at #0800, one is virtual other real. These are all the same memory space, you can treat them the same. True, in variables you don't care where they are. ques `! a`; how do i know where is? you need to know where the variables are stored. maybe need a ctrl-something to display the values stored in `a...z`. Yes good idea. is it? Look in ram.asm to see the layout. You could write a routine to do it. I didn't add it for no good reason I can remember. ok. there is no code in ram asm, space holders. Yes. You can't fill ram from the assembler. i don't get it. The assembler writes to a ROM. oh you cant concatenate RAM to ROM, i see. It can't define data in ram but it can decide where things will get read and written. this is the memory real estate. Yes. i see. How to use, read a char from input; is input a port or kb, etc? It will wait for the keyboard or 
-serial I meant. And put the char on the stack. 
-- i have a telescope project where i will need dedicated serial ports one for terminal other for x.200 protocol; like ASCII control codes similar to cnc Gerber control codes. i will also need dedicated io to read x and y encoders that are dual channel. Right now? MINT is connected to the getchar routine written in the lower $100 of ROM. so i need a getchar linked to another port number? I agree, you can customise MINT . so wont be hard? but i have no idea hahah😂. The current approach is the simplest one possible so it can be made more sophisticated. MINT can be adapted. You probably need to talk to Craig about this detail. ok will do. me too your help is SUPER thank you for helping a dummy like me. you are top man, will love to meet you one day and Craig and more. Yes I would like that too. thank you John. good nite. am still here. When we move around more let me know if you are even in Melbourne and I'll do the same. If I'm ever in Queensland. Good night. good n. 
-- 10:39 AM; idea, propose free up ctr-p for something else, ctr-l \\ listing all in one hit, eg 
+
+Yes you'll see some examples in test.FAST.z80 . They are certainly the trickiest to understand. `\@` how to use it? Its a byte fetch. Is it a hex address fetch from mem location, or a label? Fetch an 8 bit value, `\@ 0cff`. Whereas `@` will fetch a 16 bit value. If you use `\@` it will only return the lower byte. What value do you write after `@` ? You don't write anything after `@`. The notes say `-- val`, so is `--` is a value? No, `--` means "becomes" ? like `a b c -- b c a`. How would I use `@` ? Like this `1000 @` returns the 16 bit value at 1000. 1000 is Decimal by defaults, or use `#0800 @`. `#0800 \@` returns the byte at #0800, these are all the same memory spaces, you can treat them the same. But in variables you don't care where they are in memory, MINT takes care of that. 
+
+question; `! a`; how do I know where it is? Do you need to know where the variables are stored? Maybe create a new ctrl-something to display the values stored in `a...z`. Yes good idea. Look in ram.asm to see the layout. You could write a routine to do it. I didn't add it for no good reason I can remember. There is no code in ram.asm for space holders. Yes. You can't fill RAM from the assembler. The assembler writes to a ROM. You can't concatenate RAM into ROM. It can't define data in RAM but it can decide where things will get read and written. This is the memory real estate. 
+
+How to read a character from input; is input a port or kb, etc? It will wait for the keyboard or serial I mean, and put the character on the stack. Right now? MINT is connected to the getchar routine written in the lower $100 of ROM. If you need getchar linked to another port you can customise MINT. The current approach is the simplest one possible so it can be made more sophisticated. MINT can be adapted. You probably need to talk to Craig about this detail. 
+
+Idea, propose free up ctr-p for something else and ctr-l for listing all things in one hit, eg 
 ```
-contrl-L
+\\ current
+ctr-l
 >
 => 00002 00003 00004
-                 
+
+
+\\ new                 
 :A $ " { . ;
 :B 5(A);             
 4 a! 5 a! 12 z! 13 \c!
@@ -268,29 +273,32 @@ ctr-l
 :A $ " { . ;
 :B 5(A);
 a 00004 b 00005 z 00012 \c 00013
-1520   
-
-\\ the last is memory left
+1520   \\ memory left
 ```
-- 11:05 AM; Well that's different from the way it works. Sure I can show the stack with a listing of the definitions. The last line is not a definition and doesn't get stored after it's run.  It gets thrown away. In my opinion a program is only the code stored in a definition. The rest are commands used to run definitions and these are not stored. The last line I'm referring to is `4a! 5a! ` ...Etc. I consider this a command not a definition. An immediately executed command. So to be clear, a program is a list of definitions. You can run a program by executing a definition. If you want to add command code to your program, put it in a definition. i thought lower case a to z was variables and uppercase was command. i stand corrected. Ok maybe my terminology isn't clear. There are immediately executed things and stored for later things. Definitions do not immediately execute they just get stored. Everything else is immediately executed. The immediate stuff is not part of the program. A program is a list of stored definitions. so a b c is more than a memory location ? I mean that when you do this `100 a !` . You are not adding to the program listing you are just updating a variable. If you do this
-`:M 100 a !;` ; You are adding something to your program. To run it you have to execute the command M. aha, i see. so will the idea to get a group list with ctr-L work? or is bad idea bcoz its in flux. a or b can change during execution, or else ? Its just a design decision. You can't list these immediately executed command because they aren't stored anywhere after they are run. i think i get it, so i but 4 in to a! then run A, then a! is destroyed, sent, put... I can explain it this way: when you type a line of text in it gets stored in a buffet. It then is executed and the buffer is reused. Buffer; If while executing this buffer it reads a `:` it knows that it's a definition. It reads the next letter let's say it's A , it remembers this and copies the rest of the definition to somewhere in memory . It stops copying when it sees `;` now you have a definition stored for A which you can run later. The buffer is then reused. So `:` is a command but it's effect is to store something and not run it. So I consider a group of stored definitions to be a program and control-L lists these stored definitions. There's nothing permanent stored in the input buffer, it's always being overwritten. What you are thinking about is keeping a history of past executed lines. This would be possible (think of how you can bring back lines from the Windows command prompt) but I haven't implemented this. I thought it would consume your limited memory too quickly. It could be done but I think stored definitions are the things you need to store, not transient commands. ok thanks makes sense, thanks. 
-- I tried;
+
+Well that's different from the way it works. Sure I can show the stack with a listing of the definitions like that. The last line is not a definition and doesn't get stored after it's run.  It gets thrown away. In my opinion a program is only the code stored in a definition. The rest are commands used to run definitions and these are not stored. The last line I'm referring to is `4 a! 5 a! 12 z! 13 \c!` . I consider this a immediately executed definition. You can run a program by executing commands with A, B etc. If you want to add command code to your program, put it in a definitions. There are immediately executed things and stored for later things. Definitions do not immediately execute they just get stored. Everything else is immediately executed. The immediate stuff is not part of the program. A program is a list of stored definitions. When you do this `100 a !` you are not adding to the program listing you are just updating a variable. If you do this `:M 100 a !;` you are adding something to your program. To run it you have to execute the command M. The idea to get a group listing with ctr-l is a design decision. You can't list these immediately executed command because they aren't stored anywhere after they are run. When you type a line of text in it gets stored in a buffer. It then is executed and the buffer is reused. If while executing this buffer it reads a `:` it knows that it's a definition. It reads the next letter let's say it's A , it remembers this and copies the rest of the definition to somewhere in memory . It stops copying when it sees `;` now you have a definition stored for A which you can run later. The buffer is then reused. So `:` is a command but it's effect is to store something and not run it. So I consider a group of stored definitions to be a program and control-L lists these stored definitions. There's nothing permanent stored in the input buffer, it's always being overwritten. What you are thinking about is keeping a history of past executed lines. This would be possible (think of how you can bring back lines from the Windows command prompt) but I haven't implemented this. I thought it would consume your limited memory too quickly. It could be done but I think stored definitions are the things you need to store, not transient commands. 
+
+
+I tried;
 ```
 :A 2 1 > a(x);
 4 a!
 A
 ```
-- wow alot of xxxxxx's maybe bug? i wanted to loop and print 4 of x, ie xxxx. its Not a bug `:A 2 1 > a@ (x);`. You wanted to loop the value in `a` instead you looped the 16 bit address of `a`. omg sorry. yes! It takes a little getting used to. It's the same as Forth. i thought `a@` would have dropped the value on the stack and that value is used as loop counter, why did the address of `a` get used?. so what is the right way to write it ?
-I tried `:A 2 1 > a@.(x);` got `00004 x` . when i press ctrl-J i cant edit the line other than back space, also if i have more than one command it only edits the last one, eg `:A...;` and `:B,,,,;` . it edits B not a choice. i fixed it lol, `:A 2 1 > a@"(z);`. The only way to edit is backspace. this works now....
+got alot of xxxxxx's maybe bug? I wanted to loop and print 4 of x, ie xxxx. Its Not a bug `:A 2 1 > a@ (x);`. You wanted to loop the value in `a` instead you looped the 16 bit address of `a`. It takes a little getting used to. It's the same as Forth. I thought `a@` would have dropped the value on the stack and that value is used as loop counter, why did the address of `a` get used?. So what is the right way to write it ? I tried `:A 2 1 > a@.(x);` got `00004 x` . When I press ctrl-J I cant edit the line other than back space, also if I have more than one command it only edits the last one, eg `:A...;` and `:B,,,,;` . it edits B not a choice. I fixed it lol, `:A 2 1 > a@"(z);`. The only way to edit is backspace. this works now....
 ```
+\\reset
 MINT V1.1                                
 > :A a@(z);
 2 a!                                   
 > A                                      
 zz                                                                              
 ```
-John- Yes! sj- I thought it would loop the memory address times. `a@.` Will print 2. So it's like `2(z)` then `a.` Will print a memory address.
-then `a@` pushes 2 on the stack, `a` pushes the address of `a` on the stack....ah ok, i see. The edit stuff should ask you which definition you want to edit. Do you get a ? Prompt? ah nope, just tried again, i put in A and B, ctrl-L can see both, ctrl-J it brings up B right away. Ctrl-E . Ctrl-J just brings back the last one. Control keys; 
+I thought it would loop the memory address times. `a@.` Will print 2. So it's like `2(z)` then `a.` Will print a memory address.
+then `a@` pushes 2 on the stack, `a` pushes the address of `a` on the stack. 
+
+
+Edit stuff with control keys; 
 ```
 Symbol	Description
 ^B	toggle base decimal/hexadecimal
@@ -300,23 +308,31 @@ Symbol	Description
 ^L	list definitions
 ^P	print stack
 ```
-- oh yes it works now, it did hang so that was issue. Use control-E (^E is just notation, confusing). oh Maybe not hanging, you didn't know it was asking you for input, i press ctrl-E then get ? then i add `A` enter and brings it up, great, nice! Yes you need that 😅. maybe me lol. Sorry it's not fresh in my mind at the moment, even I have to look things up. sorry. No problem this stuff is exactly the kind of stuff that new users have to go through. So it's good to hear. it proves am trying, lol, am all green thumbs. No seriously it does, I feel that the language has a lot of challenges that could be fixed with better syntax, Things like a should just return its value, you don't need it's address most of the time. Stack manipulation could also be simplified, But these are just high level thoughts at this stage. i see. i pondered this about retrieving the stack, 2 3, recall 3 2, so if i do a `/` it treats it in reverse to call it off the stack, ie, `2 3 /` is literary 2 / 3, back to front of stack 3 2. Yes it can be a bit confusing. That's why variables are usually easier to use. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones. 
-ok. 
-Tue 10:35 PM re https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser; i dont understand this. `#40|` ensure that bit 6 of the selector byte is high, 40 hex keeps bit 6 high. Bit 6 is used by Craig's bit bang interface so that's just to stop noise going out on the serial line. so it logical OR's 20 and 40 to lock bit 6. ie `#20 #40|,  gives 0060` . Any value ORed with #40 will set bit 6 high. oh yeah, its the only bit thanks. wow thats convenient thru the number range. i was used to masking with AND and now OR is useful as in `|` has a whole new meaning. nice trick. so the range is `1 2 4 8 10 20 40 80 100 200 ...` Yes OR is kind of the opposite process to AND masking. it sets things to 1 as opposed to resetting things to 0. 
-- this was weird 
+
+
+Use control-E is asking for input, I press ctrl-E then get ? then I add `A` enter and brings it up, great, nice! Yes you need that 😅. I feel that the language has a lot of challenges that could be fixed with better syntax, Things like a should just return its value, you don't need it's address most of the time. Stack manipulation could also be simplified, But these are just high level thoughts at this stage. Variables are usually easier to use than the stack. Try to keep the number of items you use on the stack to a maximum of 2 or 3. Use variables to store temporary ones. 
+
+ 
+https://github.com/orgMINT/MINT-cookbook/tree/main/02-6-digit-light-chaser;  What is the `#40|` used for? To ensure that bit 6 of the selector byte is high, 40 hex keeps bit 6 high. Bit 6 is used by Craig's bit bang interface so that's just to stop noise going out on the serial line. So it logically OR's 20 and 40 to lock bit 6. ie `#20 #40|` gives 0060 . Any value ORed with #40 will set bit 6 high. Masking with AND and now OR `|` has a whole new meaning. So the range is `1 2 4 8 10 20 40 80 100 200 ...` Yes OR is kind of the opposite process to AND masking, it sets things to 1 as opposed to resetting things to 0.
+
+ 
+This is weird 
 ```
 :A B |
 :B a@B@;                                                                      
 :C ??;                                                                        
 A                                                                             
 
-MINT V1.1                                                                       
+MINT V1.1 \\it reset by itself                                                                      
                                                                                
 ?                                                                             
 ?                                                                             
 ?                                                                             
 ```
-- I was tying to take input to feed a b but didnt type it right then executed C and it reset MINT. am i using `?` correctly?
+I was tying to take input to feed into a b but didnt type it right then executed C and it reset MINT. Am i using `?` correctly?
+
+
+New question, I typed;
 ```
 .....                                                                         
 00012 00013 00049 00000 00000                                                   
@@ -328,23 +344,30 @@ MINT V1.1
 ? 22                                                                          
 => 00013 00012 00050 00022 00013 00022                                        
 ```
-- whats the extra numbers on the stack ? No idea what you are doing. am just reading input with ? the ctr-L, in the stack is extra number. 
-do you mean `? 12` ? Will take input and then push 12. If you hit enter then you'll get `13 12`. Its on the stack because carriage return is 13 in ASCII. 
-oh, what the proper intended use of `?` then? i want the program to ask for input. To get a key press and put it on the stack, Yes, You send
-`: A ? a! a@ .;`. i tried it and it terminated at one input. 
+What are extra numbers on the stack for? Am just reading input with ? the ctr-L, in the stack is extra number. Do you mean `? 12`? It will take input and then push 12. If you hit enter then you'll get `13 12`. Its on the stack because carriage return is 13 in ASCII. So you made an assumption error. What is the proper intended use of `?` then? I want the program to ask for input. To take a key press and put it on the stack, Yes, You send `: A ? a! a@ .;`. I tried it and it terminated at one input. aka.
 ```
 :A ? a! a@ .;                                                                 
 A                                                                             
 00050                                                                           
 ```
-- Yes it just collects a single key press, oh i thought it reads input, is just go, or no go, on or off, binary. No just a key. You need to write a routine to read a string. oh my head hurts😭 again, must be learning, `:A ? .;` , it displays ASCII code for the key? Yes. i type A the 1 get 49, i have to check ASCII table, but you know it of by heart lol. So you know 49 is the ASCII for `1`. If you had used `,` instead of `.` You would see it in hex
-`1 is #31`, `2 is #32` . I suppose a more intelligent ? Could have read a string into the buffer and returned a pointer to the start of it and a length. ques how to increment a auto and display them all, oh, a discovery ?. Ans It would be a different routine but maybe more use than the current one. Just because to write that routine in MINT is a bit of work. and to write it in MINT itself is better, dont need more primitives. Agreed. Its a challenge though. The easiest way I can think of is to store a pointer to the buffer and loop around getting each character and writing it to the pointer. Incrementing the pointer and looping again. It should stop when it sees a delimiter like carriage return but it might be able to detect any specific character (like space). This might be an argument for having a nicer primitive 🙂 MINT is still a tricky language. A bit easier than machine code but still harder than a higher level language
--another; `:A \c ?` increment `\c ` or \~`; `\h` in there somewhere, so its a hard one, its not me. Hmm `\c` might be useful. I think it might only point to the start of the buffer. Can't remember. thats ok can chew this another day, i am working thru the spreadsheet trying to understand it bit by bit. Yep That's great. i love programming!! should have made it a careers, got badly sidetracked, oh well at least i can get good at MINT and asm. Nothing stopping you now. But I hope you also use high level languages. These low level ones are heavy going. JavaScript and Python are good to learn. python have tried not much progress.
-- how to increment say a or b in MINT? `a@ 1+ a!`. oh thats simple, and inc a loop? put this `( )` around it, ie `:A a@1+a!;`  `A(,,,,,,)`. How many times are you looping? Because that's what you put at the start of the (). If you don't know then you need an infinite loop which breaks. And you put the increment code inside the loop, ie `0 a! 1000(A)` then as inc you test it to break. Yes. Using `\~`. ok ill try, btw i just tried `90000() vs 300(300())` and the second ones slower. Yes a bit I guess. How much slower. `2 1 > \~`. twice as slow. nesting is bad ? Right that figures. Yes because each loop has overhead. The first example is running as fast as possible. Nothing to do. The second loop repeats the overhead of the loop 300 times. Every extra instruction in an interpreter is overhead. This is noticeable in loops. i see, flattening things out is better; unrolling. Yes but speed isn't everything. Solve the problem the simplest way first then look at how to speed it up. i did `300(300(300())) vs 27000000()` the second one is fast. 
-`27000000000()` Yes. Empty loops are fast! nice. 
-- Wed 11:55 AM HI when you press the hex pad on the tec1d, the 74c923 chip sends a NMI, can MINT be coded to catch this like the MINT "?" command and put it on the stack? my tec-scope may need this to choose different features of software, or is this redundant ? It would be possible. Right now `$66` is doesn't do anything but it could be used to put the key in a memory location. MINT could then monitor this location to create what you are asking for. 
-Craig has mainly decided what goes into the ROM below $100. thanks. 
-- HI John, Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. when you have time could you upload 1.1 with fixes to the tec1group. the other thing i noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. a little note on how to set it up would be be nice or its probably noted somewhere. The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. true. how is the config file and settings to make it run from ROM rather than asm80. is it intuitive? just leave a link in tec group pointing to orgMint in case. MINT doesn't currently run on the simulator. I haven't thought about getting the bit banging to work on that. I mean the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. Oh thank you am sure to kill something lol. not wicked, the sim of asm80. maybe just leave out the asm80 machine config file and add in bit bang, uncomment bitbang, ill try. You can't damage a version control system. That's the point of version control. I can't run the bitbang stuff in ASM80, it just doesn't have the configuration. It doesn't emulate enough of the hardware. so i cut and past it in and comment out the rest? But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation. i see. Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing MINT needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer. 
+Yes it just collects a single key press, just one key. You need to write a routine to read a string of keys. `:A ? .;` , this displays the ASCII code for the key you press? Yes correct. See the ASCII table. So you know 49 is the ASCII for `1`. If you had used `,` instead of `.` You would see it in hex
+`1 is #31`, `2 is #32`. I suppose a more intelligent `?` could have read a string into the buffer and returned a pointer to the start of it and a length.
+
+
+How to increment and display them all? The easiest way I can think of is to store a pointer to the buffer and loop around getting each character and writing it to the pointer. Incrementing the pointer and looping again. It should stop when it sees a delimiter like carriage return but it might be able to detect any specific character (like space). This might be an argument for having a nicer primitive, MINT is still a tricky language. A bit easier than machine code but still harder than a higher level language
+
+
+`:A \c ?` increment `\c ` or \~`; `\h` in there somewhere. Hmm `\c` might be useful. I think it might only point to the start of the buffer. Can't remember. Nothing stopping you now. But I hope you also use high level languages. These low level ones are heavy going. JavaScript and Python are good to learn. python have tried not much progress.
+
+
+How to increment say a or b in MINT? `a@ 1+ a!`. Thats simple, and inc a loop? put this `( )` around it, ie `:A a@1+a!;`  `A(,,,,,,)`. How many times are you looping? Because that's what you put at the start of the (). If you don't know then you need an infinite loop which breaks. And you put the increment code inside the loop, ie `0 a! 1000(A)` then as inc you test it to break. Yes. Using `\~`. ok ill try, btw I just tried `90000() vs 300(300())` and the second ones slower. Yes a bit I guess. How much slower. `2 1 > \~`. twice as slow. Nesting is bad ? Right that figures. Yes because each loop has overhead. The first example is running as fast as possible. Nothing to do. The second loop repeats the overhead of the loop 300 times. Every extra instruction in an interpreter is overhead. This is noticeable in loops. I see, flattening things out is better; unrolling. Yes but speed isn't everything. Solve the problem the simplest way first then look at how to speed it up. I did `300(300(300())) vs 27000000()` the second one is faster. 
+`27000000000()` Yes. Empty loops are fast! 
+
+
+When you press the hex pad on the tec1d, the 74c923 chip sends a NMI, can MINT be coded to catch this like the MINT `?` command and put it on the stack? It would be possible. Right now address `$66` doesn't do anything but it could be used to put the key in a memory location. MINT could then monitor this location to create what you are asking for. Craig has mainly decided what goes into the ROM below $100. 
+
+
+Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. When you have time could you upload 1.1 with fixes to the tec1group. The other thing I noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. A little note on how to set it up would be be nice or its probably noted somewhere? The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. What is the right config file settings to make it run from ROM rather than asm80. Just leave a link in tec group pointing to orgMint in case. MINT doesn't currently run on the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. You can't damage a version control system. That's the point of version control. I can't run the bitbang stuff in ASM80, it just doesn't have the configuration. It doesn't emulate enough of the hardware. so I cut and past it in and comment out the rest? But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation. Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing MINT needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer. qqq
 
 - Mar 24, if you forgot with array, can you list them ? What do you mean? If you lose the address it's lost. i put some `\[ 2 3 4 5]` and some `[4 5 6 ]` got busy and forgot what i put in the array, was there a like ctrl-something display them. No. so its chucks away? These things get allocated on the heap but it's a big pile of data. You could scan through the heap until you find it again but I don't keep track of the start or end of each heap item. ok. they all around `#0Dxx` ? Yes. thanks. can i clear the heap ? Yes. how? `\g@'`. The `\h` variable is the current top of heap. Reset that value to the start address. so `\h@'`? Correct. cool. You can subtract the last thing you stored on the heap if you know how many bytes it is. This is a very simple heap system (like Forth) . Its up to you to manage it. how many heaps are there? if i make 2 of [] then 2 heaps or is it overwritten or appended? If you make 2 arrays they will both be on the same heap. One will start after the other one. oh! There's only one heap and this represents all the available and unused memory. The heap stores arrays, strings, and even function definitions. so everything gives back a location and size? Yes. Well you can work out the size used yourself. Get the value in `\h@` and save it. Now allocate an array, string or command. Subtract the old saved value from the new value of `\h@`. Normally `\h` continues to increase until you run out of memory. You can reduce it yourself any time. Its just a pointer variable. 
 - hi what is the `\N` ? The relational commands are used for branching and conditional execution. eg, `:T 3 < (\N Less that 3!);` . so is `\N` same as `\$` ? crlf? found answer don't worry. cool. Yes it looks like it got missed in the change. There should be no commands any more defined between `\A` and `\Z`. 
