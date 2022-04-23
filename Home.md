@@ -1,3 +1,5 @@
+
+
 Jan 2021, John Hardy; I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. I agree we need to bring it to the z80. It's much simpler than Forth to implement. For its code size, an experienced programmer could z80 it, in short time. He kept sending me cryptic bits of code until I decided to start paying attention. It's a nice little language it's just interpreted not compiled, so it's not really a Forth but it shares a lot in common with it. It could be made as fast as Forth or faster with a bit of work. I think it might be a good candidate for programming the TEC-1 (although the serial io problem remains to be solved). That sample C code he sent is ridiculously compressed and stripped of any helpful variable names but the execution model it uses is incredibly simple because it only works with characters (with a few exceptions), this means that everything, commands, variables, user defined functions are just one character so they can be looked up in a table with 127 slots. This makes the reading from the input and the looking up of the routine to execute very simple. You devise your own functions with {X .... }  And all that does is put the address of the body into the table so that when it sees X, its just looks up that address. Because it's interpreted, it executes the source code, not any compiled code. Anyway I wouldn't bother trying to understand the code he gave you, you need an expanded and commented version. 
 
 
@@ -213,8 +215,7 @@ Question; `? \< 80` this would take input from a port, is `\<` enough? or is `80
 Ken Boak has lost interest in it particularly the newer stuff I added. He mainly wrote about the arithmetic stuff which is fairly straightforward. Anything starting with `\` is kind of "new" and not really covered by his documentation. That's why I started the cookbook but it's incomplete as well.
 I can add you as a contributor to the orgMINT repos. You are in the best position at the moment because you are trying to piece it together and get it to make sense. I'm both too close and (lately) not close enough. All of us are motivated by interest. I haven't done that much in MINT because interest in it has been low. I think that a language like this is better than machine code and could go somewhere. I'm keener if you are. As I move learn I will make projects with it, and pull in small ASM fragments as well. Excellent. Yeah I would like to assist. It makes a more polished product if we can fix the problems as they get found. Yeah integrating fragments of z80 is a very valuable feature of the language. 😄 it would be good. I know Craig would like to take it further. As you know Craig is a really talented. I spent an afternoon with him at his place a while ago. A really top bloke. The group has talent too, but like you said it depends in interest levels. Craig has taken my tec-APUS miles ahead, he is smart. 
 
-zzz
-- Fri 2:01 PM. short ques; can you give me example of `\_` please. 
+Example of `\_` ;
 ```
 > :A 10 5 > ( 4"*.);                                                         
 A 
@@ -224,22 +225,9 @@ ctrl l
 >  
 A 10 5 > ( 4"*.);
 ```
-- can the prompt appear over the output so can reedit the line? i should ask. one example of all commands please. especially after the changes. if you have time i need a tutorial will you pls. tab hangs MINT. I've been busy today. I'll take a look. I think tab is supposed to do something so that's a bug. I will respond in more detail shortly. What do you need in the way of a tutorial. I agree there are relatively few examples of some features.
-- `\_` may be experimental. I need to check to see if it works. The idea is to use it to terminate the execution of a loop. I need to check it but I think it terminates the command you are in even if it's from inside a deeply nested structure. Its conditional so it terminates if the top of stack contains true. in file changes.md, Stack Operations 
-```
-Symbol	Description	                                Effect                          Changes		
-~	rotate the top 2 members of the stack ROT	a b c -- b c a	new name	was \R
-```
-- it still rotates top 3? maybe it should say rotate top 3 not top 2; typo? `\#5` and `\>` do the same thing, wasted code space? `\#4` and `ctrl p` (notes say uppercase P) both do same, waste code space?
-- Sun 8:14 PM entering `:` or `;` with crlf echos crlf and cant do anything until hit ctr - p or ctrl-l to break out back to prompt.
-- with `/`  `2 2 /..` get `0000 0001`
-- with `4 1 /..`  get 00000 00004    is that right>
-- with `2 2 /` then ctrl-p get `00001 00000`   i guess thats ok.
-- with `>`  i think the stack retrieval is back to front? if we say `3 4 >.` thats like `3>4 = 0` ie false, but when we put `3 4` on stack it looks like `00003 00004` . so we call `>,` then it fetches first value off stack `4` then `>` then fetch `3,` answer `1` . what do you think?
-- same for `-` stack recall is reversed like `3 4 - .` get `65535` . retrieve stack is 4 3
-- why need ^H when we have backspace key already ? wasted code bytes
-- Sun 10:43 PM have sent a link in your email to spreadsheet. `~`should say it rotates the top 3 items, its a typo.
-- i have been pumping it into a spreadsheet also. Ok that's helpful. https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
+`\_` may be experimental. The idea is to use it to terminate the execution of a loop. I think it terminates the command you are in even if it's from inside a deeply nested structure. Its conditional so it terminates if the top of stack contains true. 
+
+zzz
 - `^H` is literally backspace in ASCII so it's not wasted. ok thats good. you said every byte counts. the syntax `^` and ctrl are not the same.
 Yes I'll look at any savings, if you see functions duplicated they probably aren't wasting space, just both pointing to the same code. ok.
 `^H` is a convention meaning control H... I agree that's confusing. I'll avoid using that in the documentation. cool. 
