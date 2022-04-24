@@ -367,258 +367,50 @@ How to increment say a or b in MINT? `a@ 1+ a!`. Thats simple, and inc a loop? p
 When you press the hex pad on the tec1d, the 74c923 chip sends a NMI, can MINT be coded to catch this like the MINT `?` command and put it on the stack? It would be possible. Right now address `$66` doesn't do anything but it could be used to put the key in a memory location. MINT could then monitor this location to create what you are asking for. Craig has mainly decided what goes into the ROM below $100. 
 
 
-Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. When you have time could you upload 1.1 with fixes to the tec1group. The other thing I noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. A little note on how to set it up would be be nice or its probably noted somewhere? The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. What is the right config file settings to make it run from ROM rather than asm80. Just leave a link in tec group pointing to orgMint in case. MINT doesn't currently run on the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. You can't damage a version control system. That's the point of version control. I can't run the bitbang stuff in ASM80, it just doesn't have the configuration. It doesn't emulate enough of the hardware. so I cut and past it in and comment out the rest? But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation. Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing MINT needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer. qqq
+Craig help me prog a ROM all good, but the tec1-group is only holding ver 1.0. and CJ said he was not even aware you are upto 1.1 with fixes. When you have time could you upload 1.1 with fixes to the tec1group. The other thing I noticed there is code for simulator and code for tec1 meaning one runs in asm80 and not on the tec. A little note on how to set it up would be be nice or its probably noted somewhere? The TEC-1 group is certainly out of date. Better to use orgMINT. I think MINT should be removed from the TEC1group. No point having multiple versions. What is the right config file settings to make it run from ROM rather than asm80. Just leave a link in tec group pointing to orgMint in case. MINT doesn't currently run on the wicked TEC-1 emulator. Not sure if that's what you mean. I invited you as a contributor to org MINT. You can't damage a version control system. That's the point of version control. I can't run the bitbang stuff in ASM80, it just doesn't have the configuration. It doesn't emulate enough of the hardware. so I cut and past it in and comment out the rest? But it works on real hardware as demonstrated by Craig. He only uses the terminal. I only use asm80 with 6850 emulation. Also Ken Boak makes it work on a rc2014. Not completely sure what he does, the only thing MINT needs is an implementation of getchar and putchar subroutines implemented on any Z80 computer. 
 
-- Mar 24, if you forgot with array, can you list them ? What do you mean? If you lose the address it's lost. i put some `\[ 2 3 4 5]` and some `[4 5 6 ]` got busy and forgot what i put in the array, was there a like ctrl-something display them. No. so its chucks away? These things get allocated on the heap but it's a big pile of data. You could scan through the heap until you find it again but I don't keep track of the start or end of each heap item. ok. they all around `#0Dxx` ? Yes. thanks. can i clear the heap ? Yes. how? `\g@'`. The `\h` variable is the current top of heap. Reset that value to the start address. so `\h@'`? Correct. cool. You can subtract the last thing you stored on the heap if you know how many bytes it is. This is a very simple heap system (like Forth) . Its up to you to manage it. how many heaps are there? if i make 2 of [] then 2 heaps or is it overwritten or appended? If you make 2 arrays they will both be on the same heap. One will start after the other one. oh! There's only one heap and this represents all the available and unused memory. The heap stores arrays, strings, and even function definitions. so everything gives back a location and size? Yes. Well you can work out the size used yourself. Get the value in `\h@` and save it. Now allocate an array, string or command. Subtract the old saved value from the new value of `\h@`. Normally `\h` continues to increase until you run out of memory. You can reduce it yourself any time. Its just a pointer variable. 
-- hi what is the `\N` ? The relational commands are used for branching and conditional execution. eg, `:T 3 < (\N Less that 3!);` . so is `\N` same as `\$` ? crlf? found answer don't worry. cool. Yes it looks like it got missed in the change. There should be no commands any more defined between `\A` and `\Z`. 
-- why is `\(` ? MINT also provides the ability to perform an IF...THEN...ELSE... constructions by using `:Y 100 > \( greater than 100 )( less than or equal to 100 );`. but `\(` hangs in ver 1.1. Hmm yes another documentation fail. I simplified it. Its now `x@(true)(false)`. If you have two sets of () then the second one is for ELSE. They need to be right next to each other, no spaces. Q do I ask cj to roll me a ver1.1 with bitbang ? i think you said yes last time. Ask him to take a look at it. It should just be a case of adding the bottom $100 to the ROM. I need to talk to him about 1.1 but it shouldn't be a big change from what he has done before. He is aware that I made some changes but I guess didn't know I had gone to version 1.1. 
-- sorry i don't understand `x@(true)(false)`, sorry, recall mem()(). 
+
+If you forgot what's in your array, can you relist them ? If you lose the address it's lost. It get allocated on the heap but it's a big pile of data. You could scan through the heap until you find it again but I don't keep track of the start or end of each heap item. ok. They are all around address `#0Dxx` Can I clear the heap? Yes. How? `\g@'`. The `\h` variable is the current top of heap. Reset that value to the start address so do `\h@'`. Correct. You can subtract the last thing you stored on the heap if you know how many bytes it is. This is a very simple heap system (like Forth) . Its up to you to manage it. How many heaps are there? If you make 2 arrays they will both be on the same heap. One will start after the other one. The heap stores arrays, strings, and even function definitions. So everything gives back a location and size? Yes. Well you can work out the size used yourself. Get the value in `\h@` and save it. Now allocate an array, string or command. Subtract the old saved value from the new value of `\h@`. Normally `\h` continues to increase until you run out of memory. You can reduce it yourself any time. Its just a pointer variable. 
+
+
+What is the `\N`? The relational commands are used for branching and conditional execution. eg, `:T 3 < (`\N Less that 3!`);` . So is `\N` same as `\$`? crlf? Yes it looks like it got missed in the change. There should be no commands any more defined between `\A` and `\Z`. 
+
+
+Why is `\(`? MINT also provides the ability to perform an IF...THEN...ELSE... constructions by using `:Y 100 > \( greater than 100 )( less than or equal to 100 );`. but `\(` hangs in ver 1.1. Hmm yes another documentation fail. I simplified it. Its now `x@(true)(false)`. If you have two sets of () then the second one is for ELSE. They need to be right next to each other, no spaces. 
+
+
+Do I ask CJ to roll me a ver1.1 with bitbang? Ask him to take a look at it. It should just be a case of adding the bottom $100 to the ROM. I need to talk to him about 1.1 but it shouldn't be a big change from what he has done before. He is aware that I made some changes but I guess didn't know I had gone to version 1.1. 
+
+
+`x@(`true`)(`false`)`
 ```
 0 x!
-x@(true)(false)
+x@(`true`)(`false`)
 ```
-- so If x contains 1 it will print "true" if it is 0 it will print "false". The (space) is important. i tried, i always get false, wait, i typed it wrong, sorry. tab hangs again lol. Ok not sure why tab is faulty. That's ASCII 8. I'll look into it. Am struggling with `\i` and are these `\_` `\~` the same and how do they work? i have tried your example, am confused. the `\b` base flag. I did a ctrl-b then `\b@.` its `00001`. ctrl-b again then `\b@.` its `00000`. so i see its toggling the flag. is that right ? i think that's right? i need some same code for `\_` and `\~` pls. i did a `\_@.` and it hangs. I think I need to work more on those so both of us are clearer. I think `\~` will just break your current loop. I came up with `\_` to solve a specific problem so don't worry about it for now. the `\b` base flag. i did a ctrl-b then `\b@.` its `00001`. ctrl-b again then `...` . Correct. ques, there is still some others as well, like `\i`, the slash group... `\?`, `\d`, `\(` is dangerous. At some point I'd like to take you through a code walk through. I think you'll get something out of understanding how the execution model works. It'll also help jog my memory of some choices I made. I need to clean up a bit obviously. nice, yes pls. yep. Ans- `\i` is useful, It gives you the counter of your current loop. oh loop counter variable, i tried but failed to make it work, it would slow the loop. Ans- try `100(\i@.)`. ah!. or `100(\i@. 10(\i@.))` You can see that `\i` is referring to two different counters here. The inner loop has a different counter to the outer loop. yes i see. but why count a loop ? have <>= already. `\i` is a convenience, saves you from creating another variable to count. ok. Also you can write to it and change the number of loops. So if you kept setting it to 0 it would loop forever. Let me give you a quick internal idea of loops. yes pls! ok see `10()`. When you enter the loop `(` it pushes it's current address (the address of the MINT instruction pointer) on to a special stack. It also pushes the current top of data stack on the special stack. It also pushes the value of the counter variable 0 on the special stack. This stack is only used internally for tracking loops. When your instruction pointer (IP) gets to the end of the loop `)`, it looks at the value of the counter variable and compares it to the number of loops it also stored on the special stack (the limit). If the counter variable is less than the loop limit, it gets the value of the start of the stack and sets IP with it. It also increases the loop counter by one. If it's at `)` and the counter variable equals the loop limit then it pops the 3 values from the special stack and continues normally. So you can see the counter variable is built into the way the loops work but it's also available for the programmer to manipulate. wow! Also `\i` is not really a variable, it's a function that returns the value of the current loops counter variable
-You sent. useful! these are the basis of the \group to break out counters flags etc? Yes. This is drawn heavily from Forth but the loops are slightly simpler to use. Forth has like 3 different loop types. This one is like a DO loop but you have to always count up from 0. 
-
-- so `\_` `\~` is useless ? I'll check but I think `\~` used to be called `\B` and is useful for leaving a loop early. ques - just count out loop early to leave, why was `\j` outer loop counter variable removed ? True, but I think it will skip everything after it inside the loop so it saves you from needing to put an if statement around the rest. I agree that it might not be that useful. Its most like the break command in C loops. ques- outside not control inside; ah is see. And `\j` was removed to save space in the ROM, no other reason. You can easily write your own J in MINT ie
-`:J \i 6 + ;`. ok. Based on the description I gave earlier you can see that the address of the outer counter variable is 6 bytes (3 words) higher than the current counter variable. They are stored on a special stack (called the loop stack) which always grows down in memory. Yes, and you can see that the outer outer counter is + 12 bytes (see .lst). MINT is really just a kind of assembly language for an imaginary machine. Let's do a zoom session and we can go over the whole listing. 
-
-### Video
-- Detailed Explanation of Z80 MINT, https://youtube.com/watch?v=m66y6C54Cds&feature=share
+So If x contains 1 it will print "true" if it is 0 it will print "false". 
 
 
+The `\i` and these `\_` `\~` how do they work? I think `\~` will just break your current loop. I came up with `\_` to solve a specific problem so don't worry about it for now. the `\b` base flag. I did a ctrl-b then `\b@.` its `00001`. ctrl-b again then `...` . That's correct. There is still some others as well, like `\i`, the slash group... `\?`, `\d`, `\(` is dangerous. At some point I'd like to take you through a code walk through. I think you'll get something out of understanding how the execution model works. It'll also help jog my memory of some choices I made. I need to clean up a bit obviously. The `\i` is useful, it gives you the counter of your current loop. eg `100(\i@.)` or `100(\i@. 10(\i@.))` . You can see that `\i` is referring to two different counters there. The inner loop has a different counter to the outer loop. But why count a loop? We have `<>=` already. `\i` is a convenience, saves you from creating another variable to count. Also you can write to it and change the number of loops. So if you kept setting it to 0 it would loop forever. Let me give you a quick internal idea of loops. Now `10()`. When you enter the loop `(` it pushes it's current address (the address of the MINT instruction pointer) on to a special stack. It also pushes the current top of data stack on the special stack. It also pushes the value of the counter variable 0 on the special stack. This stack is only used internally for tracking loops. When your instruction pointer (IP) gets to the end of the loop `)`, it looks at the value of the counter variable and compares it to the number of loops it also stored on the special stack (the limit). If the counter variable is less than the loop limit, it gets the value of the start of the stack and sets IP with it. It also increases the loop counter by one. If it's at `)` and the counter variable equals the loop limit then it pops the 3 values from the special stack and continues normally. So you can see the counter variable is built into the way the loops work but it's also available for the programmer to manipulate. Also `\i` is not really a variable, it's a function that returns the value of the current loops counter variable. So the basis of the \group is to break out counters flags etc. This is drawn heavily from Forth but the loops are slightly simpler to use. Forth has like 3 different loop types. This one is like a DO loop but you have to always count up from 0. 
 
-- i got ver 1.0 and 1.1 running boot from ROM with bitbang on tec1d. 
-- am Minting PWM, the ```?``` takes the ASCII of input, is there a quick way to input the actual number of that code , like 1 is 49, so how to shortcut it to 1, or do i have to write a routine? you want to input a number? You'll need a routine. coding for pwm, making delay toggle io. then scaling the delay. Numbers are #30 to #39 in ASCII , So is a single digit ok? Yes for now, rather 1-255. `? #30 -` 
-- what is the subtract for? so input the byte take off 1 result in actual number, So if you hit 7 on the keyboard, ? Will put #37 on the stack. so i need to convert the ASCII code to base 10 number? Yes. Subtract the ASCII for '0' gives you the number value, `0 is 48` #30. Use hex it's easier to understand. But yes you can subtract 48 or #30. Same thing. My aim is to make a pulse width ratio, 1-9, 2-8, 3-7...pulse. You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key. so if i use 1 digit then its only 1-10 steps? what if go 255 steps incements?
-So a better routine takes more than one char. howto? And stops at the first non number. Its a bit more work. so i have to add the ASCII and subtract a larger number? You need a variable to store the total number, You multiply the total by 10 and add the new digit. so like this `? #30 - 10 * a!`  
-pseudo code... 
+So `\_` `\~` useless? I think `\~` used to be called `\B` and is useful for leaving a loop early. Why was `\j` outer loop counter variable removed? I think it will skip everything after it inside the loop so it saves you from needing to put an if statement around the rest. I agree that it might not be that useful. Its most like the break command in C loops. And `\j` was removed to save space in the ROM, no other reason. You can easily write your own J in MINT ie `:J \i 6 + ;`. Based on the description I gave earlier you can see that the address of the outer counter variable is 6 bytes (3 words) higher than the current counter variable. They are stored on a special stack (called the loop stack) which always grows down in memory. And you can see that the outer outer counter is + 12 bytes (see .lst). MINT is really just a kind of assembly language for an imaginary machine. Let's do a zoom session and we can go over the whole listing. https://youtube.com/watch?v=m66y6C54Cds&feature=share
+
+
+I got ver 1.0 and 1.1 running boot from ROM with bitbang on my tec1d. Am writing a routine to do simple PWM (pulse width modulation to control a servo motor), Id like to use `?` to get a number rather than the ASCII of input, is there a quick way to input the actual number of that code, like 1 is 49, so how to shortcut it to 1, or do I have to write a routine? You'll need a routine. Numbers are #30 to #39 in ASCII , So is a single digit ok? Yes for now, rather 1-255. use `? #30 -` The subtract is so the input byte has 30 taken off leaving 1 the result thus the actual number. So if you hit 7 on the keyboard, ? Will put #37 on the stack etc. So I need to convert the ASCII code to base 10 number? Yes. Subtract the ASCII for '0' gives you the number value, `0 is 48` #30. Use hex it's easier to understand. But yes you can subtract 48 or #30. Same thing. You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key. So a better routine takes more than one char. And stops at the first non number. Its a bit more work. You need a variable to store the total number, You multiply the total by 10 and add the new digit. so like this `? #30 - 10 * a!`.  
 ```
+\\ pseudo code
 Total = 0
 Input '1'
 Total = total * 10 + ('1'-#30)
 ```
 
-```
+\\ actual
 a @ 10 * ? #30 - + a !
 ```
 
-It needs to be in a loop
-You sent
-soo for 255 3 loops
-You sent
-2 5 5
-John
-John Hardy
-I think we discussed the problem before. We could add numeric input to the language. It currently isn't a primitive
-You sent
-just needs a routine. so it could ne a built in  MINT script
-John
-Sure
-John
-John Hardy
-One more idea is to input as hex digits
-You sent
-that would save code effort as its a feq task
-You sent
-but i like the challenge
-John
-John Hardy
-I think it would be a good learning exercise.
-You sent
-add to the tutorials
-John
-Its a medium level programming task. Not hard but not easy
-John
-John Hardy
-Agreed
-You sent
-i have approached MINT like a pocket calculator and its not, it really is low level
-John
-John Hardy
-Yes it's a kind of imaginary machine code
-You sent
-ok ill have a crack at the code, am sure will fail . ill try and make it for 0-255 or 0-FFFF
-John
-John Hardy
-Yes break it up into several commands. Don't try to do it all in a long command
-You sent
-You sent
-You sent
-love this stuff!!!
-John
-John Hardy
-Each one can be tested separately
-You sent
-indeed another gem
-John
-John Hardy
-I will help but you'll learn a lot just trying
-You sent
-concatenate
-You sent
-yes don't give it away just yet
-You sent
-see what a noob comes up with
-You sent
-lol
-John
-John Hardy
-I'll let you try because it would be a good tutorial
-You sent
-yep
-You sent
-ill report back 2morw
-John
-And we might discover a better pattern in the process
-John
-John Hardy
-Ok then
-You sent
-maybe
-You sent
-ill play with it now
-John
-Cool.
+It needs to be in a loop. So for 255 3 loops, thus 2 5 5. I think we discussed the problem before. We could add numeric input to the language. It currently isn't a primitive. So it could be built in a MINT script. Sure, one more idea is to input as hex digits. I think it would be a good learning exercise. Its a medium level programming task. Not hard but not easy. MINT like a pocket calculator? No it's a kind of imaginary machine code. Try and cover for 0-255 or 0-FFFF. Yes break it up into several commands. Don't try to do it all in a long command. Each one can be tested separately. I will help but you'll learn a lot just trying. I'll let you try because it would be a good tutorial. And we might discover a better pattern in the process. I suggest you start with a command or is this a numeric digit? You can use this to terminate the loop if it's not numeric. Yes we need to write something more clever to solve this common task. I tried `:A `enter num 0-255` a! a@ ` you typed`;` You need `a ?` A works on the stack. So think always about the stack. Your routine uses the stack and return to the stack. `? ` Is different because it reads the keys directly but returns the value on the stack.
+qqq
 
-I suggest you start with a command for is this a numeric digit?
 
-I mean is the char between #30 and #39
-John
-You can use this to terminate the loop
-John
-John Hardy
-If it's not numeric
-You sent
-ok
-You sent
-oh just discovered something
-You sent
-if you do ```?``` the crlf, then . you get the ASCII, but
-You sent
-if u
-You sent
-```?333<enter>``` the 333 actually goes on the stack, wow
-John
-John Hardy
-Yes the crlf should also be on the stack I think
-
-13 333
-You sent
-nope
-You sent
-oh ll check
-You sent
-yep
-You sent
-333 12
-You sent
-333 13
-John
-John Hardy
-Ok I guess that's right 😂
-You sent
-wow so dont need the code, lol shucks no chalenge MINT too good
-John
-John Hardy
-There may be some counterintuitive things
-You sent
-its not good with letters, eg 
-?e..
-John
-John Hardy
-Yes I think you need to understand what's happening with
-
-?333
-
-Its 
-
-? Followed by 333
-
-That means wait for input and then push 333
-You sent
-oh ur right, my bad
-You sent
-back to the drawinf bord
-John
-John Hardy
-Yes we need to write something more clever to solve this common task
-You sent
-ok
-You sent
-whats the command again after i push a num into say a! , is it a@.   ?
-You sent
-12 a! a@ .   result is 12 ?
-John
-John Hardy
-Yes
-You sent
-ok
-You sent
-i thought i got bad result
-John
-John Hardy
-a @ means the value "at" a
-You sent
-ok
-You sent
-why this dont work 
-:A `enter num 0-255` a! a@ ` you typed` . ; 
-You sent
-scratching
-John
-John Hardy
-Need a ?
-You sent
-```A 23``` does not give 23
-You sent
-?
-John
-John Hardy
-23 A
-You sent
-oh reverse
-You sent
-sorry
-John
-John Hardy
-A works on the stack
-You sent
-revse polish
-John
-John Hardy
-Yes
-You sent
-yep. mybad
-You sent
-this is cool
-John
-John Hardy
-Bass ackwards
-You sent
-lol
-You sent
-good pun
-John
-John Hardy
-So think always about the stack. Your routine use the stack and return to the stack
-You sent
-yes
-John
-John Hardy
-? Is different because it reads the keys directly but returns the value on the stack
-You sent
-yes . i tink is sinking in, oh bed time. thanks for chat and help!!
-John
-John Hardy
-Good night. Chat again soon
-You sent
-nite!! thanks and yes pls
-John
-John Hardy
-Any time
-Apr 8, 2022, 4:14 PM
-You sent
 am frustrated. i wrote a small program to do that /\\\\/// maze map in MINT. i was in infinite loop. reset to get out. lost the program. spent last 2 days trying to remake it. fails. 😞
 Apr 8, 2022, 6:27 PM
 John
