@@ -408,252 +408,31 @@ a @ 10 * ? #30 - + a !
 ```
 
 It needs to be in a loop. So for 255 3 loops, thus 2 5 5. I think we discussed the problem before. We could add numeric input to the language. It currently isn't a primitive. So it could be built in a MINT script. Sure, one more idea is to input as hex digits. I think it would be a good learning exercise. Its a medium level programming task. Not hard but not easy. MINT like a pocket calculator? No it's a kind of imaginary machine code. Try and cover for 0-255 or 0-FFFF. Yes break it up into several commands. Don't try to do it all in a long command. Each one can be tested separately. I will help but you'll learn a lot just trying. I'll let you try because it would be a good tutorial. And we might discover a better pattern in the process. I suggest you start with a command or is this a numeric digit? You can use this to terminate the loop if it's not numeric. Yes we need to write something more clever to solve this common task. I tried `:A `enter num 0-255` a! a@ ` you typed`;` You need `a ?` A works on the stack. So think always about the stack. Your routine uses the stack and return to the stack. `? ` Is different because it reads the keys directly but returns the value on the stack.
-qqq
 
 
-am frustrated. i wrote a small program to do that /\\\\/// maze map in MINT. i was in infinite loop. reset to get out. lost the program. spent last 2 days trying to remake it. fails. 😞
-Apr 8, 2022, 6:27 PM
-John
-John Hardy
-Volatile memory is a real problem. Unfortunately MINT crashes.
 
-The way Craig did it was the paste the text from a text editor window into terraterm (his terminal program). To make this work, there is an option to slow the pasting down to a few dozen chars per second. That way the tec-1 on bit-bang serial could keep up.
+To save programs. The way Craig did it was to paste the text from a text editor window into terraterm (his terminal program). To make this work, there is an option to slow the pasting down to a few dozen chars per second. That way the tec-1 on bit-bang serial could keep up.
 
-Talk to Craig about the settings he uses
-Apr 10, 2022, 11:46 AM
-You sent
-HI made a simple sudo random generator, a! is the seed. run once each time works, run as 10(A) fails as in it repeats same answer.
-You sent
-``` 10498                                                                           
-A                                                                             
 
-20994                                                                           
-A                                                                             
-
-09218                                                                           
-A                                                                             
-
-18434                                                                           
-A                                                                             
-
-04098                                                                           
-A                                                                             
-
-08194                                                                           
-A                                                                             
-
-16386                                                                           
-A                                                                             
-
-00002                                                                           
-10(A)                                                                         
-
-00002 00002 00002 00002 00002 00002 00002 00002 00002 00002                     
-                                                                              
-
-:A a@ " * } " a! . ;                                                            
-                                                                                
-> 10(h)                                                                       
-hhhhhhhhhh                                                                      
-10(A)                                                                         
-
-00002 00002 00002 00002 00002 00002 00002 00002 00002 00002                     
-              ~~~
-You sent
-i think this is a bug
-You sent
-i did this in emulator will try now on tec1
-Apr 10, 2022, 1:15 PM
-You sent
-I think my code is crashing the stack
-Apr 10, 2022, 5:25 PM
-John
-Pretty sure it's not a bug
-John
-10498 10(A)
-John
-John Hardy
-I'll be back later.
-You sent
-Apr 10, 2022, 10:17 PM
-John
-John Hardy
-I don't completely understand what you are doing. a needs to be initialised
-
-10498 a! 10(A)
-Apr 10, 2022, 11:02 PM
-John
-John Hardy
-100 a! 
-
-a@ "        \\ 100 100
-*               \\ 10000
-}  "             \\ 5000 5000
-a!              \\ 5000
-.                \\
-You sent
-this works.. fun!!
-You sent
+Sudo Random; this works.
+```
 :A 7 x@ * 3 + " x! 32555 > (`_`)(`|`);
 :B 10000(A);
-John
-John Hardy
-Ok so that looks good
-You sent
-now realise so many ways to do sudo random, fun
-John
-That's great!
-John
-So you've worked out what you need to do
-John
-John Hardy
-Usually it's about breaking things down into smaller and smaller pieces so you can test each piece independently
-You sent
-so true, i kept overloading the stack, lost in loops, or MINT freaked
-John
-Yes loops are a real weak point
-John
-John Hardy
-Putting the inner part of a loop inside a command (as you did with A) is a good practice.
-Wed 5:18 PM
-You sent
-HI am trying to make the spkr buzz at a freq, i can see chip select at the 138 port but nothing out of spkr. its on bit 7 so thats #100.
-You sent
 ```
-You sent
-:B #100 1\> 1000() #0 1\> 1000() ;
-:C 10000(B);
-You sent
-still scratching
-Wed 5:56 PM
-John
-John Hardy
-I'll take a look later but it looks like you're on the right path
-Wed 7:01 PM
-You sent
-Mon 8:46 PM
-You sent
-HI I know Brian had a go at deciphering it. could i request a detailed explanation of https://www.facebook.com/ken.boak/videos/235016715376763    pleaeeeeezzzeee.
-
-TEC-1 Z80 Computer Group
-Written entirely in just 9 lines of MINT code, running on a Z80A with 4800baud serial link.
-
-Have a Merry (MINTY) Christmas!
-John
-John Hardy
-No way. Sorry. Ask Ken. Its a nightmare
-John
-Unfortunately it's in old mind
-
-\E is now \,
-John
-\N is now \$
-John
-John Hardy
-Old MINT 
-You sent
-oh right yes best see his git if he has docod it
-You sent
-ill try and decode it if i can fid info
-John
-John Hardy
-Yeah. I mean he's defined each letter as a byte array. Each scan line takes a different slice. The code is not designed for readability and I've forgotten the details.
-You sent
-oh'i found banner stuff in https://github.com/monsonite/MINT-Documentation/blob/main/MINT_examples.txt
-
-GitHub - monsonite/MINT-Documentation: Markdown documentation for MINT
-John
-John Hardy
-Great.
-You sent
-ive been wanting a array example nice
-John
-John Hardy
-It would be good to rewrite in a way that made how it worked clearer
-You sent
-ill try that
-John
-John Hardy
-It looks like a good exercise.
-You sent
-Write to John Hardy
+Usually it's about breaking things down into smaller and smaller pieces so you can test each piece independently. Yes loops are a real weak point. 
+Putting the inner part of a loop inside a command (as you did with A) is a good practice. 
 
 
-xxxxxxxxxxxx
+Explanation of https://www.facebook.com/ken.boak/videos/235016715376763    
+Unfortunately it's in old MINT. `\E` is now `\,`, `\N` is now `\$`. He's defined each letter as a byte array. Each scan line takes a different slice. The code is not designed for readability and I've forgotten the details. See banner stuff https://github.com/monsonite/MINT-Documentation/blob/main/MINT_examples.txt . It would be good to rewrite it to show how it worked clearer. 
 
-Thu 4:05 PM
-You sent
-HI sorry dumb quest, how to get the absolute value of a +- num in mint considering - numbers are 2s comp? so wud i just turn -ve back to positive? is it that simple or have i missed something ?
-You sent
-so if its neg i need to detect this ? how wud i know a result was -ve after a fucntion is run
-John
-Yes
-John
-So there used to be a way to detect the sign of a number but it can be worked out a number of ways.
-John
-So if the number is -ve then negate
-John
-A negative number can be detected by looking at bit 15 of a 16 bit number.
-John
-John Hardy
-Negative numbers always set this bit to 1
-You sent
-b15....b0
-You sent
-msb
-You sent
-is 1
-John
-John Hardy
-Yes
-You sent
-ok!!
-John
-Most significant bit is 1
-John
-#8000 & 0=0=
-John
-Might work
-John
-John Hardy
-}}} }}}} might work
-You sent
-cool! thaks
-John
-John Hardy
-These are untested. There might be smarter ways
-You sent
-so #7FFF is larget +ve number then we cross over
-You sent
-ill use it.
-John
-Yes correct
-John
-Yes you can just compare.
-John
-John Hardy
-#7FFF>
-You sent
-ok
-You sent
-found a good approx for sin
-You sent
-x (1 - abs(x))
-You sent
-sine
-John
-Right, interesting. Not sure where I've heard of that one but there are several approximation hacks around like that
-John
-John Hardy
-Whether*
-You sent
-true
-You sent
-ran it thru 200 points on x got this
-You sent
-You sent
-i like it
-You sent
+
+How to get the absolute value of a +- number in MINT considering `-` numbers are 2s compliment? So there used to be a way to detect the sign of a number but it can be worked out a number of ways. So if the number is -ve then do a negate on it. A negative number can be detected by looking at bit 15 of a 16 bit number. Negative numbers always set this bit to 1 of the MSB (most significant bit) of b15....b0, so b15=1. `#8000 & 0=0=` or `}}} }}}}` might work. These are untested. There might be smarter ways. In the number range #7FFF is the largest +ve number then one more we cross over to negative. Yes correct. Yes you can just compare values. `#7FFF>`
+
+
+Good approx for sine; `x (1 - abs(x))` . Right, interesting. Not sure where I've heard of that one but there are several approximation hacks around like that. Ran 200 points on x got 
+![](sine1) qqq
+
 way simpler than cordic
 You sent
 anyway thanks john
