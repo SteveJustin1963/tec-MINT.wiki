@@ -396,12 +396,12 @@ So `\_` `\~` useless? I think `\~` used to be called `\B` and is useful for leav
 
 
 I got ver 1.0 and 1.1 running boot from ROM with bitbang on my tec1d. Am writing a routine to do simple PWM (pulse width modulation to control a servo motor), Id like to use `?` to get a number rather than the ASCII of input, is there a quick way to input the actual number of that code, like 1 is 49, so how to shortcut it to 1, or do I have to write a routine? You'll need a routine. Numbers are #30 to #39 in ASCII , So is a single digit ok? Yes for now, rather 1-255. use `? #30 -` The subtract is so the input byte has 30 taken off leaving 1 the result thus the actual number. So if you hit 7 on the keyboard, ? Will put #37 on the stack etc. So I need to convert the ASCII code to base 10 number? Yes. Subtract the ASCII for '0' gives you the number value, `0 is 48` #30. Use hex it's easier to understand. But yes you can subtract 48 or #30. Same thing. You need to make sure the ASCII is in the range #30 to #39 as well in case the user types an invalid key. So a better routine takes more than one char. And stops at the first non number. Its a bit more work. You need a variable to store the total number, You multiply the total by 10 and add the new digit. so like this `? #30 - 10 * a!`.  
+
 ```
 \\ pseudo code
 Total = 0
 Input '1'
 Total = total * 10 + ('1'-#30)
-```
 
 \\ actual
 a @ 10 * ? #30 - + a !
@@ -415,6 +415,7 @@ To save programs. The way Craig did it was to paste the text from a text editor 
 
 
 Sudo Random; this works.
+
 ```
 :A 7 x@ * 3 + " x! 32555 > (`_`)(`|`);
 :B 10000(A);
