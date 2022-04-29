@@ -441,4 +441,375 @@ Is S4, anygood ? https://github.com/CCurl/S4/blob/main/doc/reference.txt. Its wr
 `:X { a b -> a b + } ` Where everything before the -> is an argument declaration. Still only using single letter variable names (like mathematics). This would it what it would look like. So very simple syntax but more like C in style. No complexity in the grammar. Still postfix. `:X { a b -> a b + }` 
 The code declares a function X. It takes two arguments a and b . It adds them together and returns the sum. You would call it by 1 2 X. Similar to MINT but with named arguments. In Mint a and b are global variables. In this a and b only mean something while you are executing X. The variables a and b are like the first and second locations on the stack. It becomes much easier to see what you are doing by naming your arguments. Local variables become clearer too instead of shuffling, dup swap drop etc. And global variables are not safe for this because they are too easy to overwrite. Yes I think it will be a new language built from MINT. Don't let that concern you. I'm just thinking out loud at the moment. It may go nowhere. I'm not killing Mint, I just want it to be closer to the kind of language I would like to use. 
 
+I Accidentally press the Tab Tab key when I want the key above it and then it causes the mint 1.1 to hang do you know what’s causing that?  I have seen some other weird behaviour as well where I accidentally pressed keys and it sends it again into hang state. Tab is the same as control-I. I'm not sure if there's a macro on that key. It should be possible to turn it off, Ctrl-i should be empty. So there's something else going on. I'll try to reproduce it here first. It definitely crashes. I also did this :A \\text\; then called it from memory location, it shit itself not just black screen but spilled code guts all over the screen lol. \\ is a comment. To easily save and load programs for MINT on the microbee one can connect up a PC running a Terminal Emulator via a serial link, invoke #11#00E4\! to have character output to both the screen and serial connection & invoke #10#00E2\! to have character input from the serial connection. To revert back to normal operation invoke #01#00E4\!#01#00E2\! To save a MINT program, just do a ^L listing, highlight the text and save as a text file. Loading a MINT program is the reverse. Deeron Bonnet that's brilliant. Ok so he's setting memory locations in the Microbee which reflect the input and output. This won't work on the TEC-1. But you can load and save files using a terminal program. So the issue is different. Apparently you type any control character like ctrl-W and Mint will crash. This explains ctrl-I and TAB crashing Mint. There's a bug in the EMPTY routine. The working ones still seem to work so it's just the empty one I think. I should be able to fix that, looks like this code never worked. 
+Its supposed to detect a null pointer for unassigned control keys and then return to Mint. Instead it jumps off road random location. Yes. Its a simple one. The hard part is changing code with so little room left. I'll have something today. I think it should be fixed now. Check in asm80. You should be able to hit any control key combination like Ctrl -I or TAB without a crash
+qqq Mon 3:06 PM
+You sent
+thankyou so much!
+Mon 5:59 PM
+You sent
+cool looks fixed in asm. i try form rom later
+John
+John Hardy
+Excellent. That was definitely a bug. Need to add a test for that to check when I change anything.
+You sent
+cool
+John
+John Hardy
+It reminds me that TAB might be useful for something
+You sent
+like inserts a few spaces?
+You sent
+thats too easy
+John
+Sure that would be simple enough. Its the traditional use
+John
+John Hardy
+As in insert spaces to the next tab stop. Multiples of 8
+You sent
+ok.
+Wed 11:32 PM
+You sent
+HI
+John
+John Hardy
+Hi
+You sent
+50< i understand but there are nothing on \( in any documentation, nor <\
+John
+John Hardy
+Oh right
+You sent
+am worried bought that \(
+John
+John Hardy
+Its just ()() now
+You sent
+so 50<()()
+John
+John Hardy
+Yes that's the 1.1 way
+You sent
+ok
+John
+I guess I haven't written enough 1.1 to make me remember.
+John
+No spaces better the first () and the second ()
+John
+John Hardy
+Between*
+You sent
+yup i rmembr that
+John
+So ()() not () ()
+John
+John Hardy
+Ok
+You sent
+i think i found another error with ()()
+You sent
+still testing
+You sent
+but with that banner program, when u run the 01 detector that converts space or inverse space, so the error is if you happen to run a long loop 30(B) B for banner program, its runs away endlessly sucking numbers below the stack then hangs. i find something conrete and send it. i only found it in the new 1.1 after tha tab fix. i am trying to burn a new rom tonight
+John
+John Hardy
+Ok I am not sure it's a bug but it probably behaves differently from what Kens code expects
+
+If you can provide a simpler example that will help
+You sent
+for sure. i dont want the bug to me
+You sent
+to be me
+John
+John Hardy
+Haha
+You sent
+to easy to jump to conclsn
+John
+John Hardy
+Yes. Simplification will expose the bug. Ken wrote that code when Mint was still pretty small. There's no else with his if statements
+You sent
+true
+You sent
+ques on array
+You sent
+when i call a number out of an array, say 3 from [ 1 2 3 4 5], does the 3 get removed from the array ?
+John
+No
+John
+John Hardy
+You are just reading from an address
+You sent
+ok, if i want update the contents of the array i reference the address and index
+John
+John Hardy
+You calculate the address of the index
+You sent
+ok
+John
+John Hardy
+So to address item 2 (the third index 0,1,2) you get the address of the array and add it to the index*2 (because these are 16 bit items)
+You sent
+ok
+John
+So 1000 + 3*2
+John
+John Hardy
+1006 is the address of index 2
+You sent
+if using \[ the 81
+You sent
+then *1
+John
+John Hardy
+Yes
+You sent
+cool
+John
+John Hardy
+Its not very high level , close to doing arrays with assembly language
+You sent
+so to write a new number say 7 i do a 1006!
+John
+John Hardy
+Yes
+You sent
+cool
+John
+John Hardy
+7 1006 !
+You sent
+yes
+You sent
+i need this in tictactoe
+You sent
+lol
+You sent
+dumb
+You sent
+anyexcuse to practice
+John
+Its a good exercise for arrays
+John
+John Hardy
+Two dimensions
+You sent
+true. wonder how big final code will be. i looked in rozeta and TTT are all huge. lol
+John
+Haha I haven't really looked at game like that
+John
+You could try doing nim
+John
+John Hardy
+No array needed
+You sent
+oh yeah!
+John
+Could even print out the matches
+John
+And take user input 1, 2 or 3
+John
+John Hardy
+print matches as sticks ||||||||||||||||
+You sent
+lol
+You sent
+nice
+You sent
+with Kens banner can play with other extended ascii to draw nice stuff
+You sent
+vt100 will render it
+John
+John Hardy
+Yes emit can take any 8 bit number
+You sent
+cool. and thats it from me. thankyou for chat!! goodnite
+John
+John Hardy
+Good night
+3:53 PM
+You sent
+HI John
+You sent
+found an error per last chat, in kens banner testing for 1 or 0. its digging under the stack. :C (1)(0);
+same for :C (1) 0=(0);
+check stack ctrl P, nothing.
+=>
+
+enter 1 C
+1C
+
+1
+
+
+then run C get
+111111111111111111111111111111111111111111111111111111111111111111111111111111111111...long
+
+it digging -ve part of stack i think
+4:41 PM
+John
+Ok so if I understand correctly it's consuming stack that might not have enough items on it
+John
+:C (1)(0) 
+
+Expects a single value on the stack
+John
+:C (1)0=(0) 
+
+Expects two values on the stack
+John
+John Hardy
+So you would need to DUP the value first
+You sent
+oops yes i forgot to type “. yes its consuming more than whats on the stack
+John
+Ken never bothered to learn what I was doing with if...else so his code is a bit of a hack
+John
+John Hardy
+Ok we need a simpler example. Ignore Ken's code for now
+You sent
+its ok. it works with ur new ver. am just worried about that run away stack.
+You sent
+stack hs a pointer. maybe thats the issue?
+John
+John Hardy
+I don't understand
+You sent
+so after code ran and i repeat C with nothing on stack it outputs many 11111111
+You sent
+sorry i didn’t explain
+John
+John Hardy
+Which version of C?
+You sent
+both.
+John
+John Hardy
+:C (1)(0) ;
+
+?
+You sent
+both “()0=() and ()()
+John
+Ok we are ignoring the second example for now
+John
+Keeping it simple
+1 C 
+
+Causes a crash of 111111...
+John
+John Hardy
+Is that correct?
+You sent
+with one value i out on stack i get one answer. with nothing on stack get 11111111
+You sent
+no 1c works
+its just c
+John
+John Hardy
+You shouldn't call it with nothing on the stack
+You sent
+oh
+John
+John Hardy
+Because it expects one value
+You sent
+ok my fault
+John
+Its an IF or a loop
+John
+John Hardy
+Ok so if you don't have a value it will pull a random value from the -ve part of the stack. That's correct (and not what you want)
+You sent
+can the code be written if nothing on stack then ignore?
+You sent
+yea thats what happens
+John
+John Hardy
+No it would be too slow
+You sent
+oh ok
+You sent
+so. not a bug. thats good
+John
+John Hardy
+So the problem is that Mint uses loops for ifs this is a bad thing in my opinion but Ken decided this
+You sent
+oh
+John
+Let's think about if as a loop
+John
+1(1)
+John
+Prints 1
+John
+0(1)
+John
+The first prints 1
+John
+John Hardy
+The second prints nothing
+You sent
+y
+John
+#FFFF(1)
+
+prints 111111111111....
+John
+John Hardy
+So you must use 0 or 1 to do an IF . anything is like a loop
+You sent
+John
+#FFFF(1)(0)
+
+Will also print 111111111111....
+John
+John Hardy
+Its a bad design
+You sent
+ok
+You sent
+but its small code
+You sent
+fst
+You sent
+fast
+John
+So your job is not the feed garbage to your if, it can only be 0 or 1
+John
+If you have nothing on the stack then you will get a garbage number
+John
+Like using . When there's nothing on the stack
+John
+Try ......
+John
+. . . .
+John
+John Hardy
+You'll just get what was in memory at the stack pointer. The original Forth doesn't check the stack either. Checking is just too slow
+You sent
+ok. seems all is good then. thankyou.
+John
+No worries. Its a good example of something that needs fixing
+John
+STABLE keeps loops and ifs separate
+John
+John Hardy
+But it does a few other things differently
+You sent
+i see
+You sent
+fornow its good enough
+John
+John Hardy
+Yes I think so . When Ken writes a routine like C it is one that should always be called with an argument on the stack
+You sent
+John
+John Hardy
+In stack effect notation 
+
+( a -- )
+
+Pass one argument, it does something. The argument on the stack is consumed
+You sent
 
