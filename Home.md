@@ -458,127 +458,57 @@ HI using
 ```
 \`
 ```
-qqq does  it store just one character or a whole string?, eg to store the word "water", do i use \'water' or do each letter separate like \`w\`a\`t\`e\`r?  Just use it like printing string so \`water` this will put qqq a pointer to the new string into the stack. You can then print that string using `\.`
-You sent
-so \, shud be \. , that means i got a typo. thanks, does \`water` still load the pointer and the size ?
-John
-John Hardy
-Just the pointer not the size. The size isn't needed. Mint knows where it ends
-You sent
-ok cool
-You sent
-there is no such \,
-You sent
-is a dot \.
-John
-John Hardy
-\, is for single ASCII characters like 65 \,
-You sent
-oh
-You sent
-ok
-You sent
-in my notes i have \. as print null
-John
-John Hardy
-Maybe that's confusing and maybe they should be swapped. I don't have an opinion. These were all renamed in 1.1 so even I have trouble remembering them
-You sent
-ok
-John replied to you
-Original message:
-in my notes i have \. as print null
-John Hardy
-No it prints a null terminated string
-You sent
-ok
-John
-That means a sequence of chars ending with ascii 0
-John
-John Hardy
-Basically a C language string
-You sent
-so string+null is printed
-John
-John Hardy
-Yes
-You sent
-ok!!
-John
-John Hardy
-Its very handy because it can be as long as you like without needing a length
-You sent
-cool
-John
-John Hardy
-But to calculate the length requires some work
-You sent
-i will use it
-John
-If I had designed MINT from the beginning `` would have been the default string syntax, not printing string
-John
-\`hello`\. does the same thing as hello
-John
-John Hardy
-Except that you need to free the string memory later
-You sent
-how
-Mon 3:59 PM
-You sent
-it does not work for me
-You sent
-print
-You sent
-MINT V1.1                                                                       
-                                                                                
-\'words'                                                                      
+can I store just one character or a whole string?, eg to store the word "water", do i use 
+```
+\'water'
+```
+or do each letter separate ? like;
+```
+\`w\`a\`t\`e\`r
+```
+Just use it like printing string so 
+```
+\`water`
+``` this will put a pointer to the new string into the stack. You can then print that string using 
+```
+\.
+```
+so 
+```
+\,
+``` 
+shud be 
+```
+\.
+``` 
+that means I got a typo. Does 
+```
+\`water`
+``` 
+still load the pointer and the size ? Just the pointer not the size. The size isn't needed. Mint knows where it ends.
+```
+\,
+``` is for single ASCII characters like 65 \,
 
-                                                                                
-\.                                                                            
-
-                                                                                
-=> 03360 03344 03350                                                          
-
-                                                                                
-'''                                                                           
-
-                                                                                
-You sent
-sorry i made an error, it works
-You sent
-how to "need to free the string memory later" ?
-Mon 5:15 PM
-John
-John Hardy
-The \h variable is the top of allocated memory. Look at this value first with \h @ .
+```
+\. 
+```
+it prints a null terminated string. That means a sequence of chars ending with ascii 0, Basically a C language string, so string+null is printed. Its very handy because it can be as long as you like without needing a length. But to calculate the length requires some work. If I had designed MINT from the beginning 
+```
+``
+```
+would have been the default string syntax, not printing string, 
+```
+\`hello`\.
+```
+does the same thing as hello
+Except that you need to free the string memory later. The \h variable is the top of allocated memory. Look at this value first with 
+```
+\h @ .
+```
 Now create a string 
-
+```
 \`hello`
-
-And store that pointer somewhere 
-
-a!
-
-Look at a
-
-a@ .
-
-It has the old value of \h
-
-The current value of \h is now the old value plus the length of the new string plus null . Ie it should be equal to the value of a + 6
-
-You won't normally need to worry about freeing the string but you can by getting the address of the start the string and storing that back into \h 
-
-a @ \h !
-
-now the memory is free to be reused by something else. 
-
-Does that make sense? The value of \h points to the top of a heap that grows upwards. You can set the value of \h lower abs that frees up the memory.
-John
-John Hardy
-abs=and****
-Mon 8:14 PM
-You sent
-
-
-
+```
+And store that pointer somewhere with `a!`. Look at a `a@ .` It has the old value of `\h`. The current value of \h is now the old value plus the length of the new string plus null . I.e. it should be equal to the value of `a + 6` . You won't normally need to worry about freeing the string but you can by getting the address of the start the string and storing that back into \h with `a @ \h !`. Now the memory is free to be reused by something else. The value of `\h` points to the top of a heap that grows upwards. You can set the value of `\h` lower and that frees up the memory.
 
