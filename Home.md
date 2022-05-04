@@ -455,60 +455,87 @@ When I call a number out of an array, say 3 from [ 1 2 3 4 5], does the 3 get re
 I maybe found an error in Kens banner thats testing for 1 or 0. Its digging under the stack. `:C (1)(0);` or `:C "(1) 0=(0);`. I enter 1 C I get 1 but run C again on its own get 11111111111...etc. Ok so if I understand correctly it's consuming stack that might not have enough items on it. The `:C (1)(0);` is expecting a single value on the stack and `:C "(1) 0=(0);` expects two values on the stack. Ken never bothered to learn what I was doing with if...else so his code is a bit of a hack. Ok we need a simpler example. Ignore Ken's code for now, we are ignoring the second example for now. Keeping it simple, `1 C` causes a crash of 111111...etc. You shouldn't call it with nothing on the stack, because it expects one value, its an IF or a loop. Ok so if you don't have a value it will pull a random value from the -ve part of the stack. That's correct (and not what you want). Can the code be written if nothing on stack then ignore? No it would be too slow. So the problem is that Mint uses loops for ifs; this is a bad thing in my opinion but Ken decided this. Let's think about `if` as a loop. 1(`1`) prints 1, and 0(`1`) prints nothing. #FFFF(1) prints 111111111111....etc. So you must use 0 or 1 to do an IF . Anything is like a loop. #FFFF(1)(0) will also print 111111111111....Its a bad design. So your job is not the feed garbage to your `if`, it can only be 0 or 1. If you have nothing on the stack then you will get a garbage number. like using `.` When there's nothing on the stack. You'll just get what was in memory at the stack pointer. The original Forth doesn't check the stack either. Checking is just too slow. Its a good example of something that needs fixing. STABLE keeps loops and ifs separate. But it does a few other things differently. For now its good enough, Yes I think so. When Ken writes a routine like C it is one that should always be called with an argument on the stack. In stack effect notation `( a -- )`. Pass one argument, it does something. The argument on the stack is consumed. 
 
 HI using 
+
 ```
 \`
 ```
+
 can I store just one character or a whole string?, eg to store the word "water", do i use 
+
 ```
 \'water'
 ```
+
 or do each letter separate ? like;
+
 ```
 \`w\`a\`t\`e\`r
 ```
+
 Just use it like printing string so 
 ```
 \`water`
-``` this will put a pointer to the new string into the stack. You can then print that string using 
+``` 
+
+this will put a pointer to the new string into the stack. You can then print that string using 
+
 ```
 \.
 ```
+
 so 
+
 ```
 \,
 ``` 
+
 shud be 
+
 ```
 \.
 ``` 
+
 that means I got a typo. Does 
+
 ```
 \`water`
 ``` 
+
 still load the pointer and the size ? Just the pointer not the size. The size isn't needed. Mint knows where it ends.
+
 ```
 \,
-``` is for single ASCII characters like 65 \,
+``` 
+
+is for single ASCII characters like 65 \,
 
 ```
 \. 
 ```
 it prints a null terminated string. That means a sequence of chars ending with ascii 0, Basically a C language string, so string+null is printed. Its very handy because it can be as long as you like without needing a length. But to calculate the length requires some work. If I had designed MINT from the beginning 
+
 ```
 ``
 ```
+
 would have been the default string syntax, not printing string, 
+
 ```
 \`hello`\.
 ```
+
 does the same thing as hello
 Except that you need to free the string memory later. The \h variable is the top of allocated memory. Look at this value first with 
+
 ```
 \h @ .
 ```
+
 Now create a string 
+
 ```
 \`hello`
 ```
+
 And store that pointer somewhere with `a!`. Look at a `a@ .` It has the old value of `\h`. The current value of \h is now the old value plus the length of the new string plus null . I.e. it should be equal to the value of `a + 6` . You won't normally need to worry about freeing the string but you can by getting the address of the start the string and storing that back into \h with `a @ \h !`. Now the memory is free to be reused by something else. The value of `\h` points to the top of a heap that grows upwards. You can set the value of `\h` lower and that frees up the memory.
 
