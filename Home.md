@@ -71,6 +71,9 @@ Is it bug free? I think so, but it's not very tolerant of user errors right now 
 "My job is getting it to run on the TEC/SC so I have to learn how to program it myself, I'm not a Forth guy either so it's going to be a steep learning curve! I think Ken and John have squeezed a lot into the 2k space of the original TEC ROM. Yes, It only runs through a serial port. The whole idea is to get it to run on an old TEC-1, 2k ROM 2k RAM. Of course you need to add a serial port to the original TEC, it will support either bit bang like the SC or 6850 ACIA. Your tec-APUS board would be perfect with the maths chip and MINT can then do higher maths, it's all part of the fun!😂😉 We will have to do a mod on the TEC board to gain some IO, I will talk to CH and get his thoughts. I am about a day away from trying the APU, so don't get too excited about another rev until we get it fully working!
 
 
+
+###  Back to John...
+
 Maths question about `/`
 ```
 56000 44 / .
