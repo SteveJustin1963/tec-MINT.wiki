@@ -614,3 +614,9 @@ Probably a better thing for me to talk about right now is how are you going? Wha
 
 SJ-  really appreciate your help, John! Your answer was really useful and provided me with some valuable information. I still have a fondness for MINT, but your response has definitely given me a broader perspective. The reactive programming approach really caught my attention and sparked my curiosity.
 
+### abs in mint
+use ``0$-```
+
+neg numbers are stored as 0-x, so 0-1 =65535, if i put in a 2 comp of say 10, so use ```10_```, then stack = 65526, so to get abs, swap with a 0 then sub, the we get pos integer or the abs.
+
+
