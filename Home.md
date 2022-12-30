@@ -549,59 +549,27 @@ And store that pointer somewhere with `a!`. Look at a `a@ .` It has the old valu
 ====
 
 # 30-12-2022
- can i ask a ques on mint, for a worked example of using &  to get the absolute value. and what it means in the mint system.
-You sent
+SJ can i ask a ques on mint, for a worked example of using &  to get the absolute value. and what it means in the mint system.
 ill put this in the tec-1 fb
 
-7:16 AM
-John
-Hi Stephen. Sorry I didn't get the alert.
-John
-Just saw this now.
-John
-& means and and it works like the z80. So if you want to mask the bottom two bits from #1234 you do
+John Hi Stephen. Sorry I didn't get the alert. Just saw this now.
+```&``` means and and it works like the z80. So if you want to mask the bottom two bits from ```#1234``` you do
 ``` #1234 #3 & ```
-John
-John Hardy
 Keep in mind that in Mint 
 ```false = 0 and true = 1```
 
-John
-John Hardy
-Absolute... I can't remember right now. I don't think it's built in so you need to negate if the sign in negative. Because Mint doesn't really handle signed numbers very well there might be some issues
+## Absolute... 
+I can't remember right now. I don't think it's built in so you need to negate if the sign in negative. Because Mint doesn't really handle signed numbers very well there might be some issues. Here's a guess for now ```#1234 " #8000 & 0= (_)``` so Duplicate value mask high bit, convert to true/false ```(0=)``` . If true, then negate. Honestly I don't know if that will work. I really should have built abs in to the language. I used to have a sign operator but I guess that got thrown out to save space. 
 
-Here's a guess for now
-```
-#1234 " #8000 & 0= (_)
-```
-Duplicate value mask high bit , convert to true/false ```(0=)``` . If true, then negate
+The language will be revised soon to take feedback so if you have any thoughts please let me know. I think some of those mathematical things could be improved. We should do a zoom conversation at some point. I've got a few things to discuss with you.
 
-Honestly I don't know if that will work. I really should have built abs in to the language
+Looking at Facebook... Yes your solution is the correct. ```_``` is actually a negate operator so it's used to represent negative numbers by negating the positive number, ie ```10_``` is really ```+10``` negate. 
 
-John
-I used to have a sign operator but I guess that got thrown out to save space
+## The negate operator 
+is literally ```0$-``` in its implementation
 
-John
-The language will be revised soon to take feedback so if you have any thoughts please let me know. I think some of those mathematical things could be improved.
-
-John
-John Hardy
-Merry Christmas. We should do a zoom conversation at some point. I've got a few things to discuss with you.
-John
-
-Looking at Facebook... Yes your solution is the correct. ```_``` is actually a negate operator so it's used to represent negative numbers by negating the positive number 
-
-```ie 10_ is really +10 negate```
-
-The negate operator is literally ```0$-``` in its implementation
-
-John
-### I'm currently working on a new language for the tec-1 called Siena 
-you can see it on my GitHub repos.
-
-It is still an rpn forth like language but it will be simpler to use. It doesn't have any stack programming operators, no dup, drop, swap
-John
-It uses a single stack and has arguments like C 
+## Siena  
+I'm currently working on a new language for the tec-1 called Siena, you can see it on my GitHub repos. It is still an rpn forth like language but it will be simpler to use. It doesn't have any stack programming operators, no dup, drop, swap. It uses a single stack and has arguments like C 
 ```
 :double { $1 $1 + } def
 
@@ -609,16 +577,11 @@ It uses a single stack and has arguments like C
 
 66
 ```
-John
 You can see that variables are not restricted to a..z A..Z etc
 
-I'm still working out the control structures but it is already close to where I want it. Programming will be higher level and more powerful than Mint but the language will still be small.
-John
-John Hardy
-Also it displays 16bit decimals numbers correctly with a sign. Hex numbers remain unsigned
-John
-John Hardy
-There are several things I learned implementing Firth and Mint. In my opinion forth style languages are too hard for humans. Stack manipulation is distracting. Single stack languages like C or Pascal use a concept called stack frames to pass arguments. This means that you don't need to shuffle the stack to get arguments because they have a fixed location (accessed by $1...$9) and these are removed automatically when the function returns. The only downside is that functions now only return a single value (number or pointer)
+I'm still working out the control structures but it is already close to where I want it. Programming will be higher level and more powerful than Mint but the language will still be small. Also it displays 16bit decimals numbers correctly with a sign. Hex numbers remain unsigned. 
+
+There are several things I learned implementing Firth and Mint. In my opinion forth style languages are too hard for humans. Stack manipulation is distracting. Single stack languages like C or Pascal use a concept called stack frames to pass arguments. This means that you don't need to shuffle the stack to get arguments because they have a fixed location (accessed by ```$1...$9``) and these are removed automatically when the function returns. The only downside is that functions now only return a single value (number or pointer). 
 
 Memory operations have been simplified by adding an access mode
 ```
@@ -634,42 +597,20 @@ words [ 100 200 300 ]
 [ 100 10 300 ]
 ```
 
-bytes and words are commands to switch the mode from byte mode to word mode
-John
-```?``` returns the address of the array index based on the mode. ```@ and !``` remain the same as the forth equivalents except that they understand whether to use bytes or words.
+bytes and words are commands to switch the mode from byte mode to word mode. ```?``` returns the address of the array index based on the mode. ```@ and !``` remain the same as the forth equivalents except that they understand whether to use bytes or words.
 
-John
-John Hardy
-Right now Siena is an interpreter but I'm experimenting with whether I can make it a full forth style threaded compiler.
-John
-John Hardy
-I'm also adding a simple kind of object oriented programming to it (not implemented yet). The idea is to enable easier programming of hardware. The programmer doesn't think in terms of commands (this is called imperative programming) but in terms of streams of events which can then be filtered and transformed.
+## Imperative  vs Streams 
+Right now Siena is an interpreter but I'm experimenting with whether I can make it a full forth style threaded compiler. I'm also adding a simple kind of object oriented programming to it (not implemented yet). The idea is to enable easier programming of hardware. The programmer doesn't think in terms of commands (this is called imperative programming) but in terms of streams of events which can then be filtered and transformed.
 
-John
-John Hardy
-The programmer connects to a stream of keypresses or interrupts or whatever. Filters for the events it cares about, translates those events into something else and then pushes them to an output peripheral.
+The programmer connects to a stream of keypresses or interrupts or whatever. Filters for the events it cares about, translates those events into something else and then pushes them to an output peripheral. The thing about streams is that you write code using small functions. Your code does not make much use of if..then or loops. A program is a stream which gets subscribed to a source or attached to a sink. A stream can be pushed or pulled depending on whether the source originates events (interrupts, keypresses) or is driven by something else (polled).
 
-The thing about streams is that you write code using small functions. Your code does not make much use of if..then or loops. A program is a stream which gets subscribed to a source or attached to a sink. A stream can be pushed or pulled depending on whether the source originates events (interrupts, keypresses) or is driven by something else (polled).
+Anyway my thinking is that a programming language for the tec-1 should be more about ```reacting to hardware```. Streams are more like digital logic which has a flow running through it. Digital logic is really a type of functional programming where gates are like functions. I think this enables a more mathematical approach to programming.
 
-John
-John Hardy
-Anyway my thinking is that a programming language for the tec-1 should be more about reacting to hardware. Streams are more like digital logic which has a flow running through it. Digital logic is really a type of functional programming where gates are like functions. I think this enables a more mathematical approach to programming.
-
-John
-John Hardy
+## reactive functional programming 
 Note I didn't invent this, there is already a field of programming called reactive functional programming which is what is motivating this work.
+Anyway I just thought I'd tell you about this because you are the only one who uses Mint. I will continue to improve Mint as well. Ken Boak wants to write a version of Mint in C for implementation on other CPUs. Siena though has been occupying most of my thinking lately. Personally I think this will be a far more useful language once I complete the more ambitious reactive stuff. Even now though I think it's a pretty nice language
 
-John
-John Hardy
-Anyway I just thought I'd tell you about this because you are the only one who uses Mint. I will continue to improve Mint as well. Ken Boak wants to write a version of Mint in C for implementation on other CPUs.
-
-Siena though has been occupying most of my thinking lately. Personally I think this will be a far more useful language once I complete the more ambitious reactive stuff. Even now though I think it's a pretty nice language
-
-John
-John Hardy
 Probably a better thing for me to talk about right now is how are you going? What are you working on and can I help you? MINT I know is challenging to write with but i believe it could be improved. Let me know if there's anything you need
 
-2:52 PM
-You sent
-I really appreciate your help, John! Your answer was really useful and provided me with some valuable information. I still have a fondness for MINT, but your response has definitely given me a broader perspective. The reactive programming approach really caught my attention and sparked my curiosity.
+SJ-  really appreciate your help, John! Your answer was really useful and provided me with some valuable information. I still have a fondness for MINT, but your response has definitely given me a broader perspective. The reactive programming approach really caught my attention and sparked my curiosity.
 
