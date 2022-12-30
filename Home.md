@@ -547,115 +547,45 @@ And store that pointer somewhere with `a!`. Look at a `a@ .` It has the old valu
 
 
 ====
+# 30-12-2022
+
+## To get the absolute value 
+of a number in the MINT system using the "&" operator, you can follow these steps:
+
+First, determine if the number is negative by using the "&" operator to mask the high bit, which represents the sign of the number. For example, to check if #1234 is negative, you would do the following:
+#1234 & #8000
+
+If the high bit is 1, then the number is negative and you need to negate it to get the absolute value. To do this, you can use the "0=" operator to convert the masked high bit to a boolean value (true or false), and then use the "-" operator to negate the number. For example:
+#1234 & #8000 0= (_)
+
+This will check if the high bit of #1234 is 1, which represents a negative number. If it is, then the boolean value will be true and the absolute value will be negated. If it is not, then the boolean value will be false and the absolute value will remain the same.
 
 
-## 30-12-2022
+## To get the absolute value 
+of #1234 in the MINT system, you can do the following:
 
-or a worked example of using &  to get the absolute value. and what it means in the mint system.
-You sent
-ill put this in the tec-1 fb
-7:16 AM
-John
-Hi Stephen. Sorry I didn't get the alert.
-John
-Just saw this now.
-John
-& means and and it works like the z80. So if you want to mask the bottom two bits from #1234 you do
+Check if the number is negative by using the "&" operator to mask the high bit, which represents the sign of the number. If the high bit is 1, then the number is negative.
 
-#1234 #3 &
-John
-John Hardy
-Keep in mind that in Mint 
-false = 0 and true = 1
-John
-John Hardy
-Absolute... I can't remember right now. I don't think it's built in so you need to negate if the sign in negative. Because Mint doesn't really handle signed numbers very well there might be some issues
+If the number is negative, negate it by using the "0=" operator to convert it to a boolean value (true or false) and then using the "-" operator to negate it.
 
-Here's a guess for now
+For example, to get the absolute value of #1234, you can do the following:
 
-#1234 " #8000 & 0= (_)
+#1234 & #8000 0= (_)
 
-Duplicate value mask high bit , convert to true/false (0=) . If true, then negate
+This will check if the high bit of #1234 is 1, which represents a negative number. If it is, then the boolean value will be true and the absolute value will be negated. If it is not, then the boolean value will be false and the absolute value will remain the same.
+ 
 
-Honestly I don't know if that will work. I really should have built abs in to the language
-John
-I used to have a sign operator but I guess that got thrown out to save space
-John
-The language will be revised soon to take feedback so if you have any thoughts please let me know. I think some of those mathematical things could be improved.
-John
-John Hardy
-Merry Christmas. We should do a zoom conversation at some point. I've got a few things to discuss with you.
-John
-Looking at Facebook... Yes your solution is the correct. _ is actually a negate operator so it's used to represent negative numbers by negating the positive number 
+## In two's complement representation, 
+negative numbers are stored as the two's complement of their positive counterparts. For example, if we take the two's complement of 1, we get 0-1, which is equal to 65535 in decimal. If we want to find the absolute value of a negative number represented in two's complement, we can do so by swapping the bits and adding 1. For example, if we have a two's complement representation of 10_, which is 65526 in decimal, we can find its absolute value by swapping the bits and adding 1. This would give us a positive integer of 10, which is the absolute value of -10.
 
-ie 10_ is really +10 negate
+In computer systems, negative numbers are represented using two's complement representation. This means that a negative number is represented as the two's complement of its positive counterpart. For example, the two's complement of 1 is 0-1, which is equal to 65535 in decimal.
 
-The negate operator is literally 0$- in its implementation
-John
-I'm currently working on a new language for the tec-1 called Siena you can see it on my GitHub repos.
+If we have a two's complement representation of a negative number, such as 10_, which is 65526 in decimal, we can find the absolute value of that number by swapping the bits and adding 1. This gives us a positive integer representation of the absolute value of the original negative number. In this case, the absolute value of -10 is 10. To find the absolute value, we can swap the bits of the two's complement representation (which gives us 0101_, or 21 in decimal) and then add 1 (which gives us 22, or 10 in decimal).
 
-It is still an rpn forth like language but it will be simpler to use. It doesn't have any stack programming operators, no dup, drop, swap
-John
-It uses a single stack and has arguments like C 
+## or short cut
+```
+use 0$-
+```
+neg numbers are stored as 0-x , so 0-1 =65535, then if i put in a 2 comp of say 10, or this 10_, then stack = 65526, so to get the abs, just swap 
+with a 0 then sub, =pos integer= abs.
 
-:double { $1 $1 + } def
-
-33 double
-
-66
-John
-You can see that variables are not restricted to a..z A..Z etc
-
-I'm still working out the control structures but it is already close to where I want it. Programming will be higher level and more powerful than Mint but the language will still be small.
-John
-John Hardy
-Also it displays 16bit decimals numbers correctly with a sign. Hex numbers remain unsigned
-John
-John Hardy
-There are several things I learned implementing Firth and Mint. In my opinion forth style languages are too hard for humans. Stack manipulation is distracting. Single stack languages like C or Pascal use a concept called stack frames to pass arguments. This means that you don't need to shuffle the stack to get arguments because they have a fixed location (accessed by $1...$9) and these are removed automatically when the function returns. The only downside is that functions now only return a single value (number or pointer)
-
-Memory operations have been simplified by adding an access mode
-
-bytes [ 1 2 3 ] 
-1 ? 10 !
-
-[ 1 10 3 ]
-
-
-words [ 100 200 300 ] 
-1 ? 10 !
-
-[ 100 10 300 ]
-
-
-bytes and words are commands to switch the mode from byte mode to word mode
-John
-? returns the address of the array index based on the mode. @ and ! remain the same as the forth equivalents except that they understand whether to use bytes or words.
-John
-John Hardy
-Right now Siena is an interpreter but I'm experimenting with whether I can make it a full forth style threaded compiler.
-John
-John Hardy
-I'm also adding a simple kind of object oriented programming to it (not implemented yet). The idea is to enable easier programming of hardware. The programmer doesn't think in terms of commands (this is called imperative programming) but in terms of streams of events which can then be filtered and transformed.
-John
-John Hardy
-The programmer connects to a stream of keypresses or interrupts or whatever. Filters for the events it cares about, translates those events into something else and then pushes them to an output peripheral.
-
-The thing about streams is that you write code using small functions. Your code does not make much use of if..then or loops. A program is a stream which gets subscribed to a source or attached to a sink. A stream can be pushed or pulled depending on whether the source originates events (interrupts, keypresses) or is driven by something else (polled).
-John
-John Hardy
-Anyway my thinking is that a programming language for the tec-1 should be more about reacting to hardware. Streams are more like digital logic which has a flow running through it. Digital logic is really a type of functional programming where gates are like functions. I think this enables a more mathematical approach to programming.
-John
-John Hardy
-Note I didn't invent this, there is already a field of programming called reactive functional programming which is what is motivating this work.
-John
-John Hardy
-Anyway I just thought I'd tell you about this because you are the only one who uses Mint. I will continue to improve Mint as well. Ken Boak wants to write a version of Mint in C for implementation on other CPUs.
-
-Siena though has been occupying most of my thinking lately. Personally I think this will be a far more useful language once I complete the more ambitious reactive stuff. Even now though I think it's a pretty nice language
-John
-John Hardy
-Probably a better thing for me to talk about right now is how are you going? What are you working on and can I help you? MINT I know is challenging to write with but i believe it could be improved. Let me know if there's anything you need
-2:52 PM
-You sent
-I really appreciate your help, John! Your answer was really useful and provided me with some valuable information. I still have a fondness for MINT, but your response has definitely given me a broader perspective. The reactive programming approach really caught my attention and sparked my curiosity.
