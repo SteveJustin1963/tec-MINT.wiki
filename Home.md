@@ -569,6 +569,7 @@ Looking at Facebook... Yes your solution is the correct. ```_``` is actually a n
 is literally ```0$-``` in its implementation
 
 ## Siena  
+
 I'm currently working on a new language for the tec-1 called Siena, you can see it on my GitHub repos. It is still an rpn forth like language but it will be simpler to use. It doesn't have any stack programming operators, no dup, drop, swap. It uses a single stack and has arguments like C 
 ```
 :double { $1 $1 + } def
@@ -599,7 +600,10 @@ words [ 100 200 300 ]
 
 bytes and words are commands to switch the mode from byte mode to word mode. ```?``` returns the address of the array index based on the mode. ```@ and !``` remain the same as the forth equivalents except that they understand whether to use bytes or words.
 
-## Imperative  vs Streams 
+SJ notes https://github.com/SteveJustin1963/tec-Siena
+
+
+## Imperative vs Streams 
 Right now Siena is an interpreter but I'm experimenting with whether I can make it a full forth style threaded compiler. I'm also adding a simple kind of object oriented programming to it (not implemented yet). The idea is to enable easier programming of hardware. The programmer doesn't think in terms of commands (this is called imperative programming) but in terms of streams of events which can then be filtered and transformed.
 
 The programmer connects to a stream of keypresses or interrupts or whatever. Filters for the events it cares about, translates those events into something else and then pushes them to an output peripheral. The thing about streams is that you write code using small functions. Your code does not make much use of if..then or loops. A program is a stream which gets subscribed to a source or attached to a sink. A stream can be pushed or pulled depending on whether the source originates events (interrupts, keypresses) or is driven by something else (polled).
@@ -615,8 +619,8 @@ Probably a better thing for me to talk about right now is how are you going? Wha
 SJ-  really appreciate your help, John! Your answer was really useful and provided me with some valuable information. I still have a fondness for MINT, but your response has definitely given me a broader perspective. The reactive programming approach really caught my attention and sparked my curiosity.
 
 ### abs in mint
-use ``0$-```
+use ```0$-```  . neg numbers are stored as 0-x, so 0-1 =65535, if i put in a 2 comp of say 10, so use ```10_```, then stack = 65526, so to get abs, swap with a 0 then sub, the we get pos integer or the abs.
 
-neg numbers are stored as 0-x, so 0-1 =65535, if i put in a 2 comp of say 10, so use ```10_```, then stack = 65526, so to get abs, swap with a 0 then sub, the we get pos integer or the abs.
+---
 
 
