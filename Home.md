@@ -652,8 +652,8 @@ true
 
 1(`will execute`)(`will not execute`)
 
-## Nesting is a requirement! full operational. 
-
+## Nesting 
+is a requirement! its fully operational and working in MINY. 
 The control structures are a bit quirky in Mint but they work.
 
 ## when coding i found it easy to write ```.s```
