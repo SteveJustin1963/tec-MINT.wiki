@@ -623,4 +623,42 @@ use ```0$-```  . neg numbers are stored as 0-x, so 0-1 =65535, if i put in a 2 c
 
 ---
 
+## if-then-else construct 
+in many programming languages. It works like this:
 
+```if condition then
+    execute this code
+else
+    execute this code instead
+```
+The condition is a boolean expression that is evaluated as either true or false. If the condition is true, then the code in the then block is executed. If the condition is false, then the code in the else block is executed.
+
+```
+0(will not execute)
+
+1(will execute)
+
+0(wont)(will)
+
+1(will)(wont)
+```
+
+The point is that if a set of parentheses use in a loop or an IF is IMMEDIATELY followed by another set of parentheses then the second one will act as a ELSE. It's a bit quirky but it works
+
+3<2(true)(false)
+true
+
+0(`will not execute`)(`will execute`) 
+
+1(`will execute`)(`will not execute`)
+
+## Nesting is a requirement! full operational. 
+
+The control structures are a bit quirky in Mint but they work.
+
+## when coding i found it easy to write ```.s```
+to remind me where that invisible stack pulls in. then dump them out when done.
+Yeah you really need to watch the stack closely with every operation.
+Try to keep your definitions short and only use one two (or sometimes three arguments) to keep things sane.
+
+=======
