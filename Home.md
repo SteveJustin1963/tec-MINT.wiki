@@ -661,4 +661,12 @@ to remind me where that invisible stack pulls in. then dump them out when done.
 Yeah you really need to watch the stack closely with every operation.
 Try to keep your definitions short and only use one two (or sometimes three arguments) to keep things sane.
 
-=======
+## Array support 
+is very basic. For arrays of 16 bit numbers you need multiply the index by 2 and to add it to the address of the array
+```[ 1 2 3 ] a !```
+Stores address of start of array in variable a
+```a 1 2* + @ .``` Or ```a 1 {+ @ .``` Prints 2 
+```100 a 2 2* + !``` Or ```100 a 2{+ !``` Stores 100 in the last location ```i.e. [ 1 2 100 ]```
+
+===
+
