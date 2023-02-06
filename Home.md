@@ -1,6 +1,6 @@
 ## PL-230 USB to Serial Bridge Controller
 
-![image](https://user-images.githubusercontent.com/58069246/216930895-23e05d7c-3ad4-4bad-9c3e-7a89f832d343.png)
+![image](https://user-images.githubusercontent.com/58069246/216931385-7c14f5cc-74fb-42ab-b946-4547bc9eb3cd.png)
 
 ![image](https://user-images.githubusercontent.com/58069246/216930695-dfb40fdd-ad66-4d15-afe1-1513aa5bae69.png)
 
