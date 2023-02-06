@@ -6,7 +6,8 @@
 
 ![image](https://user-images.githubusercontent.com/58069246/216931261-58043ea1-3b5d-452d-ad19-9cbc28868098.png)
 
-https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41
+- https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41
+- https://www.prolific.com.tw/US/index.aspx
 
 
 
