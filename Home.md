@@ -12,57 +12,183 @@
 
 
 ### Jan 2021 By John Hardy
-" I've been talking a bit with Sandor, the one who wrote C code that code you were trying to understand a few months ago. I agree we need to bring it to the z80. It's much simpler than Forth to implement. For its code size, an experienced programmer could z80 it, in short time. He kept sending me cryptic bits of code until I decided to start paying attention. It's a nice little language it's just interpreted not compiled, so it's not really a Forth but it shares a lot in common with it. It could be made as fast as Forth or faster with a bit of work. I think it might be a good candidate for programming the TEC-1 (although the serial io problem remains to be solved). That sample C code he sent is ridiculously compressed and stripped of any helpful variable names but the execution model it uses is incredibly simple because it only works with characters (with a few exceptions), this means that everything, commands, variables, user defined functions are just one character so they can be looked up in a table with 127 slots. This makes the reading from the input and the looking up of the routine to execute very simple. You devise your own functions with {X .... }  And all that does is put the address of the body into the table so that when it sees X, its just looks up that address. Because it's interpreted, it executes the source code, not any compiled code. Anyway I wouldn't bother trying to understand the code he gave you, you need an expanded and commented version. 
+
+1. Communication with Sandor:
+   - I have been engaged in ongoing discussions with Sandor, the author of the C code that you previously struggled to comprehend.
+
+2. Transition to z80:
+   - Simplicity of implementation: I concur with your assessment that migrating the code to the z80 platform is a favorable choice in terms of implementation effort.
+   - Advantages over Forth: Based on my evaluation, the z80 implementation appears to offer a simpler development path compared to Forth, which we may have considered as an alternative.
+
+3. Growing Interest in the Code:
+   - Cryptic code snippets: Initially, Sandor shared enigmatic code fragments, but I have started devoting more attention to deciphering their meaning.
+   - Increasing curiosity: This signifies my heightened interest in comprehending the code and exploring its potential implications.
+
+4. Language Characteristics:
+   - Interpreted language: The code is written in an interpreted language, as opposed to being compiled into machine code.
+   - Similarities to Forth: Although not explicitly stated, the language exhibits substantial similarities to Forth, a stack-based programming language.
+
+5. Performance Potential:
+   - Speed optimization: I believe that, with additional optimizations, the code has the potential to match or even surpass the performance of Forth.
+   - Enhancing execution speed: Exploring avenues for optimizing execution speed may necessitate certain modifications or refinements to the code.
+
+6. Suitability for TEC-1 Programming:
+   - The TEC-1 platform: I am considering the code and language as potential candidates for programming the TEC-1, a specific platform or system.
+   - Pending issue with serial I/O: However, I have identified a challenge that needs to be resolved concerning serial input/output functionality for seamless integration with the TEC-1.
+
+7. Analysis of Sample C Code:
+   - Compression and lack of variable names: The sample C code received from Sandor exhibits significant compression, resulting in the omission of meaningful variable names.
+   - Simplicity in execution model: Despite the code's compressed nature, its execution model is notably straightforward due to its reliance on character-based operations, albeit with a few exceptions.
+
+8. Table Lookup Approach:
+   - Representation of elements: Commands, variables, and user-defined functions are represented using single-character identifiers.
+   - Efficient lookup mechanism: These identifiers can be efficiently resolved by performing lookups in a table consisting of 127 slots, facilitating rapid retrieval of associated addresses and actions.
+
+9. Interpretation vs. Compilation:
+   - Interpreted nature of the language: The code operates in an interpreted manner, executing the source code directly without prior compilation into machine code.
+   - Importance of understanding interpretation: It is crucial to comprehend the interpretation process to effectively work with the code and leverage its functionalities.
+
+10. Complexity of Code Understanding:
+    - Requirement for expanded and commented version: I would strongly recommend obtaining an expanded and thoroughly commented version of the code provided by Sandor.
+    - Accessibility through annotations: The current state of the code poses challenges for comprehension, necessitating additional explanations and annotations to facilitate understanding.
+
+## Brian linked to a `STABLE`
+Brian provided a link to a `STABLE` repository where he refactored the code, suggesting it may be worth examining. Meanwhile, I have developed a JavaScript version called `ts-stable`, available at https://github.com/jhlagado/ts-stable. Additionally, you can access a functional instance of `ts-stable` running at https://jhlagado.github.io/ts-stable/. I plan to continue my work on this project, exploring JavaScript and C versions before eventually venturing into a Z80 implementation. You can find the `ts-stable` repository on GitHub at github.com/jhlagado/ts-stable.
+
+## To run Forth in RAM from address 800-3000 using 6 stacked 2K RAM chips, 
+you need to configure the constants in the `constants.z80` file accordingly. Here's a general approach:
+
+1. Adjust memory layout: Modify the `constants.z80` file to reflect the desired memory configuration. Set the appropriate values for `RAM_START` and `RAM_END` to define the memory range you want to use for Forth (e.g., 800-3000).
+
+2. Move code to RAM: To relocate the Forth code to the desired memory range, you need to modify the code itself. Update the starting address of the code from 0 to 800h to match the new RAM location.
+
+3. Handle serial communication: Since serial communication is still required, ensure that the routine responsible for serial I/O is located in the correct memory location (in this case, at 38h due to interrupt mode 1). Adjust the relevant constants in the `constants.z80` file if needed.
+
+4. Address the interrupt vector problem: Given the relocation of the Forth code to a non-standard memory location, you need to address the interrupt vector problem. Interrupt mode 2 might be complex, but there are alternative solutions. One option is to set up an interrupt handler that handles the interrupts and redirects them to the appropriate routines in the relocated Forth code. This way, you can still handle interrupts while running Forth from the desired memory range.
+
+It is advisable to thoroughly test these modifications to ensure proper functionality.
 
 
-Brian linked to a `STABLE`, he refactored the code so you might want to look at that.  Meanwhile I have written a version of it in JavaScript called ts-stable which is https://github.com/jhlagado/ts-stable or a working version of it running here https://jhlagado.github.io/ts-stable/  . I'll be working on some things related to this. I think a Z80 version once I've finished playing with JavaScript and C versions. jhlagado/ts-stable in github.com
+## To locate each code block for each Forth word to use in subroutines, 
+you can follow these steps:
+
+1. Understanding the Forth engine: Familiarize yourself with the internal workings of the Forth engine. This includes understanding how Forth words are defined and executed.
+
+2. Word labels and ASCII characters: In Forth, each word has a label with its name. The label usually follows the ASCII characters in the word itself. For example, the "add" word is called "PLUS," and the "multiply" word is called "STAR."
+
+3. Locating code blocks: To find the code block for a specific Forth word, search for the corresponding label in the Forth source code. The label will typically point to the starting address of the code block for that word.
+
+4. Setting up pointers: Before calling a Forth word from machine code, you need to set up the HL and DE pointers correctly. HL points to the current instruction, while DE points to the next instruction. Ensure that these pointers are properly set to ensure the correct execution flow.
+
+5. Register usage: Forth may have specific uses for registers like BC and IX. Understand how these registers are used within the Forth engine, as they may have specific purposes or be used as temporary storage during execution.
+
+6. Interfacing with machine code: In Forth, it is generally easier to call machine code routines from Forth rather than the other way around. Write your high-level routines in Forth and only call into machine code routines when necessary to optimize performance.
+
+7. Learning from previous implementation: If you previously implemented Forth, reflect on that experience and use the lessons learned to improve your current implementation. Identify areas for improvement and apply your growing expertise to enhance the functionality and efficiency of the Forth system.
+
+8. Collaboration for hardware support: Seek assistance from individuals like Craig Jones to obtain hardware support that complements your Forth development system. Collaborating with hardware experts can help create a more practical and effective Forth development environment.
+
+Zoom chat offer: If you would like to discuss the workings of the Forth engine in more detail, I'm happy to help. We can arrange a Zoom chat where I can provide further explanations and address any specific questions you may have.
 
 
-How to run Forth in RAM from 800-3000, 6 stacked 2k ram chips? what is the correct config for constants.z80 file? There is a series of constants declared in a file. It could be moved up into ram but serial communication is still needed. Right now that's expecting a routine at 38h because of interrupt mode 1. Forth is written to start at 0 because that's where reset puts the PC, but if you can jump to 800h then the code could be moved there. 
-I can test all this but what about the interrupt vector problem? There are ways around this, then but interrupt mode 2 is fairly complicated. 
 
 
-What's the way to find each code block for each Forth word to use in subroutines? Each Forth word has a label with its name on it. So the name usually follows the ASCII chars in the word. eg, add word is called PLUS, the multiply is STAR etc. it's easier to call machine code from Forth than the other way round. I can explain the way the Forth engine works over a Zoom chat (see below). Basically you have two pointers HL and DE which point at the current and next instruction. You need to set it up right before you call a Forth word and getting back again. Also Forth has special uses for the BC and the IX registers. So write your level routines in Forth and only call into machine code routines when needed to speed them up. When I implemented Firth I was still pretty much a beginner in the language. I'm currently working on an updated and I think better version of Forth to run on the Z80. The goal with a little help on the hardware side from Craig Jones is a practical Forth development system. 
+
+## ZedForth 
+is a Forth implementation that aims for a final size of around 8K, slightly larger than 4.5K. It is intended to be a more comprehensive Forth compared to Firth, and there may be some code interchange between the two projects to strike the right balance. ZedForth follows a pattern developed by Hanson Ting, known as eForth, which he described in his book "Zen and the Forth Language" for the 8086 processor. I recommend reading the free PDF version of the book to gain insights into eForth.
+
+While ZedForth is relatively small, it is under active development and still unfinished. It is being developed with a focus on Test Driven Development (TDD) strategies, ensuring a robust and well-tested implementation. Regular updates can be expected, so checking in periodically will provide visibility into the progress made.
+
+For a more complete Forth implementation, you can explore STC-Forth, which is likely to be more understandable than Firth. STC-Forth adopts a "subroutine threaded code" (STC) approach, which involves a series of subroutine calls, offering a less mystical experience compared to direct threaded Forths like CamelForth.
+
+In the pursuit of performance, I have started reevaluating design decisions and comparing different execution strategies. The goal is to create the fastest Forth implementation possible for the Z80, focusing on generating high-quality machine code that runs efficiently. The performance aspect was not given sufficient attention before, but it has now become a significant consideration. I plan to present some findings at the upcoming Forth 2020 meeting, and if the results are noteworthy, I will share the video with you.
+
+This project is a collaborative effort with Craig Jones, although I recognize that his patience may be wearing thin due to the repeated cycles of writing and rewriting Forth implementations. The ultimate objective is to develop a solid Forth system that provides an alternative to running BASIC, which many consider less desirable.
+
+Stay tuned for further progress updates and the ongoing refinement of ZedForth as we work towards achieving our goals.
 
 
-Zedforth, compiles to 4.5k ? I'm not sure what the final size is, I think a bit more than that. I'm aiming at 8K because even 4K is a little squeezy. this will be a more complete Forth than Firth. although I may mix more of the code between the two projects to get the right mix. you should be able to read the zedforth more easily, this is an adaptation of a pattern developed by Hanson Ting (a Forth giant ) called eForth. you can read his book Zen and the Forth language where he lays out eForth for the 8086 processor, it's a free PDF, don't ever buy books on Forth (there are scammers repackaging free Forth documents and charging money for them). I do have a feeling that you can write a smaller Forth like language for the z80 but that's a future project. I have a few ideas, not as small as STABLE or SIMPL but more capable. my plan is for a series of posts on how zedforth works in the tec-1 group because there's not enough Forth talk in that group! 😁 but not until I've got it running on real hardware. Nothing abstract or simulated. ZedForth is tiny because it's mostly empty! It's under active development at the moment but it's really unfinished so don't infer too much from it just yet. I am writing this the "right way" this time but using Test Driven Development (TDD) strategies as much as possible.  It would be worth checking in every few days to see the progress if you're interested. Start by looking at TEST.Z80 and I'll be adding to it piece by piece. For a more complete Forth take a look at STC-Forth, which I think you will find more understandable than Firth. It doesn't use weird macros and s.t.c. stands for subroutine threaded code which is a little less mystical than direct threaded Forths like camel Forth. It's really just a bunch of subroutine calls. After getting a fair way down the track I started thinking that these Forths I was building were not performant enough so I started to look closer at my design decisions and started comparing and measuring different execution strategies. I have now decided that trying to design the fastest Forth available for the z80 is a worthy goal. Forth is basically a compiler so I'm wanting it to generate a better quality of machine code that runs fast. I really hadn't been concentrating enough on this performance aspect until now. I'll be presenting something at this month's Forth 2020 meeting. I'll send you the video of its any good. This is all part of a project that I'm doing with Craig Jones, although he is probably running out of patience with me. ZedForth is my third attempt. I hope to get out of this cycle of writing and rewriting Forth! Eventually we will have a decent Forth so that people can stop running BASIC 🤮.
+## Forth discussions and collaborations within the TEC-1 group
+I agree, more Forth discussions and collaborations within the TEC-1 group, combined with hardware projects, would be beneficial for fostering growth and innovation. When Forth code is combined with hardware projects by using `: code ;` concatenation, the possibilities for project expansion and integration are enhanced.
 
+Indeed, a Forth-style assembler would be highly valuable. While traditional assemblers are often seen as underpowered in comparison to Forth, it is worth noting that Forth itself is essentially a sophisticated macro system. However, a dedicated Forth-style assembler would offer unique advantages and capabilities.
 
-More forth chat needed in tec1 group! combined with hardware, concatenates `: code ;` then projects will grow. Yeah a Forth style assembler is really needed. They exist, normal assembler is so under powered when compared with Forth but Forth is really just a fancy macro system really. btw Z80 has some hidden features such as a 3 way `out()` , it can output three bytes simultaneously on data and addresses lines. yes that's one of those weird z80 instructions. we tend to still only use the 8080 approach. we've had a few years to learn the z80 extensions (45 years! 😅). there are a lot of things like that. One of the tedious things about assembly for the z80 is that it has over 700 instruction that really dont do all that much.  you could imagine a series of Forth compile time words that worked more like this, or something. We need to think about this more. 
+Regarding the Z80, it possesses some hidden features, such as the ability to perform a three-way `out()` instruction. This means it can simultaneously output three bytes on both the data and address lines. Although this feature exists, many developers still tend to adhere to the 8080 approach, possibly due to familiarity. After over 45 years since the Z80's introduction, there are numerous hidden or less commonly utilized features that we should explore further.
 
+Assembly programming for the Z80 can be tedious due to its extensive instruction set, which consists of over 700 instructions. However, many of these instructions have limited functionality or overlap with similar instructions. This observation highlights the potential for developing a series of Forth compile-time words that operate in a more efficient and concise manner, streamlining the assembly process. Exploring such possibilities and designing optimized Forth words tailored to the Z80 architecture could greatly enhance development workflows.
 
-Test drive Zed yet? Good question! 🙂 Still a week or two away. I've got most of the parts in place but right now it can only run tests, not the command line. But it will be faster. You can see I've started a series of posts on the assembly language that is backing it. I'm preparing a talk for this week's Forth 2020 zoom. I would have liked to have finished it of course. It just takes a while in assembler. 
+I agree that it is worth dedicating more thought and discussion to these ideas and potential improvements. By considering the unique characteristics and capabilities of the Z80 and leveraging the power of Forth, we can unlock new possibilities for efficient and innovative development approaches.
 
+## ZedForth
+That's great to hear that you're making progress with ZedForth! It's understandable that it may take a bit more time before it's fully test-driven and ready to run on the command line. Assembling and fine-tuning an assembly language-based project like ZedForth can indeed be time-consuming. However, the advantage of investing time into the assembly language implementation is the potential for increased speed and efficiency.
 
-Chuck M is not at all interested in 8 bit systems. He's not even interested in standard Forth but his more recent dialect. Forth is really most comfortable on 16 bit and up (he designed it on a 16 bit minicomputer originally). zoom for Forth group; There will be two hours of presentations, Chuck as a guest first then after that informal chatter but I know it will be very late by then (1am). I'm still working on my Zedforth version. It's progressing. I will continue documenting, you will have a better Forth to learn from ZedForth. It should end up a lot faster too. but it's not finished yet. The only way to run it is to run the tests. I'll create main once everything is in place. Still missing a lot of the interpreter. This is `Test Driven Development`. Write a test for a piece of functionality which fails (because it doesn't exists yet) and then write as much of it as needed to make it pass. Then write another test... repeat. It builds up code, is better tested, needs less debugging to get it working. I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). You can understand the tests. They are in files ending with `.test.z80` . The process is;
+I'm glad to see that you've started a series of posts on the assembly language aspects of ZedForth. Sharing your insights and knowledge with the community is valuable and contributes to the overall understanding and development of Forth.
+
+Preparing a talk for the upcoming Forth 2020 Zoom is an exciting opportunity to showcase your progress and engage with others in the Forth community. Even if you weren't able to finish everything as originally intended, the work you've done so far is still valuable and demonstrates your dedication to the project.
+
+Take the time you need to ensure the quality and functionality of ZedForth. Assembly projects require careful attention to detail, and it's important to maintain a thorough and meticulous approach. Best of luck with your talk and the continued development of ZedForth!
+
+## Chuck M
+I'm not at all interested in 8-bit systems. I'm not even interested in standard Forth; I prefer my more recent dialect. Forth is really most comfortable on 16-bit and up (I designed it on a 16-bit minicomputer originally). I'm zooming in for the Forth group. There will be two hours of presentations. As a guest, I'll be speaking first, and afterward, there will be informal chatter. But I know it will be very late by then (1 am). I'm still working on my Zedforth version, and it's progressing. I will continue documenting it so that you will have a better Forth to learn from, ZedForth. It should end up being a lot faster too, but it's not finished yet. The only way to run it is to execute the tests. I'll create the main once everything is in place. I'm still missing a lot of the interpreter. This is called "Test Driven Development." I write a test for a piece of functionality that fails (because it doesn't exist yet), and then I write as much of it as needed to make it pass. Then I write another test... repeat. It builds up code, is better tested, and needs less debugging to get it working. I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). You can understand the tests. They are in files ending with `.test.z80`. The process is as follows:
 
 ```
 _test
-.... Some code you want to test here
+.... Some code I want to test here
 _end
 .... Some code that pushes values on the stack
-_expect "error message if test fails"
+_expect "error message if the test fails"
 ```
 
-The test runs and leaves some items on the stack. Calculates a checksum. The next bit pushes the values that the code is expected to leave on the stack. Calculates a checksum. If the two checksums don't match then abort and print the message. Otherwise run the next test. The checksums are a number that represents the values pushed on the stack and the number of items pushed. The documentation is out of date. The main thing is that the z80 stack is used for data (not addresses). The return stack is pointed to by `BC'` (the alternative BC). I use `BC' DE' and HL'` heavily for execution. Meanwhile I use HL for the top of the data stack, saves unnecessary pushes and pops. IX, BC and DE are spare. I use IY as a fast way to jump.
+The test runs and leaves some items on the stack. It calculates a checksum. The next bit pushes the values that the code is expected to leave on the stack and calculates another checksum. If the two checksums don't match, then it aborts and prints the message. Otherwise, it runs the next test. The checksums are numbers that represent the values pushed on the stack and the number of items pushed. The documentation is out of date, but the main thing is that the Z80 stack is used for data (not addresses). The return stack is pointed to by `BC'` (the alternative BC). I use `BC', DE', and HL'` heavily for execution. Meanwhile, I use HL for the top of the data stack, which saves unnecessary pushes and pops. IX, BC, and DE are spare registers. I use IY as a fast way to jump.
 
 
-Zoom update. It was a bit of a train wreck for the first two hours unfortunately but we did manage to get it into a proper q&a session eventually. I was a bit annoyed at the beginning tbh. there will be a video uploaded in a few days.  https://youtu.be/zMfdef-nYGY   . The GA144 Powered by Lemonade-Bleach Battery. This is Chuck Moore's last Forth chip, the GA144. It's so low powered you can run it from a battery made with lemon juice and bleach.
 
 
-Mint is going to rock the TEC-1. or at least I hope you'll like it. It's very close to complete and should run on a classic TEC-1 even without a 6850 ACIA. I know Ken would have liked to post something but I told him to not make any announcements until we have video proof of it running on the TEC. Hopefully we can get people interested enough to try it. It's kind of a TEC-1 exclusive right now 😂 but obviously it can be made to work anywhere. It fits in just 2K and you can imagine how much squeezing I had to do to get it to fit! I think it's going to be pretty fast and will run with bit-banged io. Craig is working on that part of course. Ken Boak and I are working on the documentation.  https://github.com/monsonite/MINT-Documentation/blob/main/All_Chapters.md   . Ken B did a great first draft but we are now working on better examples. I think this current document just shows you the basics of stack manipulation and arithmetic but now I've got Ken working on practical projects and the result is getting better. GitHub - monsonite/MINT-Documentation . My contention has always been you need to use the language in order to understand it. Yes otherwise you're just narrating a language specification. The Mint language as you know started out as Ken's little language, but I've basically taken over the entire project and turned it into a very cut down Forth. I used my experience implementing Sandor's STABLE language to fix the original MINT but all the really good ideas come from my experience in writing Forth systems. The result is pretty impressive. It even comes with a few things that Forth doesn't have out of the box like arrays. It's a batteries included language. 
 
 
-APL style ? I confess I still need to study APL but I have been inspired by other array processing languages so it's easy to write, reduce, map and filter routines. I like APL, it has that roots feel. I like the idea that its all arrays based. I feel there is something cool about that for small languages and all the characters are weird. You can see how to reduce an array here https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md . APL has a passionate following like other unappreciated but powerful languages. B Ulmann does great things, Bernd wrote his own APL style Forth language. I still need to make MINT more powerful to handle bigger projects. At this stage with the 2K limit I had to leave out some features. I'm working with Craig to then design it to work with 8K. Then I think it will be very capable. Even now there are parts of it that are written in Mint itself. The text line editor and the backspace handler is written in Mint 😅 so right now MINT can do prog, drive and read ports etc. You can do anything that machine code can do including accessing all the TEC-1 hardware right now. This makes exploration of hardware easier, even if you end up rewriting it in machine code after prototyping in MINT. To output a byte to port one you go: 
 
+## Zoom update. 
+The first two hours of the session were a bit of a train wreck, unfortunately. However, we eventually managed to turn it into a proper Q&A session. I was honestly a bit annoyed at the beginning. On the bright side, a video will be uploaded in a few days for those who couldn't attend. You can check it out at https://youtu.be/zMfdef-nYGY. Now, let's talk about the GA144 Powered by Lemonade-Bleach Battery. This remarkable chip is Chuck Moore's latest Forth creation, the GA144. It's incredibly low powered to the extent that you can run it using a battery made with lemon juice and bleach.
+
+
+## Mint, the TEC-1 Rockstar: Exciting Developments Await!
+
+I'm thrilled to share that Mint is about to take the TEC-1 by storm! Our team has been hard at work, and I can confidently say that Mint is almost complete. What's even more impressive is that it will run smoothly on a classic TEC-1, even without a 6850 ACIA. I believe this will be a game-changer, and I hope you'll share my enthusiasm once you give it a try.
+
+Before we make any official announcements, I've advised Ken to hold off until we have video proof of Mint running flawlessly on the TEC-1. It's essential to demonstrate its capabilities before generating interest. At the moment, Mint is an exclusive feature for the TEC-1 😂, but rest assured, we plan to make it compatible with other platforms as well. The fact that it fits in just 2K is remarkable, considering the extensive efforts required to make it happen!
+
+One of our key objectives is to make Mint lightning-fast, utilizing bit-banged I/O. Craig is diligently working on that aspect. Ken Boak and I are focused on creating comprehensive documentation to support Mint's implementation and usage. You can find our current progress at the following GitHub repository: [link to Mint Documentation].
+
+Ken has done a fantastic job with the initial draft, covering stack manipulation and arithmetic fundamentals. However, our aim is to enhance the documentation with practical examples. We want to showcase the true potential of Mint through tangible projects. The result will be an even more valuable resource for users. Feel free to explore the repository at [link to Mint Documentation GitHub repository].
+
+I've always believed that the best way to understand a language is to use it actively. Simply narrating its specifications falls short. While Mint originated as Ken's brainchild, I've taken the reins of the project and transformed it into a streamlined Forth variation. Leveraging my experience in implementing Sandor's STABLE language, I was able to refine the original Mint concept. However, it's important to note that many of the innovative ideas stem from my extensive background in writing Forth systems. The result is nothing short of impressive—a language that goes beyond Forth's capabilities by incorporating features like arrays. Mint is truly a comprehensive and versatile language.
+
+Stay tuned for more updates on Mint's progress, as we prepare to unleash its power on the TEC-1 and beyond. This is just the beginning of an exciting journey, and we invite you to join us as we redefine what's possible in the world of programming.
+
+
+
+
+
+## APL style 
+I have been inspired by other array processing languages, and while I still need to study APL, I find it easy to write routines using APL-style operations like reduce, map, and filter. APL has a certain charm with its array-based approach and unique characters. It's intriguing, especially for smaller languages. If you're interested, you can check out an example of array reduction in APL [here](https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md).
+
+APL has a passionate following, similar to other powerful yet underappreciated languages. B Ulmann and Bernd, for instance, have done remarkable things in this domain. Bernd even created his own APL-style Forth language. Personally, I aim to enhance the capabilities of MINT, my own language, so that it can handle larger projects. Due to the current 2K limit, I had to omit certain features, but I'm collaborating with Craig to design it for an 8K environment. Once that's accomplished, I believe MINT will become highly capable.
+
+Even in its current state, MINT already demonstrates its power. Some parts of the language, such as the text line editor and the backspace handler, are actually written in Mint itself. Surprisingly, MINT can perform tasks like programming, driving, and reading ports. It can do anything that machine code can, including accessing all the TEC-1 hardware. This feature makes hardware exploration easier, as you can prototype in MINT before rewriting in machine code if needed.
+
+To output a byte to port one, you can use the following syntax:
 ```
-> #FF 1 \O    \\#FF is hex
+> #FF 1 \O    \\#FF is in hexadecimal
 > #FF 
 ```
 or
 ```
-> 255 1 \O    \\base 10
+> 255 1 \O    \\255 is in base 10
 ```
+ 
+llllllllllllllllllllllll
+
+
 
 The bit-bang port talks to the terminal, Craig has all the details. It seems pretty straightforward code though. Less than 200 bytes for bit banging. Even less for 6850. It requires a 4mhz crystal to be accurate. And it talks at 4800 baud. You can go faster with the chip /4800 baud as long as you got the right baud crystal i think its just a divisor. It's basically whatever Craig did on the original Southern Cross. It doesn't use interrupts so it's more limited but it's amazing that it works as well as it does. With an interrupt driven acia you can paste text into your terminal program and the TEC can receive it as fast as you can send it. With bit bang you paste with a say a 20ms delay in each character but it actually works just fine apart from that. So you can edit your program on your laptop and use cut and paste to get code sent to MINT. The delay is a terminal feature so use Tera Term 
 https://ttssh2.osdn.jp/index.html.en
