@@ -681,3 +681,6 @@ Stores address of start of array in variable a
 
 ===
 
+
+## Video transcript 
+
