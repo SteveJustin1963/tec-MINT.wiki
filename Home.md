@@ -11,10 +11,10 @@
 
 
 
-### Jan 2021 By John Hardy
+# Jan 2021 By John Hardy
 
 1. Communication with Sandor:
-   - I have been engaged in ongoing discussions with Sandor, the author of the C code that you previously struggled to comprehend.
+   - I have been engaged in ongoing discussions with Sandor, the author of the C code.
 
 2. Transition to z80:
    - Simplicity of implementation: I concur with your assessment that migrating the code to the z80 platform is a favorable choice in terms of implementation effort.
@@ -52,7 +52,7 @@
     - Requirement for expanded and commented version: I would strongly recommend obtaining an expanded and thoroughly commented version of the code provided by Sandor.
     - Accessibility through annotations: The current state of the code poses challenges for comprehension, necessitating additional explanations and annotations to facilitate understanding.
 
-## Brian linked to a `STABLE`
+## Brian linked to `STABLE`
 Brian provided a link to a `STABLE` repository where he refactored the code, suggesting it may be worth examining. Meanwhile, I have developed a JavaScript version called `ts-stable`, available at https://github.com/jhlagado/ts-stable. Additionally, you can access a functional instance of `ts-stable` running at https://jhlagado.github.io/ts-stable/. I plan to continue my work on this project, exploring JavaScript and C versions before eventually venturing into a Z80 implementation. You can find the `ts-stable` repository on GitHub at github.com/jhlagado/ts-stable.
 
 ## To run Forth in RAM from address 800-3000 using 6 stacked 2K RAM chips, 
