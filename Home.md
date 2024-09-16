@@ -237,7 +237,7 @@ Indeed, MINT is designed to run through a serial port. The main goal is to make 
 
 To expand the TEC board's input/output capabilities, a modification will be necessary. Craig plans to discuss this with CH (presumably a collaborator or colleague) to gather their thoughts and expertise. Currently, they are about a day away from trying out the APU (presumably referring to the tec-APUS board). Until they ensure its full functionality, it's best not to get too excited about another revision just yet.
 
-xxxxxxxxxxxxxxxxxxxx
+xxx
 
 ###  Back to John...
 
@@ -838,5 +838,114 @@ Stores address of start of array in variable a
 ===
 
 
-## Video transcript 
+# Video transcript 
+
+
+# Integrating INT 38 Interrupts with MINT and Z80
+
+### Overview
+This document describes how to integrate a 9511 co-processor with a Z80 microprocessor, utilizing MINT (a scripting language for hardware interaction). When the 9511 completes a calculation, its SVREQ pin goes active low, triggering an INT 38 interrupt on the Z80. This guide will show how to handle the interrupt in MINT and manage transitions between machine code and MINT code.
+
+### Steps for Using the Interrupt with MINT
+
+1. **Setup the ISR (Interrupt Service Routine)**:
+   The Z80 INT 38 interrupt will trigger a routine written in machine code. This machine code can transition into MINT to execute code and then return to the main program.
+
+   Example code to set up ISR:
+   ```forth
+   : SET-ISR   \ Routine to set up ISR to point to machine code
+   ( addr -- )     \ Input: the address of machine code to execute
+   \d !            \ Store the machine code address into the pointer variable \d
+   ;
+   ```
+
+2. **Handling the Interrupt**:
+   When the interrupt is triggered, it jumps to a handler that fetches the address from the pointer variable (`\d`) and executes the associated machine code.
+
+   Example ISR handler:
+   ```forth
+   : ISR-HANDLER  \ This is the interrupt service routine
+   \d @         \ Fetch the machine code address from the pointer variable \d
+   EXECUTE      \ Execute the machine code routine
+   ;
+   ```
+
+3. **Executing MINT from Machine Code**:
+   You can execute MINT code from within your machine code by using a string passed to the MINT interpreter. Ensure you manage the stack correctly.
+
+   Example MINT execution from machine code:
+   ```forth
+   : EXECUTE-MINT  \ Example of executing MINT from machine code
+   \^           \ Command to execute MINT
+   ;            \ End of definition
+   ```
+
+4. **Initializing the Interrupt Vector**:
+   Set up the Z80 to point the INT 38 vector to your ISR handler.
+
+   Example:
+   ```forth
+   : INIT-INTERRUPT
+   [ ' ISR-HANDLER ] 0x38 !   \ Set interrupt vector at $38 to ISR handler
+   ;
+   ```
+
+5. **Managing the Stack**:
+   The Z80 stack holds return addresses, while MINT also uses a data stack for variable handling. Ensure the machine code routine cleans up any stack entries left by MINT to avoid stack corruption.
+
+   Example approach for a clean MINT routine:
+   ```forth
+   : CLEAN-MINT
+   call enter
+   .cstr "3 2 + a !" \ Store result in a variable
+   ret               \ Return cleanly
+   ;
+   ```
+
+### Key Concepts
+
+- **INT 38 and Z80 Interrupts**:
+   When the 9511 finishes its task, it lowers its SVREQ pin, triggering an INT 38 interrupt on the Z80. This interrupt jumps to the address stored in the $38 vector, which should point to your ISR.
+
+- **Machine Code and MINT Interaction**:
+   MINT code can be executed by transitioning from machine code to MINT via the interpreter. The key challenge is managing the stack and ensuring return addresses are preserved.
+
+- **System Variables**:
+   MINT allows the use of system variables to manage program state and interaction with hardware. The interrupt vector should be easily accessible in MINT, possibly using a variable like `/x` to track interrupt sources.
+
+### Example Code: Handling Interrupt and Executing MINT
+```forth
+: SET-ISR   \ Set ISR pointer
+( addr -- ) 
+   \d !     \ Store machine code address
+;
+
+: ISR-HANDLER   \ Interrupt service routine
+   \d @      \ Get ISR pointer
+   EXECUTE   \ Execute machine code
+;
+
+: EXECUTE-MINT \ MINT execution routine
+   \^        \ Enter MINT
+   ;         \ Return to machine code
+;
+
+: CLEAN-MINT \ Clean MINT routine to handle stack
+   call enter
+   .cstr "3 2 + a !" \ Simple MINT calculation
+   ret               \ Return cleanly
+;
+
+: INIT-INTERRUPT   \ Set interrupt vector
+   [ ' ISR-HANDLER ] 0x38 !  \ Point INT 38 to ISR
+;
+```
+
+### Best Practices
+- **Test Incrementally**: Start by writing a basic ISR that handles a RST 38 instruction. Once verified, add MINT execution.
+- **Keep the Stack Clean**: Avoid leaving data on the stack after a MINT call. If necessary, store results in variables.
+- **Update MINT to Expose INT 38**: MINT should expose the INT 38 vector through a system variable for easier access.
+
+### Conclusion
+By following this guide, you can successfully integrate a 9511 co-processor with the Z80 using MINT, managing interrupts via the INT 38 vector. This setup allows for efficient hardware interaction and real-time control in embedded systems.
 
