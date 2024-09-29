@@ -949,3 +949,168 @@ This document describes how to integrate a 9511 co-processor with a Z80 micropro
 ### Conclusion
 By following this guide, you can successfully integrate a 9511 co-processor with the Z80 using MINT, managing interrupts via the INT 38 vector. This setup allows for efficient hardware interaction and real-time control in embedded systems.
 
+
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+
+## Interrupt Handling in MINT
+
+MINT provides a mechanism to handle interrupts, allowing you to execute custom functions when an interrupt occurs. This is particularly useful for responding to hardware events or simulating interrupts in your programs.
+
+### Overview
+
+- **Interrupt Handler Function**: MINT uses the uppercase variable `Z` to store the interrupt handler function. When an interrupt occurs, the function stored in `Z` is executed.
+- **Interrupt Types**: MINT handles both software interrupts (via RST instructions) and hardware interrupts (such as `INT` and `NMI` signals on the Z80 microprocessor).
+- **Interrupt Vector**: The type of interrupt can be determined by inspecting the `/v` system variable within your interrupt handler function.
+
+### Setting Up an Interrupt Handler
+
+To set up an interrupt handler in MINT:
+
+1. **Define the Interrupt Handler Function**: Store your interrupt handling code in the uppercase variable `Z` using the `:` and `;` operators.
+
+   ```mint
+   :Z `Interrupt occurred` /N ;  // Define a function that prints a message
+   ```
+
+2. **Enable Interrupt Handling**: MINT automatically executes the function in `Z` when an interrupt occurs, including software interrupts triggered by RST instructions.
+
+### Triggering Software Interrupts
+
+Software interrupts can be triggered by calling one of the RST (Restart) addresses. RST instructions are akin to subroutine calls to fixed memory locations and are often used for interrupt handling.
+
+- **RST Addresses**:
+
+  - `RST 0`: Address `$0000`
+  - `RST 1`: Address `$0008`
+  - `RST 2`: Address `$0010`
+  - `RST 3`: Address `$0018`
+  - `RST 4`: Address `$0020`
+  - `RST 5`: Address `$0028`
+  - `RST 6`: Address `$0030`
+  - `RST 7`: Address `$0038`
+
+- **Triggering an RST Interrupt in MINT**:
+
+  Use the `/X` operator to jump to an address, effectively simulating a software interrupt.
+
+  ```mint
+  8 /X  // Jump to address $0008 (RST 1)
+  ```
+
+  This code pushes the current location onto the stack and jumps to address `$0008`, simulating an interrupt. Upon execution, the interrupt handler function in `Z` is called.
+
+### Example: Handling a Software Interrupt
+
+```mint
+:Z `Hello from Interrupt` /N ;  // Define interrupt handler
+8 /X                           // Trigger RST 1 interrupt
+```
+
+**Explanation**:
+
+- The function stored in `Z` will print `Hello from Interrupt` when an interrupt occurs.
+- `8 /X` simulates an interrupt by jumping to the RST 1 address (`$0008`).
+- When `/X` is executed, MINT pushes the current execution address onto the stack and jumps to `$0008`.
+- The interrupt handler `Z` is called, and after it completes, execution returns to the point after `/X`.
+
+### Determining the Interrupt Source
+
+Within your interrupt handler function `Z`, you can determine which interrupt occurred by inspecting the `/v` system variable.
+
+```mint
+:Z
+  `/v = ` /v . /N  // Print the value of /v
+;
+```
+
+- The `/v` variable contains information about the interrupt.
+- By printing `/v`, you can see which RST address triggered the interrupt.
+
+### Handling Hardware Interrupts
+
+- **Hardware Interrupts**:
+
+  - **`INT` (Interrupt Request)**: Typically handled by RST `$0038`.
+  - **`NMI` (Non-Maskable Interrupt)**: Typically handled by a specific memory location (e.g., `$0066` in Z80 systems).
+
+- **Note**: Testing hardware interrupts like `INT` and `NMI` may not be possible in some emulators (e.g., asm80) due to limitations or the way peripherals are emulated.
+
+### Example: Full Interrupt Handling Code
+
+```mint
+:Z
+  `/v = ` /v . /N       // Print the interrupt vector value
+  `Handling Interrupt` /N
+;
+8 /X                    // Trigger RST 1 interrupt
+```
+
+**Expected Output**:
+
+```
+/v = 8
+Handling Interrupt
+```
+
+### Considerations
+
+- **Register Preservation**:
+
+  - When handling interrupts, especially hardware interrupts, it's important to preserve the CPU registers that may be altered during the interrupt service routine.
+  - In MINT, this may require additional handling to save and restore registers if necessary.
+
+- **Returning from Interrupts**:
+
+  - After the interrupt handler function `Z` completes, MINT will return to the point where the interrupt occurred.
+  - This ensures that your program continues execution seamlessly.
+
+### Testing Interrupts on the TEC-1
+
+- **TEC-1 Compatibility**:
+
+  - MINT was designed to run on the TEC-1 single-board computer, which uses a Z80 microprocessor.
+  - When running MINT on the TEC-1, triggering an `INT` or `NMI` hardware interrupt will execute the function stored in `Z`.
+
+- **Limitations with Emulators**:
+
+  - Some emulators may not fully support hardware interrupt testing due to how they emulate peripherals.
+  - Software interrupts via RST instructions can still be tested using the `/X` operator.
+
+### Summary
+
+- **Defining Interrupt Handlers**: Use `:Z ... ;` to define the interrupt handler function.
+- **Triggering Interrupts**: Use `/X` with an RST address to simulate software interrupts.
+- **Identifying Interrupts**: Check the `/v` variable within your handler to determine the source.
+- **Handling Hardware Interrupts**: While possible on actual hardware like the TEC-1, testing may be limited in some emulators.
+
+### Additional Notes
+
+- **Software vs. Hardware Interrupts**:
+
+  - **Software Interrupts**: Triggered by RST instructions and can be simulated in MINT.
+  - **Hardware Interrupts**: Triggered by external events (`INT`, `NMI`) and require hardware support to test fully.
+
+- **Preserving System State**:
+
+  - Ensure that any critical registers or system states are preserved during interrupt handling to prevent unintended side effects.
+
+- **Refinement**:
+
+  - The interrupt handling mechanism may require refinement to handle specific use cases or to ensure compatibility with other parts of your program.
+
+**Example of a Refined Interrupt Handler**:
+
+```mint
+:Z
+  // Save necessary registers if required (pseudo-code)
+  // Your interrupt handling code here
+  `Interrupt Handled` /N
+  // Restore registers if they were saved
+;
+```
+
+Remember that proper interrupt handling is crucial for system stability, especially when dealing with hardware interrupts. Always test your interrupt handlers thoroughly in the environment where they will be used.
+
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+
+
