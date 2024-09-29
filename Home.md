@@ -839,6 +839,9 @@ Stores address of start of array in variable a
 
 
 # Video transcript 
+ blank blank blank blank blank blank blank blank blank blank blank blank blank blank blank blank 
+
+
 
 
 # Integrating INT 38 Interrupts with MINT and Z80
