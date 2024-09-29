@@ -955,7 +955,7 @@ By following this guide, you can successfully integrate a 9511 co-processor with
 
 PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
 
-## Interrupt Handling in MINT
+## Interrupt Handling in MINT-2
 
 MINT provides a mechanism to handle interrupts, allowing you to execute custom functions when an interrupt occurs. This is particularly useful for responding to hardware events or simulating interrupts in your programs.
 
