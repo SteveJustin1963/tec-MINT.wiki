@@ -1114,6 +1114,39 @@ Handling Interrupt
 
 Remember that proper interrupt handling is crucial for system stability, especially when dealing with hardware interrupts. Always test your interrupt handlers thoroughly in the environment where they will be used.
 
-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+////////////////////////////
+
+## MINT family
+  - https://github.com/jhlagado/www.colorforth.com
+  - https://github.com/jhlagado/firth
+  - https://github.com/jhlagado/siena
+  - https://github.com/jhlagado/menta
+  - https://github.com/jhlagado/minto
+  - https://github.com/jhlagado/sectorforth
+  - https://github.com/jhlagado/zedforth
+  - https://github.com/jhlagado/MINTY
+  - https://github.com/jhlagado/monty
+  - https://github.com/jhlagado/Mindy
+  -  
+
+## Iterate
+- new monitor
+- compiler for standalone 
+- talk to all standard HW addons
+- build new projects
+- future : https://github.com/SteveJustin1963/tec-MINT/blob/main/docs/history.md
+
+
+
+## Ref
+- https://github.com/monsonite/MINT
+- https://github.com/monsonite/SIMPL
+- https://github.com/monsonite/MINT-Documentation
+- https://github.com/tec1group/MINT-cookbook
+- chat https://github.com/SteveJustin1963/tec-MINT/wiki
+- Help file   https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
+- https://github.com/SteveJustin1963/tec-scope and 
+- https://github.com/SteveJustin1963/tec-MINT/tree/main/code
+ 
 
 
