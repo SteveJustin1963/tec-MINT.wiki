@@ -1,177 +1,170 @@
 # General chat about MINT summary
-### Summary
+oldest to newest
 
-#### Adding PS2 Keyboard and Screen to TEC-1D
+## Adding PS2 Keyboard and Screen to TEC-1D
 - Requires both hardware and software modifications.
 - Suggested expert: Ben Grimmet, known for TEC-1 peripherals.
 - TEC-1 is minimalist, making it challenging but worthwhile.
 - Community discussions and collaboration are recommended.
 
-#### Opening TEC1DV3 File
+## Opening TEC1DV3 File
 - Files are in Protel Autotrax format.
 - No schematic file available.
 - It's a functional ""jumping-off point"" identical to TEC1D.
 
-#### ASM80 Issues and Debugging
+## ASM80 Issues and Debugging
 - ASM80 is recommended for Z80 assembly code.
 - Windows users may face compatibility issues due to line ending formats.
 - Suggested using Linux for compatibility.
 - Debugging involves handling emulator configurations (e.g., `.engine mycomputer`).
 
-#### Running Firth on TEC-1
+## Running Firth on TEC-1
 - Firth is a custom Forth implementation for TEC-1.
 - TESTMODE settings: `0` for interactive mode, `1` for unit tests.
 - Serial input and UART support are key for functionality.
 - Feature requests like listing Forth words and handling new commands (e.g., `/`).
 
-#### Future Developments and Community Contributions
+## Future Developments and Community Contributions
 - Focus on improving TEC-1 ease of programming.
 - Collaborative efforts like a TEC-1 Facebook group or GitHub project suggested.
 - Hardware plans include adding UART, 9511 math chip, and expanding RAM stack.
 - Support for Forth-driven projects like telescope control and serial communication.
 
-#### Personal Reflections and History
+## Personal Reflections and History
 - TEC-1's history rooted in collaboration between key contributors.
 - Efforts to balance historical credit and promote new developments.
 - Nostalgic and educational interest in enhancing TEC-1 with modern ideas.
 
-#### Documentation and Learning
+## Documentation and Learning
 - Comprehensive README and flowcharts requested for Firth.
 - Incremental and bootstrapped approach to Forth implementation.
 - Strong emphasis on community-driven learning and experimentation."
 
-### Summary
-
-#### Development of Firth for TEC-1
+## Development of Firth for TEC-1
 - `/` command and unsigned integer division (`U/MOD`) are incomplete; `/` is case-sensitive.
 - Firth aligns with Forth standards, which are mostly uppercase.
 - Upcoming improvements: debugger and enhanced editor for easier programming.
 - Plans to create a detailed manual explaining code, features, and usage.
 
-#### Community Contributions and Interaction
+## Community Contributions and Interaction
 - User suggestions and collaboration encouraged via GitHub tools (issues, comments).
 - Manual progress reported at 50%, aiming to assist with understanding and implementation.
 - TEC-1 compatibility is a key goal, with interest from Ken and the community.
 
-#### GitHub Integration and Documentation
+## GitHub Integration and Documentation
 - GitHub adopted for collaboration and hosting Firth-related projects.
 - Markdown (`.md`) files suggested for documentation with text and images.
 - Assistance offered for creating visually appealing `.md` files.
 
-#### Miscellaneous Updates
+## Miscellaneous Updates
 - User noted progress and community inspiration from ongoing Firth development.
 - Historical ""Wicked TEC-1"" site moved to GitHub due to domain changes.
 - User made a payment to support the Firth manual development, against John’s initial hesitation to accept."
 
-### Summary
 
-#### Markdown and Documentation
+## Markdown and Documentation
 - **Editing Tools:** Visual Studio Code recommended for editing Markdown (`.md`) files.
 - **Markdown Overview:** Lightweight format auto-converts to HTML on GitHub.
 - **Resources:** GitHub's Markdown guide and cheatsheet shared.
 - **Advice:** Use VS Code's preview feature to view live formatted output.
 
-#### Firth Development
+## Firth Development
 - **Differences:** `word` is more versatile than `token`, allowing parsing until any specified character.
 - **Current Features:** Improved handling for strings (`s""""`) and more advanced Forth-like features planned.
 - **Base Change in Forth:** Users can set numeric base to hex, binary, or even unconventional bases like pental (base 5).
 - **Community Interaction:** Manual updates in progress; feedback integrated into Firth development.
 
-#### Collaboration and Ethics
+## Collaboration and Ethics
 - **Generosity:** Payment received by John was donated to bushfire and wildlife appeals.
 - **Interaction:** GitHub repo provided for collaboration and issue tracking.
 - **Ethical Stance:** John's dedication to open-source principles and community collaboration highlighted.
 
-#### TEC-APUS and AM9511 Testing
+## TEC-APUS and AM9511 Testing
 - **Test Code:** Example assembly code shared for TEC-APUS to test the AM9511 Arithmetic Processor Unit.
 - **Interrupt and Polling:** Explained two approaches: using interrupt via `END` pin or polling `STATUS_PORT`.
 - **Resources:** Datasheets and IEEE documentation used for reference.
 - **Ports:** Suggested using `$10`, `$11`, and `$12` for data, command, and status ports, respectively.
 
-#### Community Contributions
+## Community Contributions
 - **Manual Writing:** Focused on making Forth easier to learn and program.
 - **String Parsing Enhancements:** Developed to align with standard Forth while exploring advanced features.
 - **Example Code:** Shared simple Forth examples like `: double DUP + ;` and discussed wrapping hexadecimal values. 
 
-#### Personal Insights and Humor
+## Personal Insights and Humor
 - **Firth's Evolution:** Described as an evolving bootstrap system.
 - **Collaborative Impact:** Community engagement encouraged, aligning with TEC-1’s historical collaborative spirit.
 - **Amusing Reflections:** Shared light-hearted comments about obscure bases and abacus analogies."
 
-### Summary
 
-#### Markdown and Documentation
+## Markdown and Documentation
 - **Markdown Tools:** Suggested Visual Studio Code for Markdown editing with live preview.
 - **Learning Resources:** GitHub guides and cheatsheets shared for mastering Markdown syntax.
 
-#### Firth Development
+## Firth Development
 - **Current Focus:** Improving Forth system; targeting TEC-1 compatibility.
 - **Features:** Handles stack operations (`OVER`, `DUP`), integer math, and primitives for customization.
 - **Challenges:** Adapting Firth to fit TEC-1’s limited ROM space; needs 4-8K ROM.
 - **Progress:** Firth occupies around 6K currently; could act as both Forth interpreter and monitor.
 
-#### Hardware Development for TEC-1
+## Hardware Development for TEC-1
 - **TEC-APUS Prototype:** User working on hardware modifications to support 6850 serial I/O and AM9511 math chip.
 - **ROM Replacement:** Proposed rearranging memory to add a monitor at lower addresses and Firth in higher ROM space.
 - **Hardware Testing:** Needs simple Z80 assembly programs to validate circuits and serial communication.
 
-#### Learning and Collaboration
+## Learning and Collaboration
 - **Understanding Firth Code:** Focus on directives (`DW`, `LIT`, `STORE`) and stack diagrams.
 - **Advanced Learning:** Suggested studying straightforward Z80 code, macros, and other Forth systems like GForth or SwiftForth.
 - **Community Growth:** Encouraging engagement from Z80 enthusiasts; sees potential in moving beyond BASIC.
 
-#### Resources and Recommendations
+## Resources and Recommendations
 - **Key References:** Provided links to Forth word lists, hardware diagrams, and datasheets for AM9511 and 6850.
 - **Tools:** Recommended Grant Searle’s wiring for serial I/O and leveraging his BASIC configuration for hardware testing.
 - **Future Plans:** Developing a simple monitor or BIOS for TEC-1 to act as an interface layer for Firth.
 
-#### Challenges and Aspirations
+## Challenges and Aspirations
 - **Debugging Firth:** Ensuring correctness of commands like `/` and improving directives for memory management.
 - **Hardware Integration:** Adapting Firth for TEC-1’s hardware constraints and testing real-time operation.
 - **Long-Term Vision:** Combining TEC-1’s nostalgic appeal with modern functionality and fostering a supportive DIY community."
 
-### Summary
 
-#### Community Engagement
+## Community Engagement
 - Stephen's enthusiasm for retrocomputing and Forth led to the creation of an active group for 8-bit enthusiasts.
 - Members are encouraged to share projects, modifications, and ideas.
 - Focus on making retrocomputing accessible and engaging, particularly for educational purposes in schools.
 
-#### Firth Development
+## Firth Development
 - **Testing Progress:** Ongoing refinement and debugging, such as `TESTMODE` adjustments.
 - **Features:** Core features occupy 3K, with extras and experimental features extending to 6K.
 - **Compatibility:** Plans for adapting Firth to TEC-1 include ROM replacement and managing interrupts.
 - **Goals:** Achieving simplicity, extensibility, and community-driven growth.
 
-#### TEC-1 Hardware Development
+## TEC-1 Hardware Development
 - **Multi-Expansion Slots:** Discussion around creating a TEC-1 board with RC2014-compatible sockets.
 - **APUS Project:** Integration of AM9511 and 6850 chips into TEC-1, with Grant Searle’s designs as a reference.
 - **Interrupts and Testing:** Exploring Z80 interrupt modes for efficient multitasking. Hello World programs suggested for initial hardware validation.
 - **Clock Stability:** Upgrading to a 4MHz crystal oscillator for reliable operation.
 
-#### Philosophical Insights
+## Philosophical Insights
 - **Retrocomputing as Art:** Acknowledgment that retrocomputing is not purely practical but a creative and nostalgic endeavor.
 - **Stephen's Vision:** Rewriting old projects in Forth, reaching educational audiences, and exploring new concepts like a ""buffered ring register.""
 - **Blending Old and New:** Discussions on leveraging modern tools like WebAssembly to extend retrocomputing capabilities.
 
-#### Practical Advice and Collaboration
+## Practical Advice and Collaboration
 - **Simplified Designs:** Emphasis on simplicity to facilitate learning and broader community contributions.
 - **Testing and Debugging:** Step-by-step approach to integrating hardware and software, with frequent validation points.
 - **Community Impact:** Encouraging collaboration through open-source projects, transparent reporting, and shared knowledge on GitHub.
 
-#### Future Directions
+## Future Directions
 - **Forth for the Web:** Exploring Forth implementations on modern platforms like WebAssembly.
 - **Educational Outreach:** Utilizing retrocomputing to teach foundational concepts in technology and programming.
 - **Enhanced TEC-1 Capabilities:** Adapting hardware and software for new projects, including math coprocessors and advanced I/O handling."
 
-### Summary
-
-#### Forth Features and Commands
+## Forth Features and Commands
 - **Comma `,`:** Compiles the number on the top of the stack into the word's definition. Useful for defining arrays (e.g., `1 , 2 , 3 ,`).
 - **Dot `.`:** Prints the number on the top of the stack. Base can be changed using `hex`, `decimal`, or `16 base !`.
 - **String Output `.""`**: Prints a string until the closing `""`.
 
-#### Ongoing Projects
+## Ongoing Projects
 - **SerMon:** A monitor program designed to fit in 2K, combining memory dump, file load, and basic Forth dictionary.
 - **Firth:** Modular design:
   - Core (~3K): Minimum operational words.
@@ -179,41 +172,39 @@
   - Experimental (~6K): Non-standard extended features.
 - **Hardware Testing:** Recommendations to use simpler programs for initial hardware validation before running Firth.
 
-#### TEC-1 Adaptations
+## TEC-1 Adaptations
 - **Memory Map Adjustments:** Firth requires at least 6K ROM space, and memory configuration needs adjusting for TEC-1.
 - **Testing Serial I/O:** Using MC6850 based on Grant Searle’s design; simpler echo program suggested for initial tests.
 - **Interrupts:** $38 (INT) for serial communication; considerations for sharing interrupts among devices.
 - **Bin File Creation:** ASM80 can produce `.bin` files for testing on real hardware.
 
-#### Collaboration and Community
+## Collaboration and Community
 - **Active Forums:** Group discussions cover a range of TEC-1 modifications and 8-bit computing ideas.
 - **Open Source Sharing:** GitHub repos for Firth, SerMon, and TEC-APUS encourage contributions and experimentation.
 - **Educational Outreach:** Plans to use Forth and retrocomputing as a teaching tool in schools.
 
-#### Philosophical and Practical Reflections
+## Philosophical and Practical Reflections
 - **Retrocomputing's Value:** Blending old and new technologies offers insights and a creative outlet.
 - **Tools and Knowledge:** The simplicity of Forth helps abstract complexity, even in constrained systems.
 - **Learning Path:** Starting with simpler tasks like testing serial communication helps build towards more complex implementations like Firth.
 
-#### Next Steps
+## Next Steps
 1. **Test Serial Communication:** Use the `echo-Z80` program to validate 6850 setup.
 2. **Verify Memory Map:** Ensure correct ROM and RAM configurations for running Firth.
 3. **Integrate and Iterate:** Incrementally test and refine Firth's functionality on TEC-1 hardware."
 
-### Summary
-
-#### General Observations on Z80 and MINT
+## General Observations on Z80 and MINT
 - **ChatGPT's Limitations:** It assists with programming but relies on well-defined prompts; complex tasks are often easier to program manually.
 - **Z80 Status:** Considered obsolete for mainstream use but still holds value in retrocomputing and niche applications.
 - **MINT Constraints:** Its design is highly constrained, making it suitable for limited use cases.
 - **Future Focus:** Transitioning efforts towards more modern platforms like ESP32 and advanced microchips, especially for applications like wearables.
 
-#### Recent Activity and Projects
+## Recent Activity and Projects
 - **Floating Point Library:** Recently revisited after a break.
 - **Limited Availability:** Personal commitments and travel reduced coding activity in recent weeks.
 - **MINT Successor:** Current focus is shifting to a new project that builds upon MINT's foundation.
 
-#### Reflections on Progress
+## Reflections on Progress
 - Z80 and MINT are seen as stepping stones, with a broader focus on exploring lightweight, modern computing solutions.
 - Interest remains in small scripting languages, but the goal is to balance simplicity with modern hardware capabilities."
 
@@ -233,7 +224,7 @@
 
 
 
-# Jan 2021 By John Hardy
+# 2021 John Hardy
 
 1. Communication with Sandor:
    - I have been engaged in ongoing discussions with Sandor, the author of the C code.
