@@ -1,5 +1,5 @@
 # General chat about MINT summary
-"### Summary
+### Summary
 
 #### Adding PS2 Keyboard and Screen to TEC-1D
 - Requires both hardware and software modifications.
@@ -40,7 +40,7 @@
 - Incremental and bootstrapped approach to Forth implementation.
 - Strong emphasis on community-driven learning and experimentation."
 
-"### Summary
+### Summary
 
 #### Development of Firth for TEC-1
 - `/` command and unsigned integer division (`U/MOD`) are incomplete; `/` is case-sensitive.
@@ -63,7 +63,7 @@
 - Historical ""Wicked TEC-1"" site moved to GitHub due to domain changes.
 - User made a payment to support the Firth manual development, against John’s initial hesitation to accept."
 
-"### Summary
+### Summary
 
 #### Markdown and Documentation
 - **Editing Tools:** Visual Studio Code recommended for editing Markdown (`.md`) files.
@@ -98,7 +98,7 @@
 - **Collaborative Impact:** Community engagement encouraged, aligning with TEC-1’s historical collaborative spirit.
 - **Amusing Reflections:** Shared light-hearted comments about obscure bases and abacus analogies."
 
-"### Summary
+### Summary
 
 #### Markdown and Documentation
 - **Markdown Tools:** Suggested Visual Studio Code for Markdown editing with live preview.
@@ -130,7 +130,7 @@
 - **Hardware Integration:** Adapting Firth for TEC-1’s hardware constraints and testing real-time operation.
 - **Long-Term Vision:** Combining TEC-1’s nostalgic appeal with modern functionality and fostering a supportive DIY community."
 
-"### Summary
+### Summary
 
 #### Community Engagement
 - Stephen's enthusiasm for retrocomputing and Forth led to the creation of an active group for 8-bit enthusiasts.
@@ -164,7 +164,7 @@
 - **Educational Outreach:** Utilizing retrocomputing to teach foundational concepts in technology and programming.
 - **Enhanced TEC-1 Capabilities:** Adapting hardware and software for new projects, including math coprocessors and advanced I/O handling."
 
-"### Summary
+### Summary
 
 #### Forth Features and Commands
 - **Comma `,`:** Compiles the number on the top of the stack into the word's definition. Useful for defining arrays (e.g., `1 , 2 , 3 ,`).
@@ -200,7 +200,7 @@
 2. **Verify Memory Map:** Ensure correct ROM and RAM configurations for running Firth.
 3. **Integrate and Iterate:** Incrementally test and refine Firth's functionality on TEC-1 hardware."
 
-"### Summary
+### Summary
 
 #### General Observations on Z80 and MINT
 - **ChatGPT's Limitations:** It assists with programming but relies on well-defined prompts; complex tasks are often easier to program manually.
@@ -220,7 +220,7 @@
 
 
 
-## PL-230 USB to Serial Bridge Controller
+# PL-230 USB to Serial Bridge Controller
 
 ![image](https://user-images.githubusercontent.com/58069246/216931385-7c14f5cc-74fb-42ab-b946-4547bc9eb3cd.png)
 
@@ -351,7 +351,7 @@ Preparing a talk for the upcoming Forth 2020 Zoom is an exciting opportunity to 
 Take the time you need to ensure the quality and functionality of ZedForth. Assembly projects require careful attention to detail, and it's important to maintain a thorough and meticulous approach. Best of luck with your talk and the continued development of ZedForth!
 
 ## Chuck M
-I'm not at all interested in 8-bit systems. I'm not even interested in standard Forth; I prefer my more recent dialect. Forth is really most comfortable on 16-bit and up (I designed it on a 16-bit minicomputer originally). I'm zooming in for the Forth group. There will be two hours of presentations. As a guest, I'll be speaking first, and afterward, there will be informal chatter. But I know it will be very late by then (1 am). I'm still working on my Zedforth version, and it's progressing. I will continue documenting it so that you will have a better Forth to learn from, ZedForth. It should end up being a lot faster too, but it's not finished yet. The only way to run it is to execute the tests. I'll create the main once everything is in place. I'm still missing a lot of the interpreter. This is called "Test Driven Development." I write a test for a piece of functionality that fails (because it doesn't exist yet), and then I write as much of it as needed to make it pass. Then I write another test... repeat. It builds up code, is better tested, and needs less debugging to get it working. I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). You can understand the tests. They are in files ending with `.test.z80`. The process is as follows:
+"....I'm not at all interested in 8-bit systems. I'm not even interested in standard Forth; I prefer my more recent dialect. Forth is really most comfortable on 16-bit and up (I designed it on a 16-bit minicomputer originally). I'm zooming in for the Forth group. There will be two hours of presentations. As a guest, I'll be speaking first, and afterward, there will be informal chatter. But I know it will be very late by then (1 am). I'm still working on my Zedforth version, and it's progressing. I will continue documenting it so that you will have a better Forth to learn from, ZedForth. It should end up being a lot faster too, but it's not finished yet. The only way to run it is to execute the tests. I'll create the main once everything is in place. I'm still missing a lot of the interpreter. This is called "Test Driven Development." I write a test for a piece of functionality that fails (because it doesn't exist yet), and then I write as much of it as needed to make it pass. Then I write another test... repeat. It builds up code, is better tested, and needs less debugging to get it working. I have a very clear plan of the functions that I want to implement (Forths all look pretty alike). You can understand the tests. They are in files ending with `.test.z80`. The process is as follows:
 
 ```
 _test
@@ -361,7 +361,7 @@ _end
 _expect "error message if the test fails"
 ```
 
-The test runs and leaves some items on the stack. It calculates a checksum. The next bit pushes the values that the code is expected to leave on the stack and calculates another checksum. If the two checksums don't match, then it aborts and prints the message. Otherwise, it runs the next test. The checksums are numbers that represent the values pushed on the stack and the number of items pushed. The documentation is out of date, but the main thing is that the Z80 stack is used for data (not addresses). The return stack is pointed to by `BC'` (the alternative BC). I use `BC', DE', and HL'` heavily for execution. Meanwhile, I use HL for the top of the data stack, which saves unnecessary pushes and pops. IX, BC, and DE are spare registers. I use IY as a fast way to jump.
+The test runs and leaves some items on the stack. It calculates a checksum. The next bit pushes the values that the code is expected to leave on the stack and calculates another checksum. If the two checksums don't match, then it aborts and prints the message. Otherwise, it runs the next test. The checksums are numbers that represent the values pushed on the stack and the number of items pushed. The documentation is out of date, but the main thing is that the Z80 stack is used for data (not addresses). The return stack is pointed to by `BC'` (the alternative BC). I use `BC', DE', and HL'` heavily for execution. Meanwhile, I use HL for the top of the data stack, which saves unnecessary pushes and pops. IX, BC, and DE are spare registers. I use IY as a fast way to jump...."
 
 
 
@@ -369,11 +369,11 @@ The test runs and leaves some items on the stack. It calculates a checksum. The 
 
 
 
-## Zoom update. 
+# Zoom update. 
 The first two hours of the session were a bit of a train wreck, unfortunately. However, we eventually managed to turn it into a proper Q&A session. I was honestly a bit annoyed at the beginning. On the bright side, a video will be uploaded in a few days for those who couldn't attend. You can check it out at https://youtu.be/zMfdef-nYGY. Now, let's talk about the GA144 Powered by Lemonade-Bleach Battery. This remarkable chip is Chuck Moore's latest Forth creation, the GA144. It's incredibly low powered to the extent that you can run it using a battery made with lemon juice and bleach.
 
 
-## Mint, the TEC-1 Rockstar: Exciting Developments Await!
+# Mint, the TEC-1 Rockstar: Exciting Developments Await!
 
 I'm thrilled to share that Mint is about to take the TEC-1 by storm! Our team has been hard at work, and I can confidently say that Mint is almost complete. What's even more impressive is that it will run smoothly on a classic TEC-1, even without a 6850 ACIA. I believe this will be a game-changer, and I hope you'll share my enthusiasm once you give it a try.
 
@@ -391,7 +391,7 @@ Stay tuned for more updates on Mint's progress, as we prepare to unleash its pow
 
 
 
-## APL style 
+# APL style 
 I have been inspired by other array processing languages, and while I still need to study APL, I find it easy to write routines using APL-style operations like reduce, map, and filter. APL has a certain charm with its array-based approach and unique characters. It's intriguing, especially for smaller languages. If you're interested, you can check out an example of array reduction in APL [here](https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md).
 
 APL has a passionate following, similar to other powerful yet underappreciated languages. B Ulmann and Bernd, for instance, have done remarkable things in this domain. Bernd even created his own APL-style Forth language. Personally, I aim to enhance the capabilities of MINT, my own language, so that it can handle larger projects. Due to the current 2K limit, I had to omit certain features, but I'm collaborating with Craig to design it for an 8K environment. Once that's accomplished, I believe MINT will become highly capable.
@@ -420,7 +420,7 @@ The implementation of the bit-bang port on MINT is similar to what Craig did on 
 
 When using the bit-bang approach, pasting text will require a delay of around 20ms between each character. Despite this delay, it still functions effectively. Therefore, you can edit your program on your laptop and use cut and paste functionality to send code to MINT. The delay you experience is a feature of the terminal program itself. I recommend using Tera Term, which you can find at the following link: [https://ttssh2.osdn.jp/index.html.en](https://ttssh2.osdn.jp/index.html.en).
 
-## ROM ready soon
+# ROM ready soon
 That's great news! We're working hard to have a ROM ready soon, and our plan is to announce it in December 2021. I'm really excited about this release, but Craig wants to ensure that some issues on his 6850 board are fixed before we proceed. Thankfully, the board has automated tests, which gives me a lot of confidence in its reliability. Having these tests in place means I can refactor the code without worrying about accidentally breaking anything without realizing it.
 
 Right now, the code runs smoothly in asm80. If you're interested, you can try it out yourself by importing the repository from https://github.com/monsonite/MINT into asm80. Once you've done that, you can emulate the file "TEC-1ROM10.z80" and explore its functionality firsthand.
@@ -428,7 +428,7 @@ Right now, the code runs smoothly in asm80. If you're interested, you can try it
 It's interesting to note that the term "refactor code" became more popular within the Forth community in the 1980s. Although it has a mathematical touch to it, programming with a stack structure is quite similar to working with algebra. Refactoring is a common term in software engineering and refers to the process of improving or restructuring existing code without changing its functionality. It's a crucial aspect of software development that helps make code more readable, maintainable, and efficient.
 
 
-## Syntax
+# Syntax
 When you execute `> 1 2 + .`, the output is `> 00003`. Personally, I would prefer it to display as `> 3` without the leading zeros. It's something I plan to address and fix in the future, so it presents the output in a more concise manner.
 
 MINT currently doesn't have a dictionary, so it consists of all the symbols and many alternate combinations. For example, to count to 100, you can use `10(.)`. The numbers are aligned like hexadecimal numbers, which helps with readability. Due to the limited space available, any improvements or enhancements will have to wait. However, the README file contains the entire language presented in a table format.
@@ -442,7 +442,7 @@ One of the great things about MINT is that you have the variables `a` to `z` at 
 You're correct that the wording and terminology in MINT can be improved. The word "opcode" is used, but there are both user-defined definitions and built-in operations, which are represented by a single character. We refer to them as operations, but nailing down the precise terminology is certainly a challenge. Some familiar concepts from other languages are present, but the syntax is unique. For instance, `"`, duplicates the top of the stack because there are two ticks side by side. In Forth, this is known as DUP. Similarly, `'` drops the top of the stack, as it's represented by a single tick, which is DROP in Forth. Most of the operations make sense once you become familiar with them. For logical operations, `&`, `|`, `^`, `~`, and `\\` are used for AND, OR, XOR, INVERT, and BACKSLASH (a logical operation) respectively. There's one peculiar operation that I can blame Ken for 😂, which is `{` for shift left and `}` for shift right. It may seem strange at first, but you'll get used to it. Most concepts are quickly learned and make sense once you become familiar with them.
 
 
-## Is it bug free? 
+# Is it bug free? 
 While I believe MINT is relatively bug-free, it's not very forgiving when it comes to user errors, so it can crash in certain cases. For example, if you enter a `;` without a matching `:` preceding it, it can lead to a crash. Currently, error handling is minimal to save space, assuming that users know what they're doing. However, I don't think there are any significant bugs in the language itself. The tests I've conducted help ensure its stability and reliability. 
 
 To further enhance the language's robustness, it might be beneficial to have an editor called "Lint" (rhyming with MINT) that can catch and report errors during development. Rather than rewriting the MINT source, it's advisable to develop most utilities within MINT itself.
@@ -452,16 +452,15 @@ If you check the repository, you'll find a file named `test.z80`, which contains
 One powerful feature of MINT is the ability to create arrays. For example, you can create a 16-bit value array by simply typing `[1 2 3]`, and MINT will allocate the array, push its pointer onto the stack, and also provide the array's length. Additionally, you can declare a byte array using `\[1 2 3]`, and MINT will return the address and length of the array in bytes. These array capabilities make MINT quite versatile despite its simplicity. Although string support is not available in the current version due to space limitations, it is planned for the next version. In the meantime, you can print strings of text by using backticks (``hello``) instead of single quotes ('), where the backtick symbol is located on the keyboard.
 
 
-### Crag Jones
+# Crag Jones
 "My job is to get MINT running on the TEC/SC, so I have to learn how to program it myself. I'm not a Forth guy either, so it's going to be a steep learning curve for me. Ken and John have done an impressive job squeezing a lot into the 2K space of the original TEC ROM."
 
 Indeed, MINT is designed to run through a serial port. The main goal is to make it compatible with the old TEC-1 system, which consists of 2K ROM and 2K RAM. To achieve this, an additional serial port needs to be added to the original TEC-1 setup. You have the option to use either bit-banging, similar to the SC (Southern Cross) implementation, or the 6850 ACIA (Asynchronous Communications Interface Adapter). The tec-APUS board, along with its math chip, would be a perfect fit for running MINT and enabling higher-level mathematical operations. It adds to the excitement and fun of the project.
 
 To expand the TEC board's input/output capabilities, a modification will be necessary. Craig plans to discuss this with CH (presumably a collaborator or colleague) to gather their thoughts and expertise. Currently, they are about a day away from trying out the APU (presumably referring to the tec-APUS board). Until they ensure its full functionality, it's best not to get too excited about another revision just yet.
 
-xxx
 
-###  Back to John...
+#  Back to John...
 
 Maths question about `/`
 ```
@@ -483,26 +482,31 @@ We have put a fork of MINT and the MINT documentation into the tec1-group. This 
 - https://github.com/tec1group/MINT-Documentation/blob/main/counter.md
 
 
-Speed; we measured some rough speeds, MINT is at least 10 times faster than BASIC on a Z80, maybe a 10th the speed of native but we'll have to see, so for a 4 mhz clock is that like 400 kHz clock, we need to come up with more representative programs in native and MINT to get a fair comparison, right now we are just doing raw loops with nothing in them. On a 4Mhz Z80 run MINT, it would be a 10th less of the speed of native, that's a guess, so that means it would act like a native z80 running at 400 KHz. Given that the original tec-1 ran at like 100 Khz and Mon-1 expects that to do music, I think we have enough speed. I was worried about this for a while but it seems pretty good. I need to give it more realistic benchmarks though, ones with calculations before I make too many claims. Take a look at this example because it uses a number of MINT concepts, you can use the documentation 
+# Speed
+we measured some rough speeds, MINT is at least 10 times faster than BASIC on a Z80, maybe a 10th the speed of native but we'll have to see, so for a 4 mhz clock is that like 400 kHz clock, we need to come up with more representative programs in native and MINT to get a fair comparison, right now we are just doing raw loops with nothing in them. On a 4Mhz Z80 run MINT, it would be a 10th less of the speed of native, that's a guess, so that means it would act like a native z80 running at 400 KHz. Given that the original tec-1 ran at like 100 Khz and Mon-1 expects that to do music, I think we have enough speed. I was worried about this for a while but it seems pretty good. I need to give it more realistic benchmarks though, ones with calculations before I make too many claims. Take a look at this example because it uses a number of MINT concepts, you can use the documentation 
 
 - https://github.com/tec1group/MINT-documentation/blob/main/counter.md 
 - https://github.com/tec1group/MINT-Documentation/blob/main/All_Chapters.md
  
 
-BASIC; I don't know why this was the only option back in the 1980s, There was one Forth based Sinclair clone but not much else. These days it's all MicroPython but thats slow also on small machines, maybe the change was so radical, Forth can look off world to the lazy eye. So it may have fallen between machine code and high level language. The target for MINT is for machine code programmers who want to prototype quickly. The interactivity and no assembler or compiler is the main selling point. But you still need to understand bits, bytes, memory and ports. The techniques of Forth style programming can be daunting at first but I think there are some good practices to learn. Also I thought MINT is easier to use than Forth. Anything you learn in MINT can be applied to Forth however the best thing is there are lots of global variables available so you can get away with less stack juggling. You can take the regular Forth and write the MINT equivalent. Using variables is easier while learning and trying things out. The system is still limited though, keep in mind it's a 2K language, but we can explore how to work with those limitations and to expand and improve them. Tiny basic, the smallest basic is still 4k, add more RAM and you can write more code. It uses a heap, so you don't always have the use the variables. You can create arrays of any length in memory. Yeah a big part of introducing MINT to the TEC-1 group should be the explain how the ROM works.
+# BASIC
+I don't know why this was the only option back in the 1980s, There was one Forth based Sinclair clone but not much else. These days it's all MicroPython but thats slow also on small machines, maybe the change was so radical, Forth can look off world to the lazy eye. So it may have fallen between machine code and high level language. The target for MINT is for machine code programmers who want to prototype quickly. The interactivity and no assembler or compiler is the main selling point. But you still need to understand bits, bytes, memory and ports. The techniques of Forth style programming can be daunting at first but I think there are some good practices to learn. Also I thought MINT is easier to use than Forth. Anything you learn in MINT can be applied to Forth however the best thing is there are lots of global variables available so you can get away with less stack juggling. You can take the regular Forth and write the MINT equivalent. Using variables is easier while learning and trying things out. The system is still limited though, keep in mind it's a 2K language, but we can explore how to work with those limitations and to expand and improve them. Tiny basic, the smallest basic is still 4k, add more RAM and you can write more code. It uses a heap, so you don't always have the use the variables. You can create arrays of any length in memory. Yeah a big part of introducing MINT to the TEC-1 group should be the explain how the ROM works.
 
 
-Trampoline; That's a definite speed feature I learned from Australian Forther; Peter Jakacki. It means you only need to look up a byte instead of a 16 bit word, this makes the lookup much faster, maybe double. But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page, hence the "trampoline" which is Ken's term he learned from the Gigatron guys. So you put your primitives in that first page and jump out for the longer routines. A byte gives you one in 256 bytes to jump to. You can put a routine right there or a jump. Short really common routines are inlined in the 256 bytes but you can't fit everything in there. So all the classics are there like dup, drop, swap etc.
+# Trampoline
+That's a definite speed feature I learned from Australian Forther; Peter Jakacki. It means you only need to look up a byte instead of a 16 bit word, this makes the lookup much faster, maybe double. But it means that you need to jump elsewhere if the code is too long to fit in the 256 byte page, hence the "trampoline" which is Ken's term he learned from the Gigatron guys. So you put your primitives in that first page and jump out for the longer routines. A byte gives you one in 256 bytes to jump to. You can put a routine right there or a jump. Short really common routines are inlined in the 256 bytes but you can't fit everything in there. So all the classics are there like dup, drop, swap etc.
 
 
-Classic toggle a LED, what would the MINT code look like ? 
+# Classic toggle a LED
+what would the MINT code look like ? 
 ```
 1 2\O 0 2\O  \\in ver 1.0
 ```
 Also a flashing LED might needs a delay so maybe add `1000()`. The `2\I` reads the port and puts the result in the stack. `\I` and `\O` are examples of `\` commands, that's how I expanded the vocabulary from tiny languages like STABLE and made it more capable like Forth. So retrospectively we should revisit all past Talking Electronics ASM code examples to MINT. Also BASIC, C, Fortran, regular Forth and more is not off limits.
 
 
-Advanced examples; I implemented map, reduce and filter over arrays. There is a lot of power in arrays. Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md . It shows how you can do a bunch of different actions with little code. It's main job is to fill the gap between full on assembly language which I consider to be hard and interfacing to hardware. So MINT is not meant to be advanced. Ee can improve it to make it more useful. I think Craig is enjoying playing with it with his hardware, so I think it may work out good for a few people who like to make things. I'm not expecting it to be a good success outside of say three or four people in the group. Anyway I'd say your interest in Forth on the TEC-1 was a big part of the reason why MINT exists. We have do some outstanding project to put it in. We have to do HARDWARE projects with it. That is the only way to get tec-1 members interested in it. It's a lot easier for people to make hardware than to write software. There are some exceptions like Brian but most are hardware first people. Also you can embed MINT in your machine code very easily too. eg,
+# Advanced examples
+I implemented map, reduce and filter over arrays. There is a lot of power in arrays. Just a sample https://github.com/monsonite/MINT-Documentation/blob/main/reduce.md . It shows how you can do a bunch of different actions with little code. It's main job is to fill the gap between full on assembly language which I consider to be hard and interfacing to hardware. So MINT is not meant to be advanced. Ee can improve it to make it more useful. I think Craig is enjoying playing with it with his hardware, so I think it may work out good for a few people who like to make things. I'm not expecting it to be a good success outside of say three or four people in the group. Anyway I'd say your interest in Forth on the TEC-1 was a big part of the reason why MINT exists. We have do some outstanding project to put it in. We have to do HARDWARE projects with it. That is the only way to get tec-1 members interested in it. It's a lot easier for people to make hardware than to write software. There are some exceptions like Brian but most are hardware first people. Also you can embed MINT in your machine code very easily too. eg,
 ```
 CALL enter
 .cstr "Hello World"
