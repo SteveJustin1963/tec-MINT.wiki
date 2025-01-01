@@ -10,7 +10,7 @@ oldest to newest
 ## Opening TEC1DV3 File
 - Files are in Protel Autotrax format.
 - No schematic file available.
-- It's a functional ""jumping-off point"" identical to TEC1D.
+- It's a functional ""jumping-off point"" identical to TEC1D. 
 
 ## ASM80 Issues and Debugging
 - ASM80 is recommended for Z80 assembly code.
