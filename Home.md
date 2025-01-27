@@ -1344,7 +1344,9 @@ Remember that proper interrupt handling is crucial for system stability, especia
   - https://github.com/jhlagado/MINTY
   - https://github.com/jhlagado/monty
   - https://github.com/jhlagado/Mindy
-  -  
+  - https://github.com/SteveJustin1963/MINTX
+  - https://github.com/SteveJustin1963/Tec-TACIT
+  - 
 
 ## Iterate
 - new monitor
