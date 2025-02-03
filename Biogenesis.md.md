@@ -4572,9 +4572,9 @@ ENDLOOP:
 IY always holds the address of NEXT, allowing for quick jumps back to the interpreter.
 
 
-Here are some interesting things you might have overlooked in your files:
+## Structure comments
 
-### **MEAT-EXTRACTION.md**
+
 1. **Highly Optimized Register Usage**  
    - Your Z80 implementation of Mint (Forth-like) language efficiently uses registers for distinct tasks:
      - **AF**: Arithmetic and condition flags.
