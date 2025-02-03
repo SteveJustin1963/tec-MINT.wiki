@@ -2993,7 +2993,6 @@ Example usage:
 
 Like `/r`, this is an alternate variable accessed with forward slash because it's in the ALTVARS space.
 
-////   redo from here as answers are sus --------------////////////////////////////////////////////////////////////////////////////////////////////
 
 #### `/v` Interrupt ID
 Here's where `/v` (interrupt ID) is implemented in the code:
@@ -3214,8 +3213,6 @@ For example:
 
 Like other system variables (`/r`, `/s`, `/v`), this is an alternate variable accessed with forward slash because it's in the ALTVARS space.
 
-/////
-
 
 In the MINT system, `/z` is a system variable that represents the name (single character) of the last defined function.
 
@@ -3303,7 +3300,7 @@ Example usage:
 
 Like other system variables, this is an alternate variable accessed with forward slash because it's in the ALTVARS space.
 
-//////
+ 
 
 
 In the MINT system, `/b` (actually `vByteMode`) is a system variable that controls whether the interpreter is in byte mode or word mode.
@@ -3405,7 +3402,7 @@ Used to check for:
 
 Like other system variables, this is an alternate variable accessed with forward slash because it's in the ALTVARS space.
 
-////
+ 
 Here's a practical example of using `/c` to check the carry flag:
 
 For addition overflow:
@@ -4420,8 +4417,7 @@ Would you like to see:
 3. Different mathematical patterns using both indices?
 
    
-///////////////////////////////////////////////////////////////
-
+ 
 
 # Register usage
 
