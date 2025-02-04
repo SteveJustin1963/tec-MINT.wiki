@@ -172,3 +172,44 @@ Feel free to modify and extend this code to meet your exact needs.
    - When you finally load this into the MINT interpreter, you’d remove inline comments and format it as one line per function, per the manual’s guidelines.
 
 In summary, the code is expected to let you interactively edit a single line of text (the code for a function), using basic cursor movement and text insertion/deletion, and then save the result when you press Enter.
+
+
+# debug 
+Below is a revised version of the conceptual code. In this version, every major step prints a very short debug message (just a “D” followed by a number) so you can track execution by line number. (Remember that when you load code into MINT you must remove inline comments and format each function as a single line.)
+
+```mint
+:SL `D1`/N /U( /K ) ;
+:SR `D2`/N /U( /K ) ;
+:XE
+  f! 256/A b! 0l! 0p! 0d!
+  `EDIT: ` f, `/N `D3`/N
+  /U(
+    /K k! `D4`/N
+    k 13= ( 1d! `D5`/N )
+    /E( k 8= ( p 0> ( `D6`/N p 1- p! SL p 1- p! l 1- l! ) ) )
+    /E( k 16= ( p 0> ( `D7`/N p 1- p! ) ) )
+    /E( k 17= ( p l< ( `D8`/N p 1+ p! ) ) )
+    /E( k 32>= k 126<= & ( p l< ( `D9`/N SR ) b p\! `D10`/N p 1+ p! l 1+ l! ) )
+  )
+  d /T= ( /W )
+  `D11`/N `\r`/C 0 /i! 0 l? ( b /i? /C /i 1+ /i! )
+  `SAVED`/N `D12`/N
+;
+```
+
+### Explanation of the Debug Messages
+
+- **D1:** Printed when the **Shift-Left** routine (`:SL`) is called.
+- **D2:** Printed when the **Shift-Right** routine (`:SR`) is called.
+- **D3:** Printed after initialization (buffer allocated, variables set) in the main editor.
+- **D4:** Printed each time a key is read.
+- **D5:** Printed when the Enter key (ASCII 13) is pressed, signaling that editing should finish.
+- **D6:** Printed when Backspace (ASCII 8) is processed (if the cursor is > 0).
+- **D7:** Printed when the Left Arrow (assumed ASCII 16) is pressed.
+- **D8:** Printed when the Right Arrow (assumed ASCII 17) is pressed.
+- **D9:** Printed right before calling the shift-right routine (for inserting a character in the middle).
+- **D10:** Printed after inserting a printable character (ASCII 32–126).
+- **D11:** Printed before reprinting the buffer after processing a key.
+- **D12:** Printed after the editing session is finished and the buffer is saved.
+
+This version uses very short debug messages so you can quickly see the flow of execution. Adjust key codes or add further logic as needed for your terminal or desired behavior.
