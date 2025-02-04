@@ -84,7 +84,15 @@ Because full insertion/deletion requires “shifting” routines, two helper fun
 **Clean (no comments) version for upload:**
 
 ```mint
-:SL /U( /K ) ; :SR /U( /K ) ; :XE f! 256/A b! 0l! 0p! 0d! `EDIT ` f, `:`, /N /U( /K k! k 13= ( 1d! ) /E( k 8= ( p 0> ( p 1- p! SL p 1- p! l 1- l! ) ) /E( k 16= ( p 0> ( p 1- p! ) ) ) /E( k 17= ( p l< ( p 1+ p! ) ) ) /E( k 32>= k 126<= & ( p l< ( SR ) ) b p\! p 1+ p! l 1+ l! ) ) d /T= ( /W ) `\r`/C 0 /i! 0 l? ( b /i? /C /i 1+ /i! ) `SAVED`/N ;
+:SL /U( /K ) ; 
+:SR /U( /K ) 
+; :XE f! 256/A b! 0l! 0p! 0d! `EDIT ` f, `:`, /N /U( /K k! k 13= ( 1d! ) 
+/E( k 8= ( p 0> ( p 1- p! SL p 1- p! l 1- l! ) ) 
+/E( k 16= ( p 0> ( p 1- p! ) ) ) 
+/E( k 17= ( p l< ( p 1+ p! ) ) ) 
+/E( k 32>= k 126<= & ( p l< ( SR ) ) b p\! p 1+ p! l 1+ l! ) ) 
+d /T= ( /W ) `\r`/C 0 /i! 0 l? ( b /i? /C /i 1+ /i! ) `SAVED`/N ;
+
 ```
 
 –––––––––––––––––––––––––––––––––––––––––––––––––––
