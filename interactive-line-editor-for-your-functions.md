@@ -213,3 +213,61 @@ Below is a revised version of the conceptual code. In this version, every major 
 - **D12:** Printed after the editing session is finished and the buffer is saved.
 
 This version uses very short debug messages so you can quickly see the flow of execution. Adjust key codes or add further logic as needed for your terminal or desired behavior.
+
+
+
+## convert ASCII viewer to MINT code
+
+
+
+This MINT code does the following:
+
+1. Stores the main program in function A
+2. Prints initial instruction message
+3. Creates an infinite loop with /U
+4. Uses /K to read keyboard input
+5. Handles three cases:
+   - Escape sequences (ASCII 27)
+   - Arrow keys (27, 91, third key)
+   - Regular keys
+6. Exits when 'q' (ASCII 113) is pressed
+
+Key differences from the original:
+- Uses MINT's built-in /K for keyboard input instead of Java Robot
+- Simplified control flow using MINT's conditional syntax
+- Direct ASCII value display without Java dependencies
+- Uses single-character variables (k, s, t) per MINT's requirements
+
+To use the program:
+1. Enter the code one function at a time at the MINT prompt
+2. Run by typing A
+3. Press keys to see their ASCII values
+4. Press 'q' to quit
+
+```
+// Main program - store in A
+:A 
+`Press any key to see ASCII value. Press q to quit.` /N
+/U(                    // Infinite loop
+    /K k!             // Read key and store in k
+    k 27 = (          // Check for escape key (27)
+        /K s!         // Get second key
+        s 91 = (      // Check for [ character (91)
+            /K t!     // Get third key if arrow key
+            `Special Key: ` k . ` ` s . ` ` t . /N
+        ) /E (
+            `Escape sequence: ` k . ` ` s . /N
+        )
+    ) /E (
+        `Key pressed: ` k /C ` ASCII: ` k . /N
+    )
+    k 113 = (        // Check for 'q' (113)
+        `Exiting...` /N
+        /F /W        // Break loop
+    )
+)
+;
+
+// Run with: A
+
+```
