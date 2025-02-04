@@ -102,3 +102,73 @@ d /T= ( /W ) `\r`/C 0 /i! 0 l? ( b /i? /C /i 1+ /i! ) `SAVED`/N ;
 Remember that this is only a starting point—a “proof‐of‐concept” written in MINT style. You may need to implement the inner shifting loops (in SL and SR) in full and adjust the control–key codes (16, 17, 8, 13) to match your terminal’s behavior. 
 
 Feel free to modify and extend this code to meet your exact needs.
+
+
+
+# explanation of what the conceptual code is intended to do:
+
+1. **Overall Purpose**  
+   The code is meant to create an interactive line editor for editing your function definitions. When you invoke it (for example, by typing `XE x`), it starts an editing session for the function identified by the letter (in this case, `x`). During this session, you can move the cursor left or right, insert printable characters, and delete characters. When you press Enter, the edited line is saved.
+
+2. **Buffer Setup**  
+   - The code begins by reading the function letter (the character following “XE”) and storing it in a variable (here labeled as `f`).  
+   - It then allocates a 256-byte memory buffer (with the `/A` operator) to hold the line of text you will edit.  
+   - Two other variables are initialized:
+     - `l` represents the current length of the line (initially 0).
+     - `p` represents the current cursor position within the buffer (initially 0).
+   - A flag variable `d` is set to 0 to indicate that editing is not yet finished.
+
+3. **Display of Header**  
+   The program prints a header (for example, “EDIT: x”) to show which function is being edited.
+
+4. **Main Editing Loop**  
+   The code then enters an unlimited loop (using `/U`) that repeatedly:
+   - **Reads a Key:**  
+     It waits for a keypress using `/K` and stores the key in variable `k`.
+     
+   - **Checks for Special Keys:**  
+     The code then tests `k` against several key codes:
+     
+     - **Enter Key (ASCII 13):**  
+       If the key is Enter, the done flag (`d`) is set. This will eventually break out of the loop, meaning editing is finished.
+       
+     - **Backspace Key (ASCII 8):**  
+       If Backspace is pressed and the cursor is not at the beginning (`p > 0`), the code:
+         - Moves the cursor one position to the left.
+         - Calls the helper routine `SL` (Shift Left), which is intended to remove the character at the current cursor by shifting all characters to the right of the cursor one position to the left.
+         - Decreases the total length of the line by one.
+         
+     - **Left Arrow (assumed ASCII 16):**  
+       If the left arrow key is pressed and the cursor is not at the start, the cursor is moved one position to the left.
+       
+     - **Right Arrow (assumed ASCII 17):**  
+       If the right arrow key is pressed and the cursor is not at the end of the current text, the cursor is moved one position to the right.
+       
+     - **Printable Characters (ASCII 32 to 126):**  
+       If a printable character is entered:
+         - If the cursor is not already at the end (meaning you’re inserting in the middle), the code calls the helper routine `SR` (Shift Right) to move the text at and after the cursor one position to the right to make room.
+         - The new character is then inserted into the buffer at the current cursor position.
+         - The cursor position and the length of the text are incremented.
+
+5. **Reprinting the Edited Line**  
+   After each key press is handled, the program:
+   - Sends a carriage return (using `/C` with the string `\r`) to move the cursor back to the beginning of the line.
+   - Loops over the buffer (from index 0 to the current length `l`) and prints each character so you see the updated line.
+
+6. **Exiting the Loop and Saving**  
+   When you press Enter (which sets the done flag), the loop exits. The code then prints a “SAVED” message to indicate that the editing session is complete. At that point, the buffer holds the new text for the function definition, which you could then use to redefine or update the function.
+
+7. **Helper Functions (`SL` and `SR`)**  
+   - **Shift Left (`SL`):**  
+     This routine is intended to “delete” a character at the current cursor by shifting all subsequent characters left by one.  
+   - **Shift Right (`SR`):**  
+     This routine is meant to make room for inserting a new character by shifting characters to the right starting from the current cursor position.
+     
+   Note: The inner loops for these helper functions are shown as pseudo-code. In a full implementation, you would need to write the actual shifting logic so that each character in the buffer is correctly moved.
+
+8. **Assumptions and Adaptations**  
+   - The code assumes specific ASCII codes for the Enter key, Backspace, and arrow keys (e.g., 13 for Enter, 8 for Backspace, 16 for left arrow, and 17 for right arrow). You might need to adjust these based on your terminal's actual key codes.
+   - This is a conceptual “proof-of-concept” implementation. Due to MINT’s minimal nature, additional work and testing may be required to handle all edge cases (such as reaching the beginning or end of the line, or shifting large amounts of text).
+   - When you finally load this into the MINT interpreter, you’d remove inline comments and format it as one line per function, per the manual’s guidelines.
+
+In summary, the code is expected to let you interactively edit a single line of text (the code for a function), using basic cursor movement and text insertion/deletion, and then save the result when you press Enter.
