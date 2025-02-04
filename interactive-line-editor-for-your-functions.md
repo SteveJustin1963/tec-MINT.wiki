@@ -14,6 +14,7 @@ Because full insertion/deletion requires “shifting” routines, two helper fun
 > This code is only a conceptual implementation. MINT is very minimal, so a fully working interactive editor with proper cursor‐positioning and dynamic redefinition may require further work and testing. When uploading code into MINT you must remove inline comments and put each function on one line.
 
 –––––––––––––––––––––––––––––––––––––––––––––––––––
+
 **Conceptual MINT Code (with comments for explanation):**
 
 ```mint
@@ -81,6 +82,7 @@ Because full insertion/deletion requires “shifting” routines, two helper fun
 ```
 
 –––––––––––––––––––––––––––––––––––––––––––––––––––
+
 **Clean (no comments) version for upload:**
 
 ```mint
@@ -96,6 +98,7 @@ d /T= ( /W ) `\r`/C 0 /i! 0 l? ( b /i? /C /i 1+ /i! ) `SAVED`/N ;
 ```
 
 –––––––––––––––––––––––––––––––––––––––––––––––––––
+
 Remember that this is only a starting point—a “proof‐of‐concept” written in MINT style. You may need to implement the inner shifting loops (in SL and SR) in full and adjust the control–key codes (16, 17, 8, 13) to match your terminal’s behavior. 
 
 Feel free to modify and extend this code to meet your exact needs.
