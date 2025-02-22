@@ -11,7 +11,7 @@ After each key the program reprints the edited line (using a carriage return, he
 Because full insertion/deletion requires “shifting” routines, two helper functions (SL and SR) are defined below. (In a real system you might need to adapt these routines to your environment.) 
 
 > **NOTE:**  
-> This code is only a conceptual implementation. MINT is very minimal, so a fully working interactive editor with proper cursor‐positioning and dynamic redefinition may require further work and testing. When uploading code into MINT you must remove inline comments and put each function stating one a new line.
+> This code is only a conceptual implementation. MINT is very minimal, so a fully working interactive editor with proper cursor‐positioning and dynamic redefinition may require further work and testing. When uploading code into MINT you must remove inline comments and put each function starting one a new line.
 
 –––––––––––––––––––––––––––––––––––––––––––––––––––
 
