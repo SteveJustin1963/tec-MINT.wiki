@@ -1,5 +1,36 @@
+# stuff
+- https://github.com/jhlagado/www.colorforth.com
+- https://github.com/jhlagado/firth
+- https://github.com/jhlagado/siena
+- https://github.com/jhlagado/menta
+- https://github.com/jhlagado/minto
+- https://github.com/jhlagado/sectorforth
+- https://github.com/jhlagado/zedforth
+- https://github.com/jhlagado/MINTY
+- https://github.com/jhlagado/monty
+- https://github.com/jhlagado/Mindy
+- https://github.com/SteveJustin1963/MINTX
+- https://github.com/SteveJustin1963/Tec-TACIT
+- https://github.com/monsonite/MINT
+- https://github.com/monsonite/SIMPL
+- https://github.com/monsonite/MINT-Documentation
+- https://github.com/tec1group/MINT-cookbook
+- chat https://github.com/SteveJustin1963/tec-MINT/wiki
+- Help file   https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
+- https://github.com/SteveJustin1963/tec-scope and 
+- https://github.com/SteveJustin1963/tec-MINT/tree/main/code
+
+
+## Iterate
+- new monitor
+- compiler for standalone 
+- talk to all standard HW addons
+- build new projects
+- future : https://github.com/SteveJustin1963/tec-MINT/blob/main/docs/history.md
+
+
 # General chat about MINT summary
-oldest to newest
+ 
 
 ## Adding PS2 Keyboard and Screen to TEC-1D
 - Requires both hardware and software modifications.
@@ -1333,39 +1364,27 @@ Remember that proper interrupt handling is crucial for system stability, especia
 
 ////////////////////////////
 
-## MINT family
-  - https://github.com/jhlagado/www.colorforth.com
-  - https://github.com/jhlagado/firth
-  - https://github.com/jhlagado/siena
-  - https://github.com/jhlagado/menta
-  - https://github.com/jhlagado/minto
-  - https://github.com/jhlagado/sectorforth
-  - https://github.com/jhlagado/zedforth
-  - https://github.com/jhlagado/MINTY
-  - https://github.com/jhlagado/monty
-  - https://github.com/jhlagado/Mindy
-  - https://github.com/SteveJustin1963/MINTX
-  - https://github.com/SteveJustin1963/Tec-TACIT
-  - 
 
-## Iterate
-- new monitor
-- compiler for standalone 
-- talk to all standard HW addons
-- build new projects
-- future : https://github.com/SteveJustin1963/tec-MINT/blob/main/docs/history.md
+# if (then) /E(else )
+```
+
+Wed 10:28 PM
+You sent
+HI am trying to get my head around how i might use /F with if (then)(else).. i tried :A 1 0 =  /F= (1)(0);
+:B 0 0 = /F= (1)(0);
+:C -1 0 = /F= (1)(0); and got some crazy stuff
 
 
+John
+Sure /F= should work like 0= and that should invert the boolean's value
+John
+But if you are using mint2 the if else has changed
+John
+Else is marked by the /E command so
 
-## Ref
-- https://github.com/monsonite/MINT
-- https://github.com/monsonite/SIMPL
-- https://github.com/monsonite/MINT-Documentation
-- https://github.com/tec1group/MINT-cookbook
-- chat https://github.com/SteveJustin1963/tec-MINT/wiki
-- Help file   https://docs.google.com/spreadsheets/d/1uoJT1DG8Mu-oMqlK1f7USof6CF3R0vvWduXqJm4WmjY/edit#gid=0
-- https://github.com/SteveJustin1963/tec-scope and 
-- https://github.com/SteveJustin1963/tec-MINT/tree/main/code
- 
-
+1 0 = /F = (true) /E (false)
+John
+John Hardy
+I decided that ()() was weird syntax because you couldn't put spaces between the () and (). This made it a special syntax which I didn't like
+````
 
