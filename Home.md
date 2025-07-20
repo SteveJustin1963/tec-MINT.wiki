@@ -1,3 +1,2 @@
-Welcome to the tec-MINT wiki!
+- https://dev.to/ianwitham/a-brief-introduction-to-durexforth-for-the-commodore-64-1c99
 
-Pick a page from the wiki to read , see RHS of page
