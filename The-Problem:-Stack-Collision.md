@@ -220,3 +220,183 @@ After implementing these changes:
 4. **Load test**: Intel HEX loading (if enabled) shouldn't overwrite buffers
 
 The original analysis was spot-on about the **root cause**, but in a multi-file project you need to ensure the fix is **architecturally sound** across all the component files and build configurations.
+
+
+# steps to fix
+
+Looking at your MINT project structure and the TEC-1ROM10.txt listing, here's a **step-by-step fix guide**:Based on your TEC-1ROM10.txt listing, here's the **exact step-by-step fix**:
+
+## **Step 1: Fix Memory Layout Constants**
+
+**File: `constants.asm` or wherever these are defined**
+
+Find this section (around line 23-26):
+```asm
+ROMSTART:   EQU   $0000   
+RAMSTART:   EQU   $0800   
+ROMSIZE:    EQU   $0800   
+RAMSIZE:    EQU   $0800   
+```
+
+**ADD these new constants:**
+```asm
+ROMSTART:   EQU   $0000   
+RAMSTART:   EQU   $0800   
+ROMSIZE:    EQU   $0800   
+RAMSIZE:    EQU   $0800   
+; ADD THESE NEW LINES:
+CPUSTACK:   EQU   $1000   ; CPU stack at top of 2K RAM
+STACKGUARD: EQU   $0F00   ; Guard boundary (256 bytes below top)
+```
+
+## **Step 2: Fix Stack Initialization** 
+
+**File: `MAIN.asm` or wherever RESET routine is**
+
+Find line 152 (in RESET routine):
+```asm
+LD   SP,stack     ; OLD - this causes the collision!
+```
+
+**CHANGE TO:**
+```asm
+LD   SP,CPUSTACK  ; NEW - CPU stack at top of RAM
+```
+
+## **Step 3: Fix RAM Layout**
+
+**File: `ram.asm`**
+
+Find this section (around line 14-15):
+```asm
+DSTACK:      
+STACK:       
+```
+
+**CHANGE TO:**
+```asm
+DSTACK:      ; MINT interpreter data stack (software managed)
+CPUSTACK_DEF: EQU CPUSTACK  ; CPU hardware stack (reference only)
+STACK:      EQU CPUSTACK    ; Alias for compatibility
+```
+
+## **Step 4: Add Heap Protection**
+
+**File: `MAIN.asm`**
+
+Find the `ALLOC_:` routine (around line 600):
+```asm
+ALLOC_:      
+   POP   de   
+   LD    hl,(vHeapPtr)   
+   PUSH  hl   
+   ADD   hl,de   
+   LD    (vHeapPtr),hl   
+   JP    (iy)
+```
+
+**REPLACE WITH:**
+```asm
+ALLOC_:      
+   POP   de                    ; requested size
+   LD    hl,(vHeapPtr)        
+   PUSH  hl                   ; return current heap ptr
+   ADD   hl,de                ; calculate new heap ptr
+   
+   ; ADD STACK COLLISION PROTECTION:
+   LD    bc,STACKGUARD        ; Load guard boundary
+   OR    a                    ; Clear carry
+   SBC   hl,bc               ; Check if heap would hit stack area
+   JP    NC,alloc_overflow    ; Abort if collision
+   ADD   hl,bc               ; Restore hl to new heap ptr
+   
+   LD    (vHeapPtr),hl       ; Update heap pointer
+   JP    (iy)                ; Continue
+
+alloc_overflow:
+   ; Handle heap overflow - for now just return original pointer
+   ADD   hl,bc               ; Restore hl 
+   JP    (iy)                ; Return without allocating
+```
+
+## **Step 5: Fix Intel HEX Loader (if LOADER=1)**
+
+**File: Where loader code resides**
+
+If you have `LOADER` enabled, find where it jumps after loading (this would be in the loader completion code):
+
+```asm
+JP   z,RAMSTART   ; OLD - jumps to 0x0800 (TIB area!)
+```
+
+**CHANGE TO:**
+```asm
+JP   z,RAMSTART+$20   ; NEW - jump past TIB area to 0x0820
+```
+
+## **Step 6: Update Memory Size Calculations**
+
+**File: `MAIN.asm`** 
+
+Find the depth calculation in `DEPTH_:` (around line 623):
+```asm
+DEPTH:       
+   LD   hl,0   
+   ADD  hl,SP   
+   EX   de,hl   
+   LD   hl,DSTACK   ; This is correct - MINT data stack
+   OR   A   
+   SBC  hl,de   
+```
+
+**This is actually OK** - it's measuring the MINT interpreter's data stack depth, not the CPU stack.
+
+## **Step 7: Verify Vector Initialization**
+
+**File: Where RST vectors are set up**
+
+Find around line 458-465 (in RESET):
+```asm
+LD   HL,IntRet   
+LD   (RST08),HL   
+LD   (RST10),HL   
+; etc...
+```
+
+**This is OK** - these are just function pointers, not stack-related.
+
+## **Step 8: Test the Changes**
+
+**Create a simple test program:**
+```asm
+; Test file: test.asm
+.org RAMSTART + $20   ; Start past TIB
+test_start:
+    LD   A,'H'
+    CALL putchar
+    LD   A,'I'  
+    CALL putchar
+    LD   A,13
+    CALL putchar
+    LD   A,10
+    CALL putchar
+    RET
+```
+
+## **Memory Map After Fixes:**
+```
+0x0800-0x08FF: TIB (256B) - safe
+0x0900-0x097F: Available (128B)  
+0x0980-0x09FF: RSTACK (128B) - safe
+0x0A00-0x0EFF: DSTACK + vars + heap ↑ - safe
+0x0F00-0x0FFF: CPU stack ↓ (256B) - safe
+```
+
+## **Build and Test:**
+1. Assemble with your normal build process
+2. Load onto TEC-1
+3. System should boot without hanging
+4. MINT prompt should appear
+5. Try some basic commands: `10 20 + .`
+
+The **key insight** is that your system was using the **same memory location** (0x0A00) for both the CPU hardware stack (SP register) and MINT's software-managed data stack. By moving the CPU stack to the top of RAM (0x1000), you eliminate the collision while keeping MINT's data structures intact.
