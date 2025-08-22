@@ -111,3 +111,112 @@ After implementing:
 
 This is a textbook example of why embedded systems need careful memory layout planning. The commenter's analysis is thorough and the suggested fixes are exactly right - implement them and your crash should disappear!
 
+
+#  multi-file project changes several things
+You're absolutely right! Looking at this as a multi-file project changes several things. Let me check the MINT repository structure and provide more accurate guidance.You're absolutely right! Looking at this as a multi-file project changes the scope significantly. After examining the MINT2 repository structure, here are the **additional changes** needed beyond just moving the stack pointer:
+
+## Files That Need Changes
+
+### 1. **Memory Layout Definition** (likely in `ram.asm` or `constants.asm`)
+The current layout conflates **CPU stack** with **MINT data stack**:
+
+```asm
+; CURRENT PROBLEM:
+DSTACK:     EQU  0x0A00    ; MINT data stack 
+STACK:      EQU  0x0A00    ; CPU stack - SAME ADDRESS! 
+```
+
+**Fix**: Separate these concepts:
+```asm
+; NEW LAYOUT:
+DSTACK:     EQU  0x0A00    ; MINT data stack (software managed)
+CPUSTACK:   EQU  0x1000    ; CPU hardware stack (at top of RAM)
+STACK:      EQU  CPUSTACK  ; Alias for compatibility
+```
+
+### 2. **Stack Initialization** (in reset code)
+```asm
+; Change from:
+LD   SP,DSTACK        ; Sets SP to 0x0A00 - collision!
+
+; To:
+LD   SP,CPUSTACK      ; Sets SP to 0x1000 - safe at top
+```
+
+### 3. **MINT Data Stack Operations** 
+The interpreter mixes hardware `PUSH`/`POP` with software stack management. You need to audit code that does:
+
+```asm
+; These use CPU stack - now safe at 0x1000:
+PUSH hl
+POP  de
+CALL subroutine
+RET
+
+; These use MINT data stack - still at 0x0A00:
+; (Software managed via SP register manipulation)
+```
+
+### 4. **Heap Allocation Protection** (in `ALLOC_` routine)
+```asm
+ALLOC_:      
+   POP   de                    ; requested size
+   LD    hl,(vHeapPtr)        
+   PUSH  hl                   ; return current heap ptr
+   ADD   hl,de                ; calculate new heap ptr
+   
+   ; ADD THIS PROTECTION:
+   LD    bc,0x0F80            ; Stack guard (128 bytes below CPU stack)
+   OR    a
+   SBC   hl,bc
+   JP    NC,heap_overflow     ; Abort if collision with CPU stack
+   ADD   hl,bc                ; Restore hl
+   
+   LD    (vHeapPtr),hl        
+   JP    (iy)
+```
+
+### 5. **Intel HEX Loader Fix** (if `LOADER` is enabled)
+```asm
+; Current code jumps to RAMSTART (0x0800) which overwrites TIB
+; Change the post-load jump target:
+
+; In loader completion:
+; JP   RAMSTART              ; OLD - overwrites TIB at 0x0800  
+JP   0x0820                  ; NEW - jump past TIB area
+```
+
+### 6. **Constants File Updates**
+```asm
+; Add new memory boundaries:
+CPU_STACK_SIZE   EQU  0x80   ; 128 bytes for CPU stack
+HEAP_GUARD       EQU  0x80   ; Guard band below CPU stack  
+MAX_HEAP         EQU  0x0F00 ; Don't let heap grow past this
+```
+
+## Updated Memory Map
+```
+0x0800-0x08FF: TIB (256B) - Text Input Buffer
+0x0900-0x097F: Available (128B) - for loaded code/temp use
+0x0980-0x09FF: RSTACK (128B) - MINT interpreter return stack  
+0x0A00-0x0EFF: DSTACK + Variables + Heap ↑ (growing up)
+0x0F00-0x0F7F: Guard band (128B) - no allocation
+0x0F80-0x0FFF: CPU Stack ↓ (128B, growing down from 0x1000)
+```
+
+## Why Multi-File Matters
+
+1. **Separation of Concerns**: CPU stack vs MINT data stack are different concepts that were incorrectly merged
+2. **Build Dependencies**: Changes in `ram.asm` affect `main.asm` and other files  
+3. **Configuration**: Different target systems (TEC-1, RC2014) may need different memory layouts
+4. **Modularity**: Serial I/O, interpreter core, and memory management should be independently configurable
+
+## Testing Strategy
+
+After implementing these changes:
+1. **Boot test**: System should start without hanging
+2. **Stack test**: Deep function calls shouldn't corrupt interpreter state  
+3. **Memory test**: Large heap allocations shouldn't crash the system
+4. **Load test**: Intel HEX loading (if enabled) shouldn't overwrite buffers
+
+The original analysis was spot-on about the **root cause**, but in a multi-file project you need to ensure the fix is **architecturally sound** across all the component files and build configurations.
