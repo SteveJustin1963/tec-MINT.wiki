@@ -424,32 +424,25 @@ Hello World
 ### 3. Bubble Sort (Corrected)
 ```mint
 :S
-  l!                    // Get array reference
-  l /S s!               // Get array size
-  s 1 < (               // Check for empty array
-    `Error: empty array` /N
-  ) /E (
-    /U (                // Main sorting loop
-      /F c!             // Reset swap flag
-      s 1 - (           // One pass through array
-        l /i ? x!       // Get current element
-        l /i 1 + ? y!   // Get next element
-        x y > (         // If out of order
-          y l /i ?!     // Swap elements
-          x l /i 1 + ?!
-          /T c!         // Mark that swap occurred
-        )
-      )
-      c /W              // Continue if swaps made
+l ! l /S s !
+s 1 - p !
+0 i !
+p (
+  0 j !
+  s 1 - (
+    l j ? l j 1 + ? > /T = (
+      l j ? t !
+      l j 1 + ? l j ?!
+      t l j 1 + ?!
     )
-    // Print sorted array
-    `Sorted: `
-    s (
-      l /i ? .
-      32 /C             // Space between numbers
-    )
-    /N
+    j 1 + j !
   )
+  i 1 + i !
+)
+`Sorted: ` 
+0 k !
+s ( l k ? . 32 /C k 1 + k ! ) 
+/N
 ;
 
 // Usage: [5 3 8 4 2] S
