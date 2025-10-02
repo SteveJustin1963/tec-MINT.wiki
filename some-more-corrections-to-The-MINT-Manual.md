@@ -421,7 +421,7 @@ Hello World
 // Usage: 5 G . (calculates 5! = 120)
 ```
 
-### 3. Bubble Sort (Corrected)
+### 3. Bubble Sort (Corrected 3.10.2025, tested and works)
 ```mint
 :S
 l ! l /S s !
@@ -445,7 +445,11 @@ s ( l k ? . 32 /C k 1 + k ! )
 /N
 ;
 
-// Usage: [5 3 8 4 2] S
+// Usage: 
+// [5 3 8 4 2] S
+// [3 6 3 56 8 6 3 2 2 6 7 78] S
+// [45 7 57 5 3 23 5 67 4 6 334 24 5 6 45 6 32 4 34 45 6] S
+
 ```
 
 ### 4. Binary Search (Corrected)
