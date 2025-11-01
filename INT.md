@@ -856,6 +856,7 @@ All guides include complete interrupt source setup (6850 ACIA, Z80 CTC, pushbutt
 
 # 1. **[TEC1_INTERRUPT_COMPLETE_SUMMARY.txt](computer:///mnt/user-data/outputs/TEC1_INTERRUPT_COMPLETE_SUMMARY.txt)** - Quick start guide (5 minutes)
 
+```
 ╔═══════════════════════════════════════════════════════════════════════╗
 ║                                                                       ║
 ║          TEC-1 ROM10 INTERRUPT MODIFICATION - COMPLETE GUIDE          ║
@@ -1243,7 +1244,13 @@ DIFFICULTY: ⭐⭐☆☆☆ (Easy - just 3 bytes!)
 ║                                                                       ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 
+```
+
+
 # [TEC1_ENABLE_Z_INTERRUPTS.asm](computer:///mnt/user-data/outputs/TEC1_ENABLE_Z_INTERRUPTS.asm) - Complete technical documentation
+
+```
+
 ; ═══════════════════════════════════════════════════════════════════════
 ; TEC-1 ROM10 MODIFICATION: ENABLE :Z INTERRUPT HANDLER
 ; ═══════════════════════════════════════════════════════════════════════
@@ -1580,8 +1587,11 @@ INIT_SERIAL:
 ; ═══════════════════════════════════════════════════════════════════════
 ; END OF MODIFICATION GUIDE
 ; ═══════════════════════════════════════════════════════════════════════
+```
 
 # [TEC1_INTERRUPT_PRACTICAL_GUIDE.txt](computer:///mnt/user-data/outputs/TEC1_INTERRUPT_PRACTICAL_GUIDE.txt) - Step-by-step with working examples
+
+```
 ╔═══════════════════════════════════════════════════════════════════════╗
 ║  TEC-1 ROM10 INTERRUPT PATCH - PRACTICAL GUIDE                        ║
 ║  Enable :Z Function for Hardware Interrupts                           ║
@@ -1873,9 +1883,11 @@ This will:
 The ROM already has the infrastructure - you just need to flip the switch!
 
 ═══════════════════════════════════════════════════════════════════════
+```
 
 # [TEC1_INTERRUPT_VISUAL_GUIDE.txt](computer:///mnt/user-data/outputs/TEC1_INTERRUPT_VISUAL_GUIDE.txt) - Flow diagrams and hex dumps
 
+```
 ╔═══════════════════════════════════════════════════════════════════════╗
 ║                 TEC-1 INTERRUPT FLOW DIAGRAM                          ║
 ╚═══════════════════════════════════════════════════════════════════════╝
@@ -2692,6 +2704,8 @@ KEY                    →  /K
 ═══════════════════════════════════════════════════════════
                       END OF DOCUMENT
 ═══════════════════════════════════════════════════════════
+```
+
 
 ////////////
 see files.zip
