@@ -566,3 +566,196 @@ This shows WHAT each character does in Z80 MINT without the implementation detai
 
 ////////
 
+Here's a comprehensive ASCII flowchart showing WHAT and HOW the Octave MINT interpreter works:
+
+```
+                        ┌──────────────────┐
+                        │   READ LINE      │
+                        │   from user      │
+                        └────────┬─────────┘
+                                 │
+                    ┌────────────▼────────────┐
+                    │   TOKENIZE_WITH_STRINGS │
+                    │   Phase 1: Parse Line   │
+                    └────────────┬────────────┘
+                                 │
+    ╔════════════════════════════╧══════════════════════════════════╗
+    ║                    TOKENIZATION PROCESS                        ║
+    ╠════════════════════════════════════════════════════════════════╣
+    ║                                                                 ║
+    ║  Start with: empty token buffer, empty token list              ║
+    ║                                                                 ║
+    ║  For each character:                                           ║
+    ║  ┌──────────────────────────────────────────┐                 ║
+    ║  │                                          │                 ║
+    ║  ├─ // → Stop, ignore rest (comment)        │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ SPACE/TAB ──────────────┐               │                 ║
+    ║  │                          ▼               │                 ║
+    ║  │              ┌───────────────────┐       │                 ║
+    ║  │              │ Save current token│       │                 ║
+    ║  │              │ Clear buffer      │       │                 ║
+    ║  │              └───────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ `-` (backtick) ─────────┐               │                 ║
+    ║  │                          ▼               │                 ║
+    ║  │              ┌───────────────────┐       │                 ║
+    ║  │              │ Scan until next ` │       │                 ║
+    ║  │              │ Save as one token │       │                 ║
+    ║  │              └───────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ / (slash) ──────────────┐               │                 ║
+    ║  │                          ▼               │                 ║
+    ║  │       ┌──────────────────────────┐       │                 ║
+    ║  │       │ Check next chars for:    │       │                 ║
+    ║  │       │ /sin /cos /tan (4 chars) │       │                 ║
+    ║  │       │ /abs /exp /log (4 chars) │       │                 ║
+    ║  │       │ /atan2 /floor (6 chars)  │       │                 ║
+    ║  │       │ /K /N /G etc (2 chars)   │       │                 ║
+    ║  │       │ If match: take as token  │       │                 ║
+    ║  │       │ Else: just '/' token     │       │                 ║
+    ║  │       └──────────────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ - (minus) ──────────────┐               │                 ║
+    ║  │                          ▼               │                 ║
+    ║  │       ┌──────────────────────────┐       │                 ║
+    ║  │       │ Next char a digit?       │       │                 ║
+    ║  │       │ YES: Start negative num  │       │                 ║
+    ║  │       │ NO: Separate '-' token   │       │                 ║
+    ║  │       └──────────────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ SINGLE_CHAR_OPS ───────┐                │                 ║
+    ║  │  { } ; [ ] ( ) ' " $ %  ▼                │                 ║
+    ║  │  ! . , ~ & | ^ < > = +  │                │                 ║
+    ║  │  * /                     │                │                 ║
+    ║  │       ┌──────────────────────────┐       │                 ║
+    ║  │       │ Save current buffer      │       │                 ║
+    ║  │       │ Save char as own token   │       │                 ║
+    ║  │       │ Clear buffer             │       │                 ║
+    ║  │       └──────────────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ ** (double star) ──────┐                │                 ║
+    ║  │                         ▼                │                 ║
+    ║  │              ┌───────────────────┐       │                 ║
+    ║  │              │ Save as '**' token│       │                 ║
+    ║  │              └───────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  ├─ ?! (array write) ──────┐                │                 ║
+    ║  │                         ▼                │                 ║
+    ║  │              ┌───────────────────┐       │                 ║
+    ║  │              │ Save as '?!' token│       │                 ║
+    ║  │              └───────────────────┘       │                 ║
+    ║  │                                          │                 ║
+    ║  └─ OTHER CHARS ───────────┐                │                 ║
+    ║                            ▼                │                 ║
+    ║                ┌───────────────────┐       │                 ║
+    ║                │ Add to buffer     │       │                 ║
+    ║                └───────────────────┘       │                 ║
+    ║                                             │                 ║
+    ╚═════════════════════════════════════════════╧═════════════════╝
+                                 │
+                                 ▼
+                    ┌────────────────────────┐
+                    │   TOKEN LIST CREATED   │
+                    │ e.g. ['b', '1', '?','.']│
+                    └────────────┬───────────┘
+                                 │
+                    ┌────────────▼────────────┐
+                    │   INTERPRET_LINE        │
+                    │   Phase 2: Execute      │
+                    └────────────┬────────────┘
+                                 │
+    ╔════════════════════════════╧══════════════════════════════════╗
+    ║                    EXECUTION PROCESS                           ║
+    ╠════════════════════════════════════════════════════════════════╣
+    ║                                                                 ║
+    ║  For each token in list:                                       ║
+    ║                                                                 ║
+    ║  ┌─────────────────────────────────────────┐                  ║
+    ║  │           EXECUTE_TOKEN                 │                  ║
+    ║  └──────────────┬──────────────────────────┘                  ║
+    ║                 │                                              ║
+    ║   ┌─────────────┼──────────────────┐                         ║
+    ║   │             │                  │                          ║
+    ║   │      Check Token Type           │                          ║
+    ║   │             │                  │                          ║
+    ║   ├─ `string` ──┼──────────────────┤                         ║
+    ║   │             ▼                  │                          ║
+    ║   │    Print string content         │                          ║
+    ║   │                                │                          ║
+    ║   ├─ Colon Definition──────────────┤                         ║
+    ║   │  (in colon_defs map)           │                          ║
+    ║   │             ▼                  │                          ║
+    ║   │    Execute token sequence       │                          ║
+    ║   │    recursively                 │                          ║
+    ║   │                                │                          ║
+    ║   ├─ Built-in Word─────────────────┤                         ║
+    ║   │  (in dict map)                 │                          ║
+    ║   │             ▼                  │                          ║
+    ║   │    Call function handle:       │                          ║
+    ║   │    stack = dict(tok)(stack)    │                          ║
+    ║   │                                │                          ║
+    ║   ├─ Variable Name─────────────────┤                         ║
+    ║   │  (matches [a-z]{1,3})          │                          ║
+    ║   │             ▼                  │                          ║
+    ║   │    Push vars(tok) or 0         │                          ║
+    ║   │                                │                          ║
+    ║   ├─ Hex Number────────────────────┤                         ║
+    ║   │  (starts with #)               │                          ║
+    ║   │             ▼                  │                          ║
+    ║   │    Convert and push            │                          ║
+    ║   │                                │                          ║
+    ║   ├─ Number────────────────────────┤                         ║
+    ║   │  (str2double succeeds)         │                          ║
+    ║   │             ▼                  │                          ║
+    ║   │    Push to stack                │                          ║
+    ║   │                                │                          ║
+    ║   └─ Unknown───────────────────────┤                         ║
+    ║                 ▼                  │                          ║
+    ║         ERROR: Unknown word         │                          ║
+    ║                                    │                          ║
+    ╚════════════════════════════════════╧══════════════════════════╝
+
+    SPECIAL CONSTRUCTS:
+    ═══════════════════
+    
+    Arrays:                     Loops:                  Definitions:
+    [ 1 2 3 ]                  5 ( i . )               :foo 2 * ;
+    ┌──────────┐               ┌──────────┐           ┌──────────┐
+    │See '[' token│            │See '(' token│         │See ':' prefix│
+    │Collect until ']'│        │Extract body│          │Capture tokens│
+    │Create array│             │Pop count│             │Store in map│
+    │Push to stack│            │Execute n times│       │Until ';'│
+    └──────────┘               └──────────┘           └──────────┘
+
+    KEY DIFFERENCES FROM Z80 MINT:
+    ═══════════════════════════════
+    
+    Z80 MINT                        OCTAVE MINT
+    --------                        -----------
+    • No tokenization               • Must tokenize first
+    • Character-by-character        • Token-by-token execution  
+    • b1?. works                    • b 1 ? . (spaces required)
+    • Single-char variables         • Multi-char variables (abc)
+    • Fixed operators               • Extensible operators (/sin, **)
+    • Direct dispatch               • Map lookups
+    • Assembly jumps                • Function handles
+    
+    PARSING RULES:
+    ==============
+    SPACES CRITICAL: Separate operators from operands
+    NO SPACES OK: Inside numbers (123), hex (#FF), strings (`hello`)
+    LOOKAHEAD: For **, ?!, /commands
+    PRECEDENCE: 
+      1. Check strings (`...`)
+      2. Check user definitions (colon_defs)  
+      3. Check built-ins (dict)
+      4. Check variables (a-z patterns)
+      5. Check numbers
+      6. Error if unknown
+```
+
+The key insight: Octave MINT is **two-phase** (tokenize then execute) while Z80 MINT is **single-phase** (direct character execution). This is why spaces are critical in Octave MINT - they define token boundaries during the tokenization phase!
+
+///////////
+
