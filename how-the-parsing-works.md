@@ -759,3 +759,376 @@ The key insight: Octave MINT is **two-phase** (tokenize then execute) while Z80 
 
 ///////////
 
+Excellent question! Looking at both implementations, here are key lessons from Z80 MINT that could improve your Octave version:
+
+## Issues We Can Fix in Octave MINT
+
+### 1. **Smarter Tokenization for Single-Character Operators**
+
+**Problem:** `b1?.` fails because `1?` becomes one token
+**Z80 Solution:** Character-by-character means `?` is always separate
+**Octave Fix:** Modify tokenizer to split on operators even without spaces:
+
+```matlab
+function tokens = tokenize_with_strings(line)
+  % After getting a character...
+  
+  % NEW: Check if current_token ends with a number and ch is an operator
+  if !isempty(current_token) && isstrprop(current_token(end), 'digit') && any(ch == single_char_ops)
+    % Split: save number, then operator
+    tokens{end+1} = current_token;
+    current_token = "";
+    tokens{end+1} = ch;
+    i++;
+    continue;
+  endif
+```
+
+### 2. **Operator Precedence in Tokenization**
+
+**Current Issue:** The tokenizer treats some things as single tokens that shouldn't be
+**Better approach:** Check if we're building a valid token:
+
+```matlab
+% When building current_token, check if it's becoming invalid
+if !isempty(current_token) 
+  % Check if adding this char would make an invalid token
+  test_token = [current_token, ch];
+  if !is_valid_token(test_token) && is_valid_token(current_token)
+    % Save current as token, start new with ch
+    tokens{end+1} = current_token;
+    current_token = ch;
+    continue;
+  endif
+endif
+```
+
+### 3. **Add a "Compact Mode" Flag**
+
+```matlab
+state.compact_mode = true;  % Allow Z80-style compact notation
+
+% In tokenizer:
+if state.compact_mode
+  % More aggressive token splitting
+  % Split numbers from operators: 5+ becomes '5', '+'
+  % Split variables from operators: a! becomes 'a', '!'
+endif
+```
+
+### 4. **Single-Pass Execution for Simple Cases**
+
+Z80 MINT's efficiency comes from not building a token list. For simple expressions, you could bypass tokenization:
+
+```matlab
+function fast_execute_line(line)
+  i = 1;
+  while i <= length(line)
+    ch = line(i);
+    
+    % Direct dispatch like Z80
+    if ch >= '0' && ch <= '9'
+      % Scan ahead for full number
+      [num, next_i] = scan_number(line, i);
+      push(num);
+      i = next_i;
+    elseif ch == '+'
+      pop_and_add();
+      i++;
+    % ... etc
+  endwhile
+endfunction
+```
+
+### 5. **Lookahead Tokenization**
+
+The Z80 version handles `/K` by having `/` look ahead. Your tokenizer could be smarter:
+
+```matlab
+% Instead of fixed lookahead for /sin, /cos, etc.
+% Build a trie or use pattern matching:
+
+slash_commands = containers.Map();
+slash_commands('/K') = true;
+slash_commands('/N') = true;
+slash_commands('/sin') = true;
+% etc...
+
+% When seeing '/', try longest match first:
+if ch == '/'
+  for len = 6:-1:2  % Try lengths 6 down to 2
+    if i+len-1 <= length(line)
+      candidate = line(i:i+len-1);
+      if isKey(slash_commands, candidate)
+        tokens{end+1} = candidate;
+        i = i + len;
+        continue;
+      endif
+    endif
+  endfor
+  % No match, just '/'
+  tokens{end+1} = '/';
+  i++;
+endif
+```
+
+### 6. **Fix the Core Issue: Make Operators Self-Delimiting**
+
+The real insight from Z80 MINT: **operators should always self-delimit**. 
+
+```matlab
+% New tokenizer rule:
+% These characters ALWAYS split tokens:
+self_delimit = '!?@#$%^&*()[]{}+=<>,.;:''"`~/|\-';
+
+% Modified tokenization:
+for i = 1:length(line)
+  ch = line(i);
+  
+  if any(ch == self_delimit)
+    % Always split here
+    if !isempty(current_token)
+      tokens{end+1} = current_token;
+      current_token = "";
+    endif
+    
+    % Check for multi-char operators (**, ?!, etc.)
+    if i < length(line)
+      next_ch = line(i+1);
+      two_char = [ch, next_ch];
+      if any(strcmp(two_char, {'**', '?!', '>=', '<=', '!='}))
+        tokens{end+1} = two_char;
+        i = i + 2;
+        continue;
+      endif
+    endif
+    
+    tokens{end+1} = ch;
+    i++;
+  else
+    current_token = [current_token, ch];
+    i++;
+  endif
+endfor
+```
+
+## The Big Lesson
+
+**Z80 MINT works because every operator is inherently space-free.** Your Octave MINT requires spaces because the tokenizer doesn't know where boundaries are. The fix is to make your tokenizer smarter about boundaries:
+
+1. **Numbers end when non-digit appears**
+2. **Variables end when operators appear**  
+3. **Operators are always separate tokens** (unless part of multi-char operators)
+4. **Known prefixes (`/`, `:`) have special handling**
+
+With these changes, your Octave MINT could support both styles:
+- `5 3 + .` (readable, with spaces)
+- `5 3+.` (compact, Z80-style)
+
+Would you like me to help implement any of these specific improvements?
+
+
+//////////
+
+
+Excellent point! Let's analyze the risks carefully. Your Octave MINT has advanced features that Z80 MINT lacks, which could break with aggressive tokenization:
+
+## Potential Conflicts with Advanced Features
+
+### 1. **Multi-Character Variables** ⚠️ HIGH RISK
+```matlab
+% Current Octave MINT supports:
+abc 123 !     % Store 123 in variable 'abc'
+foo bar +     % Add variables 'foo' and 'bar'
+
+% With aggressive splitting:
+abc123        % Could wrongly become: 'abc', '123' 
+foo!          % Could wrongly become: 'foo', '!'
+```
+
+### 2. **Floating Point Numbers** ⚠️ HIGH RISK
+```matlab
+3.14159       % Must NOT split at the '.'
+-2.5          % Must keep negative and decimal together
+.5            % Leading decimal must work
+```
+
+### 3. **Complex Slash Commands** ⚠️ MEDIUM RISK
+```matlab
+/sin          % 4 characters, math function
+/atan2        % 6 characters, math function
+/K            % 2 characters, input
+
+% If we're not careful:
+/sina         % Is this "/sin" + "a" or "/sina" (unknown)?
+```
+
+### 4. **Hex Numbers** ✅ SAFE
+```matlab
+#FF00         % Already handled specially
+#ABC          % Should be safe with changes
+```
+
+## Safer Approach: Hybrid Solution
+
+Instead of changing the default behavior, add a **context-aware smart mode**:
+
+```matlab
+function tokens = smart_tokenize(line)
+  global state;
+  
+  % Keep existing tokenizer as default
+  if !state.smart_mode
+    return tokenize_with_strings(line);
+  endif
+  
+  tokens = {};
+  current_token = "";
+  i = 1;
+  
+  while i <= length(line)
+    ch = line(i);
+    
+    % Rule 1: Protect multi-char constructs
+    % Check for known multi-char patterns FIRST
+    
+    % Floating point protection
+    if ch == '.' && i > 1 && isstrprop(line(i-1), 'digit')
+      % This is part of a number
+      current_token = [current_token, ch];
+      i++;
+      continue;
+    endif
+    
+    % Check if we're building a valid variable name
+    if !isempty(current_token) && is_var_name(current_token)
+      % See if adding ch keeps it valid
+      if is_var_name([current_token, ch])
+        current_token = [current_token, ch];
+        i++;
+        continue;
+      endif
+    endif
+    
+    % Now apply smart splitting
+    if is_operator(ch) && !isempty(current_token)
+      % Check what we're splitting
+      if is_number_string(current_token)
+        % Safe to split number from operator
+        tokens{end+1} = current_token;
+        current_token = "";
+        tokens{end+1} = ch;
+      elseif length(current_token) == 1 && is_var_name(current_token)
+        % Single-char variable - safe to split
+        tokens{end+1} = current_token;
+        current_token = "";
+        tokens{end+1} = ch;
+      else
+        % Multi-char something - need space
+        error("Ambiguous: '%s%s' needs space", current_token, ch);
+      endif
+    endif
+    
+    % ... rest of tokenization
+  endwhile
+endfunction
+```
+
+## Recommended Safe Changes
+
+### 1. **Add Optional Modes**
+```matlab
+% In initialization:
+state.parsing_mode = "standard";  % or "compact" or "smart"
+
+% User can choose:
+% /mode standard  - Current behavior (safest)
+% /mode compact   - Z80-like (single chars only)
+% /mode smart     - Hybrid (context-aware)
+```
+
+### 2. **Safe Pattern Recognition**
+```matlab
+function result = can_split_here(before, ch, after)
+  % Safe cases:
+  % - digit followed by operator: "5+"
+  % - single-char var followed by operator: "a+"
+  % - operator followed by digit: "+5"
+  % - operator followed by single-char var: "+a"
+  
+  % Unsafe cases:
+  % - letters followed by letters: "abc"
+  % - digit, dot, digit: "3.14"
+  % - slash followed by letters: "/sin"
+  
+  if isdigit(before) && is_operator(ch)
+    return true;  % "5+" → "5", "+"
+  endif
+  
+  if length(before) == 1 && is_var_name(before) && is_operator(ch)
+    return true;  % "a+" → "a", "+"
+  endif
+  
+  return false;  % When in doubt, don't split
+endfunction
+```
+
+### 3. **Compatibility Warning System**
+```matlab
+function check_compatibility(line)
+  % Warn user about ambiguous constructs
+  problems = {};
+  
+  if contains(line, "abc+")
+    problems{end+1} = "Multi-char variable needs space: 'abc +'";
+  endif
+  
+  if regexp(line, '[a-z]{2,}[0-9]')
+    problems{end+1} = "Variable name unclear: use spaces";
+  endif
+  
+  if !isempty(problems)
+    printf("Warning - ambiguous syntax:\n");
+    for i = 1:length(problems)
+      printf("  - %s\n", problems{i});
+    endfor
+  endif
+endfunction
+```
+
+## My Recommendation
+
+**DON'T change the default tokenizer** - it could break existing MINT Octave programs. Instead:
+
+1. **Add a "compact mode" flag** for Z80-style syntax (single-char vars only)
+2. **Add a "smart mode"** that handles obvious cases safely  
+3. **Keep "standard mode"** as default for backward compatibility
+4. **Provide clear warnings** when syntax is ambiguous
+
+This way you get the best of both worlds:
+- Existing code continues to work
+- Users can opt-in to more compact syntax
+- The system warns about ambiguous cases
+
+Example usage:
+```matlab
+> /mode compact
+[MINT] Compact mode: single-character variables only
+> 5a!b1+.
+6
+
+> /mode standard  
+[MINT] Standard mode: full features
+> foo 42 ! bar 8 ! foo bar + .
+50
+
+> /mode smart
+[MINT] Smart mode: context-aware parsing
+> 5 a!  b 1+.     % Splits "a!" but requires space for "b 1"
+6
+```
+
+Would you like help implementing any of these safer approaches?
+
+
+//////////////
