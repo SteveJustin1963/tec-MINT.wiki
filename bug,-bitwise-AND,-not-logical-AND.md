@@ -1,3 +1,17 @@
+<div data-subtree="aimfl,mfl" style="display: contents" jscontroller="v48bt" jsuid="HGtxh_9" data-processed="true">The main difference is that </div><mark class="HxTRcb" jscontroller="DfH0l" jsuid="HGtxh_a" data-processed="true"><strong class="Yjhzub" jscontroller="VhkxAe" jsuid="HGtxh_b" data-processed="true">bitwise AND (<code dir="ltr" class="o8j0Mc" jscontroller="PR9Qj" jsuid="HGtxh_c" data-processed="true">&amp;</code>)</strong> operates on individual bits of two integer operands, while <strong class="Yjhzub" jscontroller="VhkxAe" jsuid="HGtxh_d" data-processed="true">logical AND (<code dir="ltr" class="o8j0Mc" jscontroller="PR9Qj" jsuid="HGtxh_e" data-processed="true">&amp;&amp;</code>)</strong> compares two boolean expressions and returns a single boolean value</mark>.
+ Bitwise AND performs a bit-by-bit comparison to produce a new integer 
+result, whereas logical AND evaluates whether both operands are true 
+(non-zero) and returns <code dir="ltr" class="o8j0Mc" jscontroller="PR9Qj" jsuid="HGtxh_f" data-processed="true">true</code> or <code dir="ltr" class="o8j0Mc" jscontroller="PR9Qj" jsuid="HGtxh_g" data-processed="true">false</code> (1 or 0).<span jsuid="HGtxh_h" class="uJ19be notranslate" jsaction="rcuQ6b:&amp;HGtxh_h|npT2md" jscontroller="udAs2b" data-wiz-uids="HGtxh_h,HGtxh_i" data-processed="true"><span class="vKEkVd" data-animation-atomic="" data-processed="true"> </span></span><div class="Y3BBE" data-sfc-cp="" jsaction="rcuQ6b:&amp;HGtxh_8|npT2md" jscontroller="zcfIf" jsuid="HGtxh_8" data-hveid="CAEQAA" data-processed="true"><span jsuid="HGtxh_h" class="uJ19be notranslate" jsaction="rcuQ6b:&amp;HGtxh_h|npT2md" jscontroller="udAs2b" data-wiz-uids="HGtxh_h,HGtxh_i" data-processed="true"></span></div><div class="Fsg96" data-sfc-cp="" jsaction="rcuQ6b:&amp;HGtxh_m|npT2md" jscontroller="KHhJQ" jsuid="HGtxh_m" data-processed="true"></div><div class="Fv6NCb" jsuid="HGtxh_27" data-sfc-cp="" jsaction="rcuQ6b:&amp;HGtxh_27|npT2md" jscontroller="kbUand" data-wiz-uids="HGtxh_27" data-ved="2ahUKEwjO56ap1eiQAxVXR-sIHa7eIBkQ-q4QegQIBBAA" data-processed="true">
+ 
+--
+
+
+</div>
+
+
+
+
+
 <html><head></head><body><p>Sure — let’s make it very simple.</p>
 <hr>
 <h3>💡 What you <em>wanted</em> the code to do</h3>
